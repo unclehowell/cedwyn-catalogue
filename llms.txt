@@ -9,17 +9,20 @@ Machine index: https://bucklerfamily.estate/catalogue/agent-index.json
 
 - One record: https://bucklerfamily.estate/catalogue/?id=EV-0012 (replace the id)
 - Search: https://bucklerfamily.estate/catalogue/?q=leckwith
-- Filter by kind: https://bucklerfamily.estate/catalogue/?kind=evidence
-- Newest first: https://bucklerfamily.estate/catalogue/?sort=new
+- Browse the browser's supported categories: `?tab=all`, `?tab=web`, `?tab=images`, `?tab=videos`, `?tab=pdf`, `?tab=tbd`, `?tab=news`, `?tab=emails`, `?tab=books`, or `?tab=blog`.
+- Newest first: https://bucklerfamily.estate/catalogue/?tab=all&sort=new
 - A record's own file (PDF or image), where one is held: https://bucklerfamily.estate/catalogue/file/EV-0012
+- An archived source: https://bucklerfamily.estate/catalogue/?src={key}
+
+The browser does not currently support a `?kind=` filter. Use its category tabs, or use the read-only API and inspect each item's `kind` field.
 
 ## JSON API (read-only)
 
-- List: https://cedwyn.bucklerfamily.estate/api/catalogue?limit=500&offset=0
+- List: https://bucklerfamily.estate/api/catalogue?limit=500&offset=0
   Returns `db`, `kinds` (count per kind), `total`, `limit`, `offset` and `items`.
-- One record: https://cedwyn.bucklerfamily.estate/api/catalogue/EV-0012
+- One record: https://bucklerfamily.estate/api/catalogue/EV-0012
 - Item fields: `id`, `kind`, `alias`, `title`, `date_display`, `date_sort`, `status`, `holder`, `body` (verbatim text, where held), `summary`, `page`, `data` (kind-specific detail), `updated`, `rev`.
-- Kinds the API reports: artifact, catalogue_candidate, email, evidence, forensic_assessment, media, missing_record, person. Use the `kinds` list in the API response for current counts.
+- Kinds reported by the API include artifact, catalogue_candidate, email, evidence, forensic_assessment, media, missing_record and person. Use the live `kinds` list for current counts.
 - The API caches for up to 5 minutes.
 
 ## Record ids
