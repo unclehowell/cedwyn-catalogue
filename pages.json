@@ -2769,5 +2769,673 @@
         }
       ]
     }
+  },
+  "EV-0629": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this record contributes",
+          "p": [
+            "This is an RCAHMW record card for Great House Farm / Tŷ Mawr at NGR ST 1681 7331. Its description places the house beside the parish church, records surviving seventeenth-century detail and suggests a possible medieval core by comparison with Brynwell in Leckwith. It also records the 1974 H. J. Thomas inspection and its access limitations."
+          ]
+        },
+        {
+          "h": "A date discrepancy to preserve",
+          "p": [
+            "The card gives 6 December 1988 for demolition. The related measured-plan record NA/GL/89/208 (EV-0631) carries the typed line “Nov. 1988”. The difference is a documentary discrepancy, not a reason to silently choose one date. The local-history account EV-0645 also gives the night of 6 December."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The medieval-core suggestion is a comparison, not a demonstrated medieval date or structural phase.",
+            "The record card is a retrospective heritage description, not a title document and not proof of ownership or parcel boundaries.",
+            "The 1974 survey was partial; absence of a feature from the survey is not proof that it was absent from the building."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0630": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this record contributes",
+          "p": [
+            "This is the 26 April 1974 field record by H. J. Thomas, based on an internal inspection of Great House Farm. The recorded cross-passage, room arrangement, adze-cut beams, fireplace, newel stair and vaulted cellar provide direct architectural observations from the visit. The surveyor interpreted the core as seventeenth-century and probably a “Type A” plan."
+          ]
+        },
+        {
+          "h": "How it relates to other records",
+          "p": [
+            "This is the inspection later cited by RCAHMW card NA/GL/88/49 (EV-0629) and represented in the fair-drawn measured plan NA/GL/89/208 (EV-0631). The field notes and fair plan are related products of the same survey, not wholly independent corroboration."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The dating and “Type A” classification are the surveyor's professional interpretation, not an absolute construction date.",
+            "The entry notes earlier removal of hall beams and access problems; the record is not a complete measured survey of every part of the building.",
+            "Architectural evidence does not itself establish land title, occupation or the legal identity of A1, A2 or B."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0631": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this record contributes",
+          "p": [
+            "This is the fair-drawn 1:100 ground plan derived from H. J. Thomas's 26 April 1974 survey, with later dating phases and beam details. It is valuable for reconstructing the house's recorded layout and architectural features before demolition."
+          ]
+        },
+        {
+          "h": "A date discrepancy to preserve",
+          "p": [
+            "The plan carries a 12 December 1988 date and a typed statement that the house was demolished in November 1988. That conflicts with the 6 December date on the related RCAHMW card EV-0629 and the local-history account EV-0645. Retain both statements until the original record cards and demolition chronology are checked."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The plan is a measured architectural record, not a boundary or title plan.",
+            "It records the surveyor's interpretation and the state of the building observed in 1974; it cannot by itself establish the legal ownership or extent of the surrounding land.",
+            "Because it is the fair plan of the same 1974 survey, it should not be counted as an independent second inspection."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0632": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This Casemap entry is evidence of how a secondary case index summarised BP Properties Ltd v Buckler [1987] EWCA Civ 2. The catalogue flags that its one-sentence summary does not match the outcome reported in the judgment itself (EV-0080)."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "It is useful as an example of secondary-source transmission and possible misdescription of the case. The judgment EV-0080 must control any account of the court's actual decision; the index should not be cited as if it were the judgment."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The mismatch does not by itself show deliberate misrepresentation; it may be compression, error or context lost in indexing.",
+            "Do not rely on this entry for the ratio, procedural history or exact outcome without checking the judgment."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0633": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This 2008 textbook answer guide shows one later teaching treatment of BP Properties Ltd v Buckler: it presents the unilateral licence as effective where the occupier did not reply, while also recording criticism concerning the statutory requirement for written acknowledgment under Limitation Act 1980 sections 29–30."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "The entry is evidence of legal commentary and the debate around the decision, not evidence of what happened at Great House Farm. It can help frame questions about the judgment's reasoning and later doctrinal criticism."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The answer guide is a secondary teaching source and may simplify the judgment.",
+            "Check the statutory text, the full judgment EV-0080 and subsequent authorities before treating the textbook's formulation as current law."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0634": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This student-made flash card reduces BP Properties Ltd v Buckler to a short proposition about possession orders and letters demanding that an occupier leave. It shows how the case has been simplified in informal study material."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Its value is in tracing the circulation of a simplified case summary, not in establishing the law or the facts of the Buckler dispute. Compare it with the judgment EV-0080 and more careful commentary."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "A flash card omits procedural and factual context and should not be cited as authority.",
+            "Its compressed rule may obscure distinctions between a possession order, an unexecuted order, a unilateral licence and statutory acknowledgment."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0635": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "These unattributed revision notes cite BP Properties Ltd v Buckler for more than one proposition: the effect of a licence after adverse possession has begun and the effect of a possession order on the running of time. This makes it a lead to how the case has been taught, rather than a reliable standalone statement of the law."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Separate the two propositions and test each against the judgment EV-0080, the relevant Limitation Act provisions and later authorities. Do not treat a single revision-note citation as resolving either question."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The author and full context are not identified in the catalogue entry.",
+            "The notes are secondary and may conflate distinct legal mechanisms."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0636": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "A Hong Kong Court of Appeal judgment discusses BP Properties Ltd v Buckler at paragraphs 54–58, describing the English decision as holding that a unilateral licence may stop time running, while leaving the point undecided in the Hong Kong case itself."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "This is evidence that the English decision was considered in a later common-law appellate discussion. It may assist research into the reach and treatment of the unilateral-licence reasoning."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The Hong Kong case name and neutral citation are not yet identified in this catalogue entry.",
+            "The court's discussion is not a ruling that the English reasoning applies in every factual or statutory setting.",
+            "It is not evidence about the underlying title or possession facts at Great House Farm."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0637": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "Paul Chynoweth's 2002 teaching note is a later secondary account of BP Properties Ltd v Buckler. It summarises the facts and outcome and criticises the decision on the basis that a paper owner could stop time by unilateral action."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "The note is useful for tracing academic criticism and for identifying issues to test against the judgment. Its account of the 1974 building inspection is secondary to the contemporaneous survey records EV-0630 and EV-0631."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "A teaching note is not a primary source or binding statement of law.",
+            "The criticism is the author's analysis; it should be distinguished from the court's holding and from any later judicial treatment."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0638": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This 2006 law-course mind-map records a simplified understanding of the case as one in which a letter granting a licence was treated as accepted by silence. It is evidence of how the case was presented in one educational resource."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Compare the shorthand with the full judgment EV-0080 and the statutory framework. The mind-map may help locate the proposition students were taught, but not establish its exact legal scope."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "A mind-map necessarily omits qualifications, procedural context and competing interpretations.",
+            "Do not cite it as authority or as proof of the family's response to any historic correspondence."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0639": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "S. H. Goo's sourcebook reproduces Limitation Act 1980 section 29 on fresh accrual following acknowledgment and places BP Properties Ltd v Buckler in a footnote. This shows a secondary editorial association between the case and the statutory acknowledgment provisions."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "The entry is a research lead for the relationship between the judgment and section 29. Check the exact edition, footnote context and the statute itself before drawing a doctrinal conclusion."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The publisher and edition are not identified in the captured reference.",
+            "A footnote citation does not establish that the case decided every issue addressed by the statutory provision."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0640": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "The Maitland Chambers case summary records that the Court of Appeal considered BP Properties Ltd v Buckler in Colin Dawson Windows Ltd v King's Lynn & West Norfolk BC (2005), a later dispute concerning implied permission during negotiations."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "This is a lead to subsequent judicial consideration. The full 2005 judgment should be read to establish precisely how BP v Buckler was treated and whether the point was distinguished or applied."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "A chambers summary is secondary to the judgment itself.",
+            "The fact that a case was “considered” does not mean its reasoning was approved or followed."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0641": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This extract from Roger J. Smith's Property Law records a textbook description of BP Properties Ltd v Buckler as involving a licence held effective despite the absence of formal acceptance. It is one example of the case's treatment in legal literature."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Use it as a pointer to the author's fuller discussion and compare the wording with the judgment EV-0080 and other editions or footnotes."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The edition, page and full context are not shown in the captured entry.",
+            "A single textbook sentence may omit qualifications and later developments."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0642": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This student paper cites BP Properties Ltd v Buckler in support of a proposition about an adverse possessor not acknowledging the paper owner's title. It documents one secondary use of the case in student work."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "It may help trace how the case is explained in educational material, but the proposition must be checked against the judgment and statutory text."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The paper is not an authoritative legal source; authorship and academic context are not established in the catalogue entry.",
+            "Do not use the paper as evidence of the historical facts or the parties' conduct."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0643": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "The Allen & Overy property review presents BP Properties Ltd v Buckler as a potentially useful unilateral-licence tactic for landowners and notes that several 2005 cases referred to it. This is evidence of a professional-practice interpretation of the decision at that time."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "The review is useful for tracing the practical reception of the judgment and identifying later cases for examination. Its characterisation should be tested against the cited cases, particularly Batsford Estates (1983) Co Ltd v Taylor [2005] EWCA Civ 489."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "A client alert is secondary commentary, not a judicial holding.",
+            "The phrase “useful tactic” is the firm's characterisation, not proof that the tactic was legally effective in every case or on the facts at Llandough."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0644": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "Roger J. Smith's Property Law discusses BP Properties Ltd v Buckler in two distinct contexts: the effect of an obtained but unenforced possession order on a fresh limitation period, and the effect of a lifetime licence met with silence. The author characterises these as routes by which a paper owner may prevent time running."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Keep the two legal mechanisms separate. Trace footnotes 182 and 185 to their authorities and compare each with the full judgment EV-0080 and the statutory provisions in force at the relevant time."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The edition and full surrounding text are not included in the catalogue entry.",
+            "The author's description of an “escape route” is commentary, not a finding about the Buckler parcels or the correctness of the underlying orders."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0645": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This printed local-history account is a secondary source for the remembered local history of Great House Farm. Its reported details include the Williams family's long association with the house, a 1974 preservation petition, archaeological remains reportedly found beneath the dining-room floor, Marconi's stay and the demolition on the night of 6 December 1988. The demolition date agrees with EV-0629 and differs from the “Nov. 1988” line on EV-0631."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "The account supplies leads for records that may be independently testable: the petition and its signatories, the excavation or reburial record, museum accession details and records of Marconi's occupation. The family-history statement is relevant context but is not a title deed or proof of uninterrupted legal possession."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The book's title, author, publisher and library holding remain to be identified in the catalogue metadata.",
+            "The account is secondary; its claims about the soldier, horse, artefacts and petition need corroboration from contemporary records.",
+            "The reported phrase “for generations” does not establish a precise start date, parcel extent or legal estate."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0870": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This British Newspaper Archive search-result preview identifies a South Wales Echo court report dated 21 January 1989, page 2. The catalogue summary says it names Mr Buckler as having lived at Tŷ Mawr (Great House), Llandough, until BP Properties demolished it in late 1988, and concerns a separate incident at Llandough on 29 April 1988."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "At present it is a lead to a contemporaneous press report and a possible source for the public chronology. It should be linked to the complete newspaper page if that can be accessed without purchasing a copy."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "Only a search-result preview was captured; the full page has not been read and the OCR may contain errors.",
+            "The report's account of residence or demolition is a newspaper statement, not proof of title or the legal right to possession.",
+            "The entry is marked withdrawn as a duplicate of MED-0073; use the kept MED record for the same clipping."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0871": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This British Newspaper Archive search-result preview identifies a South Wales Echo court report dated 4 March 1989, page 8. The catalogue summary links the reported charges to the day Tŷ Mawr was demolished and describes the incident as occurring against the background of a long-running ownership dispute."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "It may contribute to the chronology of events surrounding demolition and the immediate aftermath, but only once the full report and its precise wording are available."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The full page has not been read; the current record is a search-result preview with OCR limitations.",
+            "The report's description of a dispute is not a judicial determination of title or proof of the allegations in the criminal proceedings.",
+            "The entry is withdrawn as a duplicate of MED-0075; use the kept MED record instead."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0901": {
+    "interpretation": {
+      "version": "0.2.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What this source contributes",
+          "p": [
+            "This search-result preview points to a South Wales Echo report dated 23 March 1989, page 4, concerning legal proceedings reportedly brought by William Buckler against BP Properties, police, Vale of Glamorgan Borough Council and Llandough Community Council. A later search pass also returned wording about compensation and lack of warning before enforcement of possession."
+          ]
+        },
+        {
+          "h": "A source-identification issue",
+          "p": [
+            "The catalogue records uncertainty over whether the additional wording belongs to the 23 March page 4 report or the 24 March page 6 report, and whether it overlaps with EV-0120. These are unresolved identification questions; do not combine the snippets into one verified quotation or article."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The full newspaper pages have not been read; the search-result preview may contain OCR errors.",
+            "The report of proceedings is not proof of the pleaded facts or the outcome of any claim.",
+            "Use the exact newspaper page and court record, if located, to establish what was filed, alleged and decided."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
   }
 }
