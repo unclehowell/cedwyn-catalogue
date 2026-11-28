@@ -25,7 +25,7 @@ Cloudflare Worker version: 2.3.0
 
 ## Verification
 
-Run the pure matching tests with Node's built-in test runner:
+The 11 unit tests cover normalization, holder matching, draft/oversight distinctions, unverified recipients, record overrides and the live preservation map. Run them with Node's built-in test runner:
 
     node --test tests/preservation.test.js
 
