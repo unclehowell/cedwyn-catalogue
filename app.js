@@ -126,8 +126,12 @@
     var L = Sources.rest.list, G = Sources.rest.get;
     Sources.rest.list = function () {
       return L.apply(this, arguments).then(function (items) {
-        if (items.some(function (r) { return r.kind === 'email'; })) return items;
-        return emIndex().then(function (ix) { return items.concat((ix.records || []).map(emRowFromIndex)); });
+        return emIndex().then(function (ix) {
+          var seen = {};
+          (items || []).forEach(function (r) { if (r && r.kind === 'email') seen[r.id] = 1; });
+          var additions = (ix.records || []).filter(function (x) { return !seen[x[0]]; }).map(emRowFromIndex);
+          return (items || []).concat(additions);
+        });
       });
     };
     Sources.rest.get = function (id) {
@@ -240,7 +244,7 @@
     var body = dialog.querySelector('.preservation-dialog-body');
     var heading = dialog.querySelector('#preservation-dialog-title');
     heading.textContent = 'Preservation correspondence · ' + recordId;
-    body.innerHTML = '<p class="preservation-muted">Loading the public-safe email records from the Emails segment…</p>';
+    body.innerHTML = '<p class="preservation-muted">For ' + esc(recordTitle || recordId) + '. Loading the public-safe email records from the Emails segment…</p>';
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', 'open');
     preservationP.then(function (data) {
       var wanted = (ids || []).filter(Boolean);
@@ -249,7 +253,7 @@
         return SRC.get(ev.email_id).then(function (result) { return { event: ev, record: result && result.item || null }; }).catch(function () { return { event: ev, record: null }; });
       }));
     }).then(function (rows) {
-      var out = '<p class="preservation-muted">Showing the public-safe copy held in the catalogue’s Emails segment. The original mailbox messages and attachments are not changed by this view.</p>';
+      var out = '<p class="preservation-muted">For ' + esc(recordTitle || recordId) + '. Showing the public-safe copy held in the catalogue’s Emails segment. The original mailbox messages and attachments are not changed by this view.</p>';
       rows.forEach(function (entry) {
         var ev = entry.event, rec = entry.record;
         out += '<article class="preservation-email"><h3>' + esc(addedOn(ev.date)) + ' — ' + esc(ev.label || 'Preservation correspondence') + '</h3>';
