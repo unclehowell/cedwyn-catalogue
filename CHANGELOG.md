@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 — 2026-11-28
+- **Interpretation coverage remedy.** Added source-led interpretations to the catalogue's page-only data, including the existing 64 forensic assessment summaries, early evidence records, 1974 architectural survey and 1988 heritage records, and 1989 press leads.
+- **Recovered existing research-page analysis.** Migrated the “Shows / Does not show” readings from the 22 EV-0607–EV-0628 research pages and 15 working-hypothesis pages in the Research Library into the central catalogue browser. Working hypotheses, discarded theories, counter-evidence and tests remain explicitly labelled; no hypothesis is presented as a finding.
+- **Parcel-model correction.** The older three-part “synthetic Parcel A” grouping is expressly marked superseded. The current working model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green.
+- **No-empty-box renderer.** When an authored interpretation is absent, the browser now displays a visibly provisional metadata reading and its limits for record pages and archived-source pages. This fallback is not represented as examination of the original.
+- No central catalogue source record or original artifact was changed.
+
 ## 0.20.0 — 2026-11-24
 - **Llandaff Records PDF in the EV-0833 record page.** The catalogue now maps EV-0833 to the same-origin, repository-hosted complete 1908 PDF while retaining the existing page-53 thumbnail as the passage preview. The page labels the preview accurately, embeds the full volume in a responsive accessible PDF viewer, and provides a separate-tab fallback.
 - Added a separate whole-volume result under Books with the printed Volume II / Book I title. The existing 24 May 1665 passage result remains separately scoped; no central evidence record was edited. The viewer depends on the PDF being merged into `unclehowell/bucklerfamily-estate` under the path tracked by parent PR #49.
