@@ -1,0 +1,30 @@
+name: Catalogue agent-entry checks
+
+on:
+  push:
+    branches: [main, claude/agent-entry-points-2026-11-22]
+    paths:
+      - 'llms.txt'
+      - 'agent-index.json'
+      - 'tests/agent-entrypoints.test.js'
+      - '.github/workflows/agent-entrypoints.yml'
+  pull_request:
+    paths:
+      - 'llms.txt'
+      - 'agent-index.json'
+      - 'tests/agent-entrypoints.test.js'
+      - '.github/workflows/agent-entrypoints.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/agent-entrypoints.test.js
