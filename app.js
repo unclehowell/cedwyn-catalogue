@@ -1,4 +1,4 @@
-/* Cedwyn records browser v0.18.0 (was the catalogue browser) — one front end for every record in the central catalogue.
+/* Cedwyn records browser v0.22.0 (was the catalogue browser) — one front end for every record in the central catalogue.
    Records are read live (REST /api/catalogue today; a GraphQL endpoint can be switched in via CONFIG or ?source=graphql&endpoint=...).
    Record page schema (v0.9.0, 9 Nov 2026, cedwyn-catalogue#30): preview or placeholder + link to the artifact -> record details
    (date, our catalogue reference, where the original(s) are, each linked to OUR archived copy) -> Description -> Transcript (text
