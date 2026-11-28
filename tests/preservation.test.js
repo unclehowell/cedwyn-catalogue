@@ -90,7 +90,7 @@ test('live catalogue holders resolve to the expected earliest evidenced request'
     ['EV-0059', 'HM Land Registry', 'EV-1094'],
     ['TEST-BP', 'BP', 'EV-1105'],
     ['TEST-BP-ARCHIVE', 'BP Archive', 'EV-1509'],
-    ['TEST-HENEB', 'Heneb', 'EV-1786'],
+    ['TEST-HENEB', 'Heneb', 'EV-1516'],
     ['TEST-LOOSEMORES', 'Loosemores', 'EV-2054'],
     ['TEST-CPS', 'Crown Prosecution Service', 'EV-1768'],
     ['TEST-COMPANIES-HOUSE', 'Companies House', 'EV-2052']
