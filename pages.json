@@ -50,36 +50,46 @@
   },
   "EV-0013": {
     "interpretation": {
-      "version": "0.1.0",
-      "updated": "23 November 2026",
+      "version": "0.4.0",
+      "updated": "28 November 2026",
       "sections": [
         {
-          "h": "What the existing record establishes",
+          "h": "Existing research-page interpretation",
           "p": [
-            "The title-history schedule identifies a conveyance dated 23 February 1905 involving the Marquess of Bute and Cardiff Corporation. The current catalogue note associates it with land on the north-east side of Leckwith Road and records a possible sewer or pumping-station connection. The original conveyance and its plan have not yet been examined."
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
           ]
         },
         {
-          "h": "What it does not establish",
-          "li": [
-            "A conveyance or grant involving infrastructure does not, without the operative wording and plan, establish that the freehold was transferred.",
-            "A sewer route or maintenance right is not by itself factual possession of the surface land or a claim to own it.",
-            "The suggested relationship to the Western Sewer and a pumping station remains a research lead until the route and parcel are matched to primary plans."
+          "h": "Open inference D-01 — 1924 drain agreement",
+          "p": [
+            "The source page notes that the 15 May 1924 Bute–J. P. S. Corbett drain agreement appears on WA735527 as the only charge not limited to a plan colour, while it no longer appears on the residual farm title WA231076. A March 1924 archive entry records a sale from Lord Bute to Miss O. S. Corbett of a plot opposite OS field 60. The working inference is that Bute was still dealing with land in the area as owner in 1924."
           ]
         },
         {
-          "h": "The chronology and counter-evidence",
+          "h": "Limits and test",
           "li": [
-            "The 1916 Bute–John Williams tenancy is described in BP Properties Ltd v Buckler [1987] EWCA Civ 2 as a yearly tenancy of 'the whole farm'. The original tenancy and plan remain to be checked, but this is relevant counter-evidence to any suggestion that Bute had already disposed of the entire farm.",
-            "A separate 15 May 1924 Bute–James Pelham Stuart Corbett agreement concerns construction and maintenance of a drain (EV-0015). It is a separate instrument, not proof of a continuous 1905–1924 possession period."
+            "The page expressly says that the May drain agreement has not been shown to serve the March plot; OS field 60 is not the farmhouse plot (OS field 36).",
+            "The 1924 agreement and plan on the WA231076 file and DSA/12/4232 could confirm or refute a route across or beside the house parcel."
           ]
         },
         {
-          "h": "What would resolve the question",
+          "h": "Open theory R-01 — 1938 root of title",
+          "p": [
+            "The page also questions whether the 25 December 1938 Bute to Western Ground Rents conveyance included the farmhouse. If it did not, the 1916 tenancy recital of “the whole of the farm” and BP's later “paper title to the farm” would need explanation. The page offers two possibilities: a later deed brought the house back into the main estate, or the 1916 recital was imprecise."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
           "li": [
-            "Obtain the complete 1905 deed and every plan; identify whether it granted easement rights, conveyed a defined site, or both.",
-            "Plot the 1905 land against the 1916 tenancy, the Western Sewer deposited plans, the 1924 drain agreement and the later first-registration parcel.",
-            "Do not infer adverse possession without evidence of factual possession, intention, absence of consent, exclusion and continuity for the relevant period."
+            "The page notes that paper title was not in issue in the 1987 case and that the NLW limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "The 1916 recital does not identify a parcel plan here. It does not establish that A2 was included. The 1939 DBDT123/7 agreement remains Parcel B only under the current parcel model.",
+            "The 1938 conveyance and plan remain unexamined."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0013-bute-conveyance-1905/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
           ]
         }
       ]
@@ -4704,6 +4714,379 @@
           "h": "Source and editorial status",
           "p": [
             "Migrated from evidence/ev-0291-nlw-bute-catalogue-d153-llandough-33-acres-great-house-farm-limeworks-and-pwllypant-d242-d247-d258/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0058": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page frames a question: whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. It identifies the 1979–80 villa letters, the 1982 warning letter and the 1983 fire as records in the chronology. The hypothesis is that any proven pre-trial knowledge might bear on motive or what the court was told, not on title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A document dated before July 1987 linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count cannot itself prove pre-1987 knowledge. The source page labels this as an open theory, not a finding of concealment, suppression or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0058-ggat-warning-letter-1982/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0167": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Older Parcel A theory — superseded grouping",
+          "p": [
+            "The source page contains an earlier working theory that grouped the 1994 woodland title WA735527, the 1983 farmhouse title WA240304 and the 1970 village green VG41 as three versions of Parcel A. That grouping is superseded and must not be carried forward as the current parcel model. The current model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green."
+          ]
+        },
+        {
+          "h": "What the theory required",
+          "p": [
+            "The earlier theory would require side-by-side plans showing the three legal or statutory areas overlapping the house parcel on the 1939 tenancy plan, together with application papers that did not identify the occupier. Plans showing no overlap would refute it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The older page is a working family hypothesis, not a finding that the titles were fabricated or that all three areas covered the house parcel.",
+            "The title plans and VG41 certified map must be read separately. Do not infer parcel extent from a shared place-name or a title label."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0167-wa231076-title-plan-2026/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0050": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Fair account of the Court of Appeal",
+          "p": [
+            "The source page expressly recognises that the 1987 Court of Appeal treated the 31 October 1974 correspondence as creating a licence, and held that Mary's possession was no longer adverse from that date because she did not repudiate the offer. Any interpretation of the letters must state that judicial conclusion fairly before testing the underlying documents or later legal criticism. The letters alone do not prove fraud or invalidate the separate title chain."
+          ]
+        },
+        {
+          "h": "Open theory I-01 — 1962 → 1974 → 1983 sequence",
+          "p": [
+            "The source page sets out the 11 December 1962 possession order, the 1974 County Court plea that the claim was barred, the September 1974 leave to enforce the order, the 31 October 1974 lifetime licence letters, and the separate 30 November 1982 fields and 23 February 1983 farmhouse registration applications. It asks whether these steps were connected, while expressly noting that no document read so far shows they were planned together."
+          ]
+        },
+        {
+          "h": "Why 1983 — open inference W-01 and counter-reading W-02",
+          "p": [
+            "A BP spokesman was reported in the 1988 press cutting as saying that when Mrs Buckler died in 1983 it became clear her son would not leave and proceedings began in May 1984. The working inference is that her death set the timing of the 1984 action. The source page also records the counter-reading: BP may simply have kept its 1974 promise not to commence proceedings while she personally lived there. The Court of Appeal's criticism of unilateral licences is a criticism of the legal device, not a finding of bad faith in this case."
+          ]
+        },
+        {
+          "h": "Open legal questions L-01 to L-03",
+          "li": [
+            "L-01 asks whether BP Properties had a binding agreement to buy by 31 October 1974, given the later conveyance and plan dates. An unwritten agreement is not automatically void; internal group records or an earlier contract could answer the point.",
+            "L-02 asks whether Mary or her solicitors sent a post-31 October 1974 rejection of the licence. The source page says the family account is that permission was rejected, but the Court of Appeal found no repudiation. A letter in the family solicitors' file, BP's list of documents or a reply to the November 1974 press letter would be important; absence from a complete file would weaken the account.",
+            "L-03 compares the letters' statement that sale to BP Properties was the only way to safeguard occupation with the 1975 conveyance's retained land and 80-year road/sewer rights. This is an open question about the stated purpose and deed structure; standard-form drafting with no development plan is a counter-explanation."
+          ]
+        },
+        {
+          "h": "Discarded theories",
+          "li": [
+            "The company-name theory is discarded: BP Properties Limited existed from 1961 and the Trust name used in the letters was a short form; the judgment also recorded that Mary was referred to as Mrs Williams.",
+            "The theory that the 31 October 1974 letter falsely said bailiff instructions had been withdrawn is discarded because withdrawing instructions and withdrawing a warrant are distinct steps and the court had both facts.",
+            "The theory that an October 1986 twelve-year deadline forced BP to register and act is discarded: the relevant period from the 11 December 1962 possession order ended on 11 December 1974, not October 1986."
+          ]
+        },
+        {
+          "h": "What would resolve the open questions",
+          "li": [
+            "The complete 1974 County Court file and leave-to-enforce application.",
+            "The 1974 correspondence and any response or rejection from Mary or her solicitors.",
+            "The 1975 conveyance, plan, BP internal files and the 1982–83 registration papers, keeping WA231076 (fields, Form 1E) separate from WA240304 (farmhouse, Form 1C)."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0050-1974-bp-licence-letters/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0068": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire are identified as relevant chronology. The hypothesis, if established, would concern motive or what the court was told, not title."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "A 1994 burial record does not prove earlier knowledge. This remains an open, evidence-dependent theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0068-burnt-relics-years-of-digs/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0089": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Open inference W-01 — why proceedings began in 1984",
+          "p": [
+            "The existing research page places the 31 October 1974 BP promise not to commence proceedings until Mary no longer personally lived at the house alongside a 1988 press statement attributed to a BP spokesman: that after her death in 1983 it became clear her son would not leave and proceedings began in May 1984. The working inference is that her death set the timing of the 1984 action. The newspaper title and full page were not identified in the source page."
+          ]
+        },
+        {
+          "h": "Counter-reading W-02",
+          "p": [
+            "The same chronology is consistent with BP simply keeping its 1974 promise not to evict Mary during her lifetime. The Court of Appeal's criticism of the unilateral-licence device is not a finding of bad faith."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "The full newspaper page and correct publication/date.",
+            "BP's internal 1983–84 file showing whether the decision to commence proceedings was tied to Mary's death or another documented trigger.",
+            "Evidence that BP planned or began proceedings against Mary during her lifetime would weaken the reported explanation."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0089-chainsaw-farmer-vows-fight-on/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0029": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Discarded theory R-04 — a continuing 1974 pending land action",
+          "p": [
+            "The existing research page considers whether a pending land action from the 1974 proceedings had been registered and remained in force when the February 1983 farmhouse application was made. It marks the theory discarded because a pending-action registration lapses after five years unless renewed; a 1974 entry would therefore have lapsed by late 1979."
+          ]
+        },
+        {
+          "h": "What could revive the question",
+          "p": [
+            "A renewal entry in the Land Charges Department would require the issue to be revisited. The page identifies no such renewal in the material reviewed."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "This is a bounded legal-record conclusion, not proof that no other notice, claim or communication existed. It should not be used as evidence that the Registry knew of Mary's claim in 1983."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0029-local-land-charges-dcvg-c-7/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0094": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The existing research page links the 1988 demolition, the missing Cadw file and official statements that files “would have been destroyed” as questions about how the listing request was handled. It also states that these events post-date the 31 July 1987 Court of Appeal judgment and cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken it",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or its destruction record would clarify the listing process.",
+            "A documented routine destruction schedule covering the file would weaken the concern."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The photograph records the building's condition; it does not establish why listing was refused, what the decision-maker considered, or that records were deliberately destroyed."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0094-cadw-barn-survey-photo-1988/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0106": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The existing research page groups the demolition, missing Cadw file and official statements that files “would have been destroyed” as questions about how the listing request was handled. It expressly notes that the events occurred after the 31 July 1987 Court of Appeal judgment and therefore cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken it",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or its destruction record would clarify what was considered and what happened to the file.",
+            "A documented routine destruction schedule covering the file would weaken the concern."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The newspaper report is evidence of what was reported about the demolition, not proof of the reasons for the listing decision or of deliberate destruction or concealment."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0106-tears-flow-farmhouse-razed-1988/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0039": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page contains a working interpretation separate from its record transcription. Its propositions are explicitly labelled as inference, theory, a reading against the case or a discarded theory — not findings."
+          ]
+        },
+        {
+          "h": "Discarded theory H-06 — what the March 1965 offer covered",
+          "p": [
+            "The existing research page marks as discarded the theory that the March 1965 offer to Mrs Buckler concerned the eastern fields previously held by her husband rather than the farmhouse. Its reason is that the 1987 judgment describes the offer to her as one of the farmhouse and garden."
+          ]
+        },
+        {
+          "h": "Limits and next check",
+          "p": [
+            "This is based on the judgment's summary of the offer, not independent inspection of the 1965 letter. The agents' 1965 file would confirm whether any separate offer or schedule named the eastern fields."
+          ]
+        },
+        {
+          "h": "Parcel relevance",
+          "p": [
+            "The page's reading supports keeping the farmhouse/garden offer distinct from the earlier eastern-fields tenancy. It does not establish the extent of A2 beyond the wording of the offer and its plan, if any."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0039-wgr-tenancy-offers-1959-1965/index.html in unclehowell/cedwyn-research. The original page should be consulted for its full evidence schedule and version history. The migration preserves the stated uncertainty and does not independently verify the underlying primary records."
           ]
         }
       ]
