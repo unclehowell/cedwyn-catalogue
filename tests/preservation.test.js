@@ -52,3 +52,17 @@ test('does not assign preservation coverage to an explicitly out-of-scope record
   assert.equal(m.outOfScope, true);
   assert.equal(m.events.length, 0);
 });
+
+test('does not promote an unverified register-only recipient to the first evidenced request', () => {
+  const d = {
+    events: [
+      { id: 'EV-early', date: '2026-05-29', is_request: true, recipients: [{ name: 'Heneb', aliases: ['Heneb'], request_verified: false }] },
+      { id: 'EV-visible', date: '2026-10-21', is_request: true, recipients: [{ name: 'Heneb', aliases: ['Heneb'] }] }
+    ],
+    drafts: [],
+    record_overrides: {}
+  };
+  const m = P.match({ id: 'EV-HENEB', kind: 'evidence', holder: 'Heneb' }, d);
+  assert.equal(m.first.event.id, 'EV-visible');
+  assert.equal(m.events.length, 2);
+});
