@@ -12,7 +12,7 @@
 // 2.1.1: og:image size for a logo is its real 192 x 192.
 // 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
