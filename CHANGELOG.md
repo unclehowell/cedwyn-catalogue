@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0 — 2026-11-28
+- **Record-level preservation coverage.** Every non-email record page now shows a preservation panel, matched against its recorded holder and the audited sent-request register. The panel distinguishes a sent request, preservation consideration, retention request, enquiry, oversight referral, draft-only state and an unverified/no-match state.
+- **Date opens the source email.** Selecting the first evidenced request date opens an accessible modal containing the public-safe email record(s) from the catalogue's Emails segment, with a direct link to each email record. Follow-ups are retained in the same modal; drafts are never presented as sent requests.
+- **First-request audit corrected.** The sent-email review found earlier requests than the 11 November Preservation Register dates: Cadw (17 May, EV-1047), Loosemores (26 May, recovered as EV-2054), HM Land Registry (3 June, EV-1094), South Wales Police (7 June, EV-1104), and Wales Office (29 August, EV-1367). BP's 7 June EV-1105 refers to an earlier 15 May notice that could not be located; the UI flags that date as unverified.
+- **Llandough minutes qualification.** EV-0266 / N13886486 (P35/11–29) is linked conditionally to Glamorgan Archives' 29 May notice EV-1073: only minutes concerning Great House Farm / Tŷ Mawr may be within scope, not the whole 1982–2000 series. A13532569 remains an archive-level authority record, not an individual record with its own preservation date.
+- **Email segment integration.** Added a staged email-source selector for the central email backfill PR and merge missing archive rows into the Emails tab even when the REST API already returns some email records. Helper logic is covered by Node's built-in test runner.
+- No preservation emails were sent, no original mailbox messages or attachments were changed, and no central evidence record was edited in this browser repository. The holder-level audit remains explicitly partial; a missing match is not proof that no request exists.
+
 ## 0.21.0 — 2026-11-28
 - **Interpretation coverage remedy.** Added source-led interpretations to the catalogue's page-only data, including the existing 64 forensic assessment summaries, early evidence records, 1974 architectural survey and 1988 heritage records, and 1989 press leads.
 - **Recovered existing research-page analysis.** Migrated the “Shows / Does not show” readings from EV-0607–EV-0628 and all 77 evidence pages found with an existing interpretation section in the Cedwyn Research Library into the central catalogue browser. Working hypotheses, discarded theories, counter-evidence and tests remain explicitly labelled; no hypothesis is presented as a finding.
