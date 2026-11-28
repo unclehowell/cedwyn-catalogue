@@ -7,11 +7,7 @@ One front end for every record in the central Cedwyn catalogue (evidence, artifa
 - **Search:** `?q=ministry+of+defence`, `?kind=evidence`, `?sort=new`
 
 ## Where the data comes from
-The source of truth is the central catalogue (unclehowell/cedwyn, `data/core`), served at
-`https://cedwyn.bucklerfamily.estate/api/catalogue`. This repo holds **no copy of the records**: the browser reads them live in the
-reader's browser (REST: `GET /api/catalogue?limit=500&offset=N` for the list, `GET /api/catalogue/<id>` for one record).
-So a record added to the catalogue appears here, with its own page, as soon as the API serves it (the API caches for up to 5 minutes).
-No build step and no extra commit are needed per record.
+The source of truth is the central catalogue (unclehowell/bucklerfamily-estate, data/core), served at https://bucklerfamily.estate/api/catalogue. This repo holds no copy of the records: the browser reads them live in the reader's browser (REST: GET /api/catalogue?limit=500&offset=N for the list, GET /api/catalogue/<id> for one record). A record added to the catalogue appears here as soon as the API serves it (the API caches for up to 5 minutes). No build step and no extra commit are needed per record.
 
 ## Record page layout (the standard; schema of 9 Nov 2026, issue #30)
 1. **Preview** — the artifact itself (its derived thumbnail) or a labelled placeholder, with the link to the artifact. The link opens **our archived copy**, never the external site; where no archived copy is held yet the caption states that and there is no link. Records held privately (subject-access or personal data) show "Document held privately — personal data".
@@ -23,7 +19,14 @@ No build step and no extra commit are needed per record.
 
 ## Files
 - `index.html` — page shell and styles. `app.js` — routing, search, record pages, and the data layer.
-- `pages.json` — page-only extras keyed by record ID (interpretation text, public-safe extracts). **Add-only.** It never holds or changes record data (catalogue lock).
+- pages.json — page-only extras keyed by record ID (interpretation text, public-safe extracts). Add-only; it never holds or changes record data (catalogue lock).
+- preservation.json and preservation.js — page-only preservation coverage events, holder aliases, first-request dates, source email IDs, draft-only entries, scope qualifications and record-specific overrides. The helper matches by holder and explicit overrides; it does not send email or alter central evidence records. The date button opens the public-safe email copy from the Emails segment.
+- The Emails segment reads data/core/records/emails/index.json and emails-NN.json from unclehowell/bucklerfamily-estate. Production uses main; this release can be previewed with the query parameter emails=preservation-staged, which reads the companion email-backfill branch until that data PR is merged.
+
+## Preservation coverage
+The record-page panel displays the earliest located sent request that matches the record's declared holder, followed by related correspondence. It distinguishes formal notices from preservation consideration, retention requests, enquiries and oversight referrals. A record-level override can qualify series-level coverage (for example, EV-0266 / N13886486). A no-match means the holder/scope has not been verified in the current audit; it is not proof that no request was made. Draft-only entries are never counted as sent.
+
+The current audit is a first-pass holder-level mapping, not a completed item-by-item legal determination. It records recipient evidence and scope limitations in preservation.json. A13532569 is an archive-level authority record and is not assigned a separate preservation date.
 
 ## Switching to GraphQL later
 `app.js` has two interchangeable sources with the same output shape: `rest` (today) and `graphql`. Set `CONFIG.source='graphql'` and
