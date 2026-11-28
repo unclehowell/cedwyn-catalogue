@@ -204,7 +204,9 @@
     var ids = m.events.map(function (x) { return x.event.id; }).filter(Boolean);
     var title = r.title || r.id, attr = ' data-preservation-events="' + esc(ids.join(',')) + '" data-preservation-record="' + esc(r.id) + '" data-preservation-title="' + esc(title) + '" aria-haspopup="dialog"';
     var h = '<section class="preservation-panel"><h2>Record preservation</h2>';
-    if (m.outOfScope) {
+    if (audit.status === 'unavailable') {
+      h += '<p class="preservation-muted">Preservation coverage data could not be loaded; no status has been inferred.</p>';
+    } else if (m.outOfScope) {
       h += '<p class="preservation-muted">This record is explicitly marked out of scope; no preservation date is assigned.</p>';
     } else if (m.first) {
       var ev = m.first.event, recipient = m.first.recipients[0] || {};
@@ -245,6 +247,8 @@
     var heading = dialog.querySelector('#preservation-dialog-title');
     heading.textContent = 'Preservation correspondence · ' + recordId;
     body.innerHTML = '<p class="preservation-muted">For ' + esc(recordTitle || recordId) + '. Loading the public-safe email records from the Emails segment…</p>';
+    var requestToken = (dialog._preservationRequestToken || 0) + 1;
+    dialog._preservationRequestToken = requestToken;
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', 'open');
     preservationP.then(function (data) {
       var wanted = (ids || []).filter(Boolean);
@@ -253,6 +257,7 @@
         return SRC.get(ev.email_id).then(function (result) { return { event: ev, record: result && result.item || null }; }).catch(function () { return { event: ev, record: null }; });
       }));
     }).then(function (rows) {
+      if (dialog._preservationRequestToken !== requestToken) return;
       var out = '<p class="preservation-muted">For ' + esc(recordTitle || recordId) + '. Showing the public-safe copy held in the catalogue’s Emails segment. The original mailbox messages and attachments are not changed by this view.</p>';
       rows.forEach(function (entry) {
         var ev = entry.event, rec = entry.record;
@@ -273,6 +278,7 @@
       });
       body.innerHTML = rows.length ? out : '<p class="preservation-muted">No linked email records were found for this preservation entry.</p>';
     }).catch(function (err) {
+      if (dialog._preservationRequestToken !== requestToken) return;
       body.innerHTML = '<p class="preservation-muted">The email records could not be loaded (' + esc(err && err.message || 'unknown error') + ').</p>';
     });
   }
