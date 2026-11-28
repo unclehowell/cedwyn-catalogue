@@ -2,10 +2,10 @@
 
 ## 0.21.0 — 2026-11-28
 - **Interpretation coverage remedy.** Added source-led interpretations to the catalogue's page-only data, including the existing 64 forensic assessment summaries, early evidence records, 1974 architectural survey and 1988 heritage records, and 1989 press leads.
-- **Recovered existing research-page analysis.** Migrated the “Shows / Does not show” readings from the 22 EV-0607–EV-0628 research pages and 15 working-hypothesis pages in the Research Library into the central catalogue browser. Working hypotheses, discarded theories, counter-evidence and tests remain explicitly labelled; no hypothesis is presented as a finding.
+- **Recovered existing research-page analysis.** Migrated the “Shows / Does not show” readings from EV-0607–EV-0628 and all 77 evidence pages found with an existing interpretation section in the Cedwyn Research Library into the central catalogue browser. Working hypotheses, discarded theories, counter-evidence and tests remain explicitly labelled; no hypothesis is presented as a finding.
 - **Parcel-model correction.** The older three-part “synthetic Parcel A” grouping is expressly marked superseded. The current working model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green.
 - **No-empty-box renderer.** When an authored interpretation is absent, the browser now displays a visibly provisional metadata reading and its limits for record pages and archived-source pages. This fallback is not represented as examination of the original.
-- No central catalogue source record or original artifact was changed.
+- Final explicit page-only coverage after migration: 207 interpretation entries (143 evidence records and 64 forensic assessments). No central catalogue source record or original artifact was changed.
 
 ## 0.20.0 — 2026-11-24
 - **Llandaff Records PDF in the EV-0833 record page.** The catalogue now maps EV-0833 to the same-origin, repository-hosted complete 1908 PDF while retaining the existing page-53 thumbnail as the passage preview. The page labels the preview accurately, embeds the full volume in a responsive accessible PDF viewer, and provides a separate-tab fallback.
