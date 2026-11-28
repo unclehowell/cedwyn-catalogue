@@ -26,7 +26,7 @@
       "A holder match means the request was addressed to that custodian for records relating to Great House Farm / Tŷ Mawr or the specific subject in the email. It does not mean every record held by that institution is within scope.",
       "A13532569 is an archive-level authority/repository identifier, not an individual hospital record or a separate preservation request. No date is assigned to it independently.",
       "BP email EV-1105 (7 June 2026) refers to a prior notice dated 15 May 2026. The original 15 May notice was not found in the connected Sent mailbox search. The UI therefore treats 7 June as the earliest verified BP corporate request and flags 15 May as unverified.",
-      "The Preservation Register cross-references Heneb to the 29 May EV-1071 message ID, but Heneb is not visible in the public email metadata. The 29 May recipient attribution remains unverified; the 28 September EV-1516 notice is the first directly visible Heneb notice.",
+      "The Preservation Register cross-references Heneb to the 29 May EV-1071 message ID, but Heneb is not visible in the public email metadata. Treat that recipient attribution as unverified. The first directly visible Heneb preservation request is EV-1786 (21 October).",
       "EV-0266 represents the broad P35/11–29 Llandough Community Council minutes series (1982–2000). Glamorgan Archives was sent a preservation notice on 29 May (EV-1073), but only minute entries concerning Great House Farm / Tŷ Mawr fall within the stated request scope; the whole series is not established as covered.",
       "EV-1213 (Audit Wales / ICO / SFO) and EV-1561 (CPS) are oversight/referral correspondence, not direct custodian preservation holds. The first direct CPS preservation request located is EV-1768.",
       "EV-1689 is an RICS enquiry asking whether a preservation notice is appropriate; it is not confirmation of a hold.",
@@ -123,7 +123,8 @@
             "Glamorgan-Gwent Archaeological Trust"
           ],
           "evidence": "preservation_register_cross_reference",
-          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution.",
+          "request_verified": false
         }
       ],
       "note": "The 11 November Preservation Register cross-references Heneb to this message ID, but Heneb is not visible in the public email metadata. Treat that recipient attribution as unverified until the original BCC/recipient evidence is checked."
@@ -1037,7 +1038,7 @@
           "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
         }
       ],
-      "note": "Asks Heneb to keep the physical source file unchanged and not weed it while the enquiry is open; the first register-linked notice is EV-1516 (28 September), subject to the unverified 29 May cross-reference in EV-1071."
+      "note": "Asks Heneb to keep the physical source file unchanged and not weed it while the enquiry is open; this is the first directly visible Heneb request. The 29 May EV-1071 attribution is register-only and unverified."
     },
     {
       "id": "EV-1823",
