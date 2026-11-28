@@ -82,8 +82,9 @@
 
   /* ---- v0.10.0 (10 Nov 2026): email records (kind email, ids in the EV series from EV-0906), one catalogue record per message (core schema 0.4.0).
      The central catalogue serves them through the REST API once loaded; until the API has kind=email rows, they are read from the
-     catalogue's own record files (unclehowell/cedwyn data/core/records/emails/: index.json + emails-NN.json). Same row shape either way. */
-  var EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/' + (/^\/catalogue-preview\//.test(location.pathname) || P.get('emails') === 'staged' ? 'catalogue-emails-v0.4.0' : 'main') + '/data/core/records/emails/';
+     catalogue's own record files (unclehowell/bucklerfamily-estate data/core/records/emails/: index.json + emails-NN.json). Same row shape either way. */
+  var EMAIL_BRANCH = P.get('emails') === 'preservation-staged' ? 'feature/issue-85-preservation-email-backfill' : (/^\/catalogue-preview\//.test(location.pathname) || P.get('emails') === 'staged' ? 'catalogue-emails-v0.4.0' : 'main');
+  var EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/' + EMAIL_BRANCH + '/data/core/records/emails/';
   var emIndexP = null, emPartP = {};
   function emIndex() { return emIndexP || (emIndexP = getJSON(EMAILS + 'index.json').catch(function () { return { records: [] }; })); }
   function emRowFromIndex(x) {                               // [id, datetime, s|r, institutions[], from, subject, thread, transcript_public, part, attachments]
@@ -190,6 +191,92 @@
      carries a TBD marker, with the marker's own anchor (page#tbd-NNNN-n). A TBD id that the catalogue does not serve yet is shown as a
      proposed entry. Nothing here edits a record. — Sion's Tab agent */
   var tbdP = getJSON('tbd.json?v=' + Math.floor(Date.now() / 300000)).catch(function () { return { entries: {} }; });
+  var preservationP = getJSON('preservation.json?v=0.22.0').catch(function () { return { events: [], drafts: [], record_overrides: {}, audit: { status: 'unavailable' } }; });
+  function preservationBlock(r, data) {
+    if (!r || r.kind === 'email') return '';
+    var CP = window.CedwynPreservation;
+    if (!CP) return '<section class="preservation-panel"><h2>Record preservation</h2><p class="preservation-muted">Preservation coverage helper is unavailable; no status has been inferred.</p></section>';
+    var m = CP.match(r, data || {}), audit = data && data.audit || {};
+    var ids = m.events.map(function (x) { return x.event.id; }).filter(Boolean);
+    var title = r.title || r.id, attr = ' data-preservation-events="' + esc(ids.join(',')) + '" data-preservation-record="' + esc(r.id) + '" data-preservation-title="' + esc(title) + '" aria-haspopup="dialog"';
+    var h = '<section class="preservation-panel"><h2>Record preservation</h2>';
+    if (m.outOfScope) {
+      h += '<p class="preservation-muted">This record is explicitly marked out of scope; no preservation date is assigned.</p>';
+    } else if (m.first) {
+      var ev = m.first.event, recipient = m.first.recipients[0] || {};
+      h += '<p><strong>First evidenced request:</strong> <button type="button" class="preservation-date"' + attr + '>' + esc(addedOn(ev.date)) + '</button> <span>to ' + esc(recipient.name || 'record holder') + '</span></p>';
+      h += '<p class="preservation-muted">' + esc(ev.label || 'Preservation correspondence') + (ev.note ? '. ' + esc(ev.note) : '') + '</p>';
+      if (recipient.evidence === 'preservation_register_cross_reference') h += '<p class="preservation-muted">Recipient attribution is sourced from the Preservation Register; it is not visible in the public email metadata.</p>';
+      if (m.override && m.override.note) h += '<p class="preservation-muted">' + esc(m.override.note) + '</p>';
+      if (m.events.length > 1) h += '<p class="preservation-muted">' + (m.events.length - 1) + ' additional related message(s) are available in the correspondence modal.</p>';
+    } else if (m.events.length) {
+      var related = m.events[0].event;
+      h += '<p>No direct custodian preservation request is evidenced for this holder. Related preservation / oversight correspondence: <button type="button" class="preservation-date"' + attr + '>' + esc(addedOn(related.date)) + '</button> — ' + esc(related.label || 'related correspondence') + '.</p>';
+      if (related.note) h += '<p class="preservation-muted">' + esc(related.note) + '</p>';
+    } else if (m.drafts.length) {
+      h += '<p class="preservation-muted">A preservation request draft is recorded for ' + esc(m.drafts.map(function (d) { return d.institution; }).join(', ')) + ', but no sent request is evidenced in this audit.</p>';
+    } else if (!m.hasHolder) {
+      h += '<p class="preservation-muted">No holder is recorded for this item, so preservation coverage cannot yet be matched.</p>';
+    } else {
+      h += '<p class="preservation-muted">No verified preservation request has been matched to this record’s recorded holder in the current audit. This is an audit gap, not proof that no request exists.</p>';
+    }
+    if (m.drafts.length && m.first) h += '<p class="preservation-muted">A separate draft is also recorded for ' + esc(m.drafts.map(function (d) { return d.institution; }).join(', ')) + '; drafts are not counted as sent requests.</p>';
+    if (audit.status === 'partial_holder_level_audit') h += '<p class="preservation-muted">First-pass holder-level audit. The date is the earliest located sent request in the current email archive; recipient evidence and item-level scope are qualified above.</p>';
+    h += '</section>';
+    return h;
+  }
+  function openPreservationModal(ids, recordId, recordTitle) {
+    var dialog = document.getElementById('preservation-dialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'preservation-dialog';
+      dialog.className = 'preservation-dialog';
+      dialog.setAttribute('aria-labelledby', 'preservation-dialog-title');
+      dialog.innerHTML = '<div class="preservation-dialog-head"><h2 id="preservation-dialog-title">Preservation correspondence</h2><button type="button" class="preservation-dialog-close" data-preservation-close>Close</button></div><div class="preservation-dialog-body"></div>';
+      document.body.appendChild(dialog);
+      dialog.querySelector('[data-preservation-close]').addEventListener('click', function () { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); } });
+    }
+    var body = dialog.querySelector('.preservation-dialog-body');
+    var heading = dialog.querySelector('#preservation-dialog-title');
+    heading.textContent = 'Preservation correspondence · ' + recordId;
+    body.innerHTML = '<p class="preservation-muted">Loading the public-safe email records from the Emails segment…</p>';
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', 'open');
+    preservationP.then(function (data) {
+      var wanted = (ids || []).filter(Boolean);
+      var events = (data.events || []).filter(function (ev) { return wanted.indexOf(ev.id) >= 0; });
+      return Promise.all(events.map(function (ev) {
+        return SRC.get(ev.email_id).then(function (result) { return { event: ev, record: result && result.item || null }; }).catch(function () { return { event: ev, record: null }; });
+      }));
+    }).then(function (rows) {
+      var out = '<p class="preservation-muted">Showing the public-safe copy held in the catalogue’s Emails segment. The original mailbox messages and attachments are not changed by this view.</p>';
+      rows.forEach(function (entry) {
+        var ev = entry.event, rec = entry.record;
+        out += '<article class="preservation-email"><h3>' + esc(addedOn(ev.date)) + ' — ' + esc(ev.label || 'Preservation correspondence') + '</h3>';
+        if (ev.note) out += '<p class="preservation-email-meta">' + esc(ev.note) + '</p>';
+        if (rec) {
+          out += emailBlock(rec);
+          var bodyText = rec.body || rec.transcript || '';
+          if (bodyText) out += '<div class="preservation-email-body"><blockquote class="verbatim">' + rdx(txt(bodyText, rec.id), rec.id) + '</blockquote></div>';
+          else out += '<p class="preservation-muted">The email record is present in the Emails segment, but its public transcript is not available.</p>';
+          out += '<p class="preservation-email-meta"><a href="?id=' + encodeURIComponent(ev.email_id) + '" target="_blank" rel="noopener" data-no-router>Open email record in the Emails segment</a></p>';
+        } else {
+          out += '<p class="preservation-muted">Email record ' + esc(ev.email_id) + ' could not be loaded from the current Emails segment. The reference remains recorded in the preservation audit.</p>';
+        }
+        out += '</article>';
+      });
+      body.innerHTML = rows.length ? out : '<p class="preservation-muted">No linked email records were found for this preservation entry.</p>';
+    }).catch(function (err) {
+      body.innerHTML = '<p class="preservation-muted">The email records could not be loaded (' + esc(err && err.message || 'unknown error') + ').</p>';
+    });
+  }
+  app.addEventListener('click', function (e) {
+    var button = e.target.closest && e.target.closest('[data-preservation-events]');
+    if (!button) return;
+    e.preventDefault();
+    var ids = (button.getAttribute('data-preservation-events') || '').split(',').filter(Boolean);
+    openPreservationModal(ids, button.getAttribute('data-preservation-record') || '', button.getAttribute('data-preservation-title') || '');
+  });
 
   /* ---- search (v0.5.0): Google-style home, tabs, galleries, real thumbnails ---- */
   var all = null, shown = 30;
@@ -822,8 +909,8 @@
   function renderRecord(id) {
     if (/^TBD-/.test(id)) return renderTBD(id);
     foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
-    Promise.all([SRC.get(id), pagesP, thumbsP, extraP, wbP, logosP]).then(function (a) {
-      var r = a[0].item, links = a[0].links, extra = (a[1] || {})[id] || null, srcs = srcsFor(id, a[3]);
+    Promise.all([SRC.get(id), pagesP, thumbsP, extraP, wbP, logosP, preservationP]).then(function (a) {
+      var r = a[0].item, links = a[0].links, extra = (a[1] || {})[id] || null, srcs = srcsFor(id, a[3]) , preservation = a[6] || {};
       if (!r) throw new Error('not found');
       var d = r.data || {}; ttl(r.id + ' · ');
       var rel = {}; (links || []).forEach(function (l) { var t = l.target || l.to || l.id || l.dst; if (t && t !== r.id) rel[t] = 1; });
@@ -838,6 +925,7 @@
       h += recordPdf(r);
       h += shareRow('id', r.id, r.id + ': ' + r.title, 1);
       h += metaBlock(r, srcs);
+      h += preservationBlock(r, preservation);
       h += '<h2>Description</h2>';
       var desc = [r.summary, d.description && d.description !== r.summary ? d.description : '', d.provenance].filter(Boolean);
       if (desc.length) h += desc.map(function (p) { return '<p>' + txt(p, r.id) + '</p>'; }).join('');
@@ -896,7 +984,7 @@
     Promise.all([SRC.list(), extraP, thumbsP, wbP, logosP, tbdP]).then(function (x) { TBDX = x[5]; all = build(x[0], x[1]); if (sk) renderSource(sk); else renderList(); }).catch(function (e) { app.innerHTML = '<div class="err">The records could not be read (' + esc(e.message) + '). Try again in a moment.</div>'; });
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="?"]'); if (!a || e.metaKey || e.ctrlKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="?"]'); if (!a || a.target === '_blank' || a.hasAttribute('data-no-router') || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); if (!/[?&](id|src)=/.test(a.getAttribute('href'))) shown = 30; route(); window.scrollTo(0, 0);
   });
   window.addEventListener('popstate', route);
