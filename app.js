@@ -28,7 +28,8 @@
    artist's impression whose words come only from its own fields, labelled as reconstructed; every result opens a page whose
    address carries its UID (?id=);
    a source file that a record describes folds into that record (sources.json 'rec' index); other sources are labelled
-   'Uncatalogued source' and open ?src=<key>. Record page: UID and title, preview, description, transcript, interpretation. — Tab agent    v0.18.0 (28 Nov 2026): every record and archived-source page now renders a provisional, explicitly metadata-based interpretation when no authored interpretation exists; it separates catalogue description from source examination and states the limits. Authored record/page interpretations take precedence. The fallback is a visible research placeholder, not a claim that the underlying source has been read.\n   v0.17.0 (12 Nov 2026, cedwyn-catalogue#39): a TBD (to be determined) result type after PDF (it folds into More on a phone).
+   'Uncatalogued source' and open ?src=<key>. Record page: UID and title, preview, description, transcript, interpretation. — Tab agent    v0.18.0 (28 Nov 2026): every record and archived-source page now renders a provisional, explicitly metadata-based interpretation when no authored interpretation exists; it separates catalogue description from source examination and states the limits. Authored record/page interpretations take precedence. The fallback is a visible research placeholder, not a claim that the underlying source has been read.
+   v0.17.0 (12 Nov 2026, cedwyn-catalogue#39): a TBD (to be determined) result type after PDF (it folds into More on a phone).
    TBD results use the Images gallery layout with a TBD card; a TBD entry page shows what is not yet known and "Cited by": every page
    statement carrying a TBD marker, each linked to that marker's own anchor (page#tbd-NNNN-n). Page data in tbd.json; no record edited.
 */
