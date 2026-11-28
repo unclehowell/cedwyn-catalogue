@@ -18,10 +18,10 @@ Cloudflare Worker version: 2.3.0
 
 ## Data and privacy
 
-- Four sent emails were recovered into the central email archive as EV-2051–EV-2054. Five existing October emails (EV-1922, EV-1926, EV-1933, EV-1940 and EV-1947) received public-safe transcript backfills.
+- Four sent emails were recovered into the central email archive as EV-2051–EV-2054. Six existing emails (EV-1516, EV-1922, EV-1926, EV-1933, EV-1940 and EV-1947) received public-safe transcript backfills. EV-1516 is the 28 September multi-recipient notice; its sender email address is redacted and one original attachment is not reproduced.
 - The Treescene and earlier Loosemores messages use public-safe extracts; five Treescene attachments and all original mailbox data remain in Gmail. No original email or attachment was altered.
 - No emails were sent by this change. No central evidence record was edited in cedwyn-catalogue.
-- The holder-level audit remains partial. A missing match is an audit gap, not proof that no request exists; recipient and item-level scope qualifications are retained in preservation.json.
+- All 46 email records linked from the preservation map now have public-safe transcripts in the staged email archive. The holder-level audit remains partial. A missing match is an audit gap, not proof that no request exists; recipient and item-level scope qualifications are retained in preservation.json.
 
 ## Verification
 
