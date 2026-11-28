@@ -6352,5 +6352,836 @@
         }
       ]
     }
+  },
+  "EV-0054": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0054-ggat-wales-west-roman-villa-letters/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0081": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The source page groups the 1988 demolition, missing Cadw file and official statements that files “would have been destroyed” as questions about how the listing request was handled. It also records the key limit: these events post-date the 31 July 1987 Court of Appeal judgment and cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken it",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or its destruction record would clarify the process.",
+            "A documented routine destruction schedule covering the file would weaken the concern."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "This is a later heritage-records question, not proof of deliberate destruction or concealment and not a standalone ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0081-cadw-letter-minister-spot-listing/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0093": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The source page places the 1975 reserved road/sewer rights, the 1986 BP Properties charge to Intercontinental and the 1988 BP Pension Fund sale of about 1,300 acres in South Wales in one chronology. Its limited inference is that registered title may have made land easier to sell for development; it states that no material read so far ties the 1982–83 registration filings to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The theory that the sale was pre-arranged before the 1987 judgment is marked discarded on the buyer's financing and tender chronology. The 1986 charge is treated as a commercial relationship, not proof of a Llandough transaction."
+          ]
+        },
+        {
+          "h": "What would resolve S-01",
+          "li": [
+            "TNA WA 9/49 board papers and the 1988 sale schedule, especially whether Great House Farm was included and whether the 1983 title was relied on."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0093-estates-gazette-1988-bp-welsh-sales/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0036": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-03 — a separate VG41 route",
+          "p": [
+            "The source page asks whether the 1970 VG41 green registration may be connected with the 19 November 1958 council hearing at which Mrs M. D. Buckler was reported as describing her family's land as “wrongfully appropriated”. It treats this as a separate route for examining the green, not a ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "The Commons Commissioner or county council VG41 file, including the certified plan and objection 314.",
+            "A file showing that the 1958 hearing and green registration were handled by unconnected officers with no notice of the dispute would weaken the hypothesis."
+          ]
+        },
+        {
+          "h": "Parcel-model limit",
+          "p": [
+            "The older source page's A3 label for the green is superseded. The green is provisional C, separate from A1, A2 and B."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0036-western-mail-1958-gcc-acquisition-notice/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0022": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory R-01 — 1938 root of title and the farmhouse",
+          "p": [
+            "The source page tests whether the 25 December 1938 Bute to Western Ground Rents conveyance included the farmhouse. If it did not, the 1916 tenancy recital of “the whole of the farm” and BP's later paper title would need explanation. The 1905 Bute conveyance and 1924 drain agreement show Bute dealing with land in the area, but do not themselves prove the farmhouse was included in the 1938 transfer."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
+          "li": [
+            "Paper title was not in issue in the 1987 case; the source page also notes that the NLW limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "The 1916 recital does not identify a parcel plan here. It does not by itself establish that A2 was included.",
+            "The 1939 DBDT123/7 agreement remains Parcel B only under the current parcel model."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0022-press-1938-bute-wgr-sale-completion/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0035": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-03 — a separate VG41 route",
+          "p": [
+            "The source page asks whether the 1970 VG41 green registration may be connected with the 19 November 1958 council hearing at which Mrs M. D. Buckler was reported as describing her family's land as “wrongfully appropriated”. It treats this as a separate route for examining the green, not a ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "The Commons Commissioner or county council VG41 file, including the certified plan and objection 314.",
+            "A file showing that the 1958 hearing and green registration were handled by unconnected officers with no notice of the dispute would weaken the hypothesis."
+          ]
+        },
+        {
+          "h": "Parcel-model limit",
+          "p": [
+            "The older source page's A3 label for the green is superseded. The green is provisional C, separate from A1, A2 and B."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0035-western-mail-1958-leckwith-common-hearing/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0118": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The source page groups the 1988 demolition, missing Cadw file and official statements that files “would have been destroyed” as questions about how the listing request was handled. It also records the key limit: these events post-date the 31 July 1987 Court of Appeal judgment and cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken it",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or its destruction record would clarify the process.",
+            "A documented routine destruction schedule covering the file would weaken the concern."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "This is a later heritage-records question, not proof of deliberate destruction or concealment and not a standalone ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0118-smr-record-card-1989-building-destroyed/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0055": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0055-neath-guardian-historical-society-1980/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0020": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory R-01 — 1938 root of title and the farmhouse",
+          "p": [
+            "The source page tests whether the 25 December 1938 Bute to Western Ground Rents conveyance included the farmhouse. If it did not, the 1916 tenancy recital of “the whole of the farm” and BP's later paper title would need explanation. The 1905 Bute conveyance and 1924 drain agreement show Bute dealing with land in the area, but do not themselves prove the farmhouse was included in the 1938 transfer."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
+          "li": [
+            "Paper title was not in issue in the 1987 case; the source page also notes that the NLW limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "The 1916 recital does not identify a parcel plan here. It does not by itself establish that A2 was included.",
+            "The 1939 DBDT123/7 agreement remains Parcel B only under the current parcel model."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0020-western-ground-rents-rental-books/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0170": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Older Parcel A theory — superseded grouping",
+          "p": [
+            "The source page contains an earlier family theory grouping the 1994 woodland title WA735527, 1983 farmhouse title WA240304 and 1970 village green VG41 as three versions of Parcel A. That grouping is superseded. The current model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green."
+          ]
+        },
+        {
+          "h": "Counter-reading P-03 — A1 woodland title",
+          "p": [
+            "The source page records that the woodland title came through BP's own chain: the 23 May 1975 conveyance, BP's retained land in 1989 and Forest of Cardiff's registration from 25 November 1994. On this reading A1 is a continuation through that chain, not an independent creation."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "Compare the 1975 conveyance plan and 1994 transfer plan to determine whether the woodland transfer included any house-parcel land not already within the 1975 conveyance."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0170-wa231076-title-register-september-2026/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0136": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Older Parcel A theory — superseded grouping",
+          "p": [
+            "The source page contains an earlier family theory grouping the 1994 woodland title WA735527, 1983 farmhouse title WA240304 and 1970 village green VG41 as three versions of Parcel A. That grouping is superseded. The current model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green."
+          ]
+        },
+        {
+          "h": "Counter-reading P-03 — A1 woodland title",
+          "p": [
+            "The source page records that the woodland title came through BP's own chain: the 23 May 1975 conveyance, BP's retained land in 1989 and Forest of Cardiff's registration from 25 November 1994. On this reading A1 is a continuation through that chain, not an independent creation."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "Compare the 1975 conveyance plan and 1994 transfer plan to determine whether the woodland transfer included any house-parcel land not already within the 1975 conveyance."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0136-forest-of-cardiff-woodland-transfer-1994/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0132": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0132-cotswold-archaeology-condition-18-discharge/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0126": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0126-ggat-archaeological-assessment-great-house-1990/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0113": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0113-glamorgan-gwent-archaeological-trust-comments-and/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0139": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Older Parcel A theory — superseded grouping",
+          "p": [
+            "The source page contains an earlier family theory grouping the 1994 woodland title WA735527, 1983 farmhouse title WA240304 and 1970 village green VG41 as three versions of Parcel A. That grouping is superseded. The current model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green."
+          ]
+        },
+        {
+          "h": "Counter-reading P-03 — A1 woodland title",
+          "p": [
+            "The source page records that the woodland title came through BP's own chain: the 23 May 1975 conveyance, BP's retained land in 1989 and Forest of Cardiff's registration from 25 November 1994. On this reading A1 is a continuation through that chain, not an independent creation."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "Compare the 1975 conveyance plan and 1994 transfer plan to determine whether the woodland transfer included any house-parcel land not already within the 1975 conveyance."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0139-forest-cardiff-goldsworthy-transfer-excision/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0134": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0134-cotswold-archaeological-trust-letter-to-national-m/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0056": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0056-neath-guardian-17-april-1980-roman-villa-remains-a/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0123": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The source page places the 1975 reserved road/sewer rights, the 1986 BP Properties charge to Intercontinental and the 1988 BP Pension Fund sale of about 1,300 acres in South Wales in one chronology. Its limited inference is that registered title may have made land easier to sell for development; it states that no material read so far ties the 1982–83 registration filings to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The theory that the sale was pre-arranged before the 1987 judgment is marked discarded on the buyer's financing and tender chronology. The 1986 charge is treated as a commercial relationship, not proof of a Llandough transaction."
+          ]
+        },
+        {
+          "h": "What would resolve S-01",
+          "li": [
+            "TNA WA 9/49 board papers and the 1988 sale schedule, especially whether Great House Farm was included and whether the 1983 title was relied on."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0123-outline-planning-application-form-d-bp-properties/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0131": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory H-01 — possible pre-trial archaeological knowledge",
+          "p": [
+            "The source page asks whether knowledge of buried remains beneath the farm — with 1,026 burials recorded in 1994 — existed before the 1986–87 trial and was withheld from the court. The 1979–80 villa letters, the 1982 warning letter and the 1983 fire form part of the chronology. If established, this would concern motive or what the court was told, not title itself."
+          ]
+        },
+        {
+          "h": "What would confirm or refute it",
+          "li": [
+            "A pre-July-1987 document linking BP to archaeology at the farmhouse site would support the question.",
+            "Archaeological trust files showing no such link before 1987 would weaken it."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "The 1994 burial count does not prove pre-trial knowledge. This remains an open theory, not a finding of concealment or wrongdoing."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0131-glamorgan-gwent-archaeological-trust-letters-on-ar/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0124": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The source page places the 1975 reserved road/sewer rights, the 1986 BP Properties charge to Intercontinental and the 1988 BP Pension Fund sale of about 1,300 acres in South Wales in one chronology. Its limited inference is that registered title may have made land easier to sell for development; it states that no material read so far ties the 1982–83 registration filings to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The theory that the sale was pre-arranged before the 1987 judgment is marked discarded on the buyer's financing and tender chronology. The 1986 charge is treated as a commercial relationship, not proof of a Llandough transaction."
+          ]
+        },
+        {
+          "h": "What would resolve S-01",
+          "li": [
+            "TNA WA 9/49 board papers and the 1988 sale schedule, especially whether Great House Farm was included and whether the 1983 title was relied on."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0124-outline-planning-permission-89-01396-out-residenti/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0046": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open inference I-04 — OS name change",
+          "p": [
+            "The source page records that the OS 1:2,500 sheet revised in 1969 and published in 1971 labels the place “Ty Mawr Farm” west of the position used on c.1900 and 1941 editions. The map change is a record; the suggestion that it helped merge the house parcel and fields in planning, enforcement or registration is expressly a family hypothesis, not a fact shown by a document."
+          ]
+        },
+        {
+          "h": "Limits and test",
+          "li": [
+            "OS names do not define legal extent; “Great House farm” also appears in directories from 1887.",
+            "OS revision papers or name-book entries identifying who requested the change and why would test the hypothesis; evidence of an ordinary revision with no outside request would weaken it."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0046-1972-outline-planning-permission-ownership-certificate/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0024": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The linked Cedwyn Research Library page carries a working interpretation separate from the record transcription. It is a hypothesis or bounded reading, not a finding."
+          ]
+        },
+        {
+          "h": "Open theory R-01 — 1938 root of title and the farmhouse",
+          "p": [
+            "The source page tests whether the 25 December 1938 Bute to Western Ground Rents conveyance included the farmhouse. If it did not, the 1916 tenancy recital of “the whole of the farm” and BP's later paper title would need explanation. The 1905 Bute conveyance and 1924 drain agreement show Bute dealing with land in the area, but do not themselves prove the farmhouse was included in the 1938 transfer."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
+          "li": [
+            "Paper title was not in issue in the 1987 case; the source page also notes that the NLW limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "The 1916 recital does not identify a parcel plan here. It does not by itself establish that A2 was included.",
+            "The 1939 DBDT123/7 agreement remains Parcel B only under the current parcel model."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0024-bute-mountjoy-estate-maps-d1777/index.html in unclehowell/cedwyn-research. The source page contains the fuller evidence schedule. The migration preserves its uncertainty and does not independently verify the underlying primary records."
+          ]
+        }
+      ]
+    }
   }
 }
