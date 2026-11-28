@@ -4115,5 +4115,598 @@
         }
       ]
     }
+  },
+  "EV-0231": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference R-03 — 1983 class of title",
+          "p": [
+            "The existing research page identifies a question arising from the 2 February 1987 amalgamation of WA240304 into WA231076: what class of title was granted on the farmhouse application in February 1983? The page frames two possibilities — absolute title with a Gazette advertisement required under the rules as then understood, or possessory title later converted. It treats the class of title as a test of how the application was handled, not as proof of concealment."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "The 1983 register edition and item 10 of the WA240304 file, showing the class of title.",
+            "Evidence of the Land Registry's Gazette-advertisement practice after compulsory registration began in the Vale in 1975, including whether the absence of a notice was practice-wide."
+          ]
+        },
+        {
+          "h": "Status and limits",
+          "p": [
+            "Open in the source page; the class of title and the relevant practice remain to be established. The absence of a located Gazette notice alone does not prove that no notice was issued or that the Registry acted improperly."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0231-london-gazette-land-registry-notices-llandough-1960-1972/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0232": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Older Parcel A theory — superseded parcel grouping",
+          "p": [
+            "The source page contains a former family working theory that treated the farmhouse title WA240304, woodland title WA735527 and village-green registration VG41 as three versions of a synthetic Parcel A. That grouping is not the current parcel model and must not be repeated as an established description. The current working model keeps A1 as northern woodland, A2 as the farmhouse/buildings/garden, B as the east fields, and the green to the south as provisional C."
+          ]
+        },
+        {
+          "h": "Reading that cuts against the older theory",
+          "p": [
+            "The certified VG41 map was read as showing a small roadside wedge in front of the church; objection 314 was in the land section (whether the land was a green), not the ownership section. On that reading, the earlier proposal that VG41 covered the house parcel is weakened."
+          ]
+        },
+        {
+          "h": "Separate open question — ground R8",
+          "p": [
+            "The source page also records an open hypothesis that VG41 may offer a separate route for investigating the green registration, given the 1958 council hearing at which Mrs M. D. Buckler reportedly described her family's land as wrongfully appropriated. The page expressly treats this as a separate route, not a ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "li": [
+            "The Commons Commissioner and county council VG41 files, including the certified plan, objection 314 and any hearing or planning-committee records.",
+            "A comparison of the certified green boundary with the current A1/A2/B/C parcel model."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0232-commons-registration-glamorgan-act-1983/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0236": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference D-01 — 1924 drain agreement",
+          "p": [
+            "The existing research page notes that the 15 May 1924 Bute–J. P. S. Corbett drain agreement appears as the only charge on WA735527 not limited to a plan colour, and no longer appears on the residual farm title WA231076. It also identifies Glamorgan Archives DSA/12/4232, a March 1924 sale from Lord Bute to Miss O. S. Corbett of a plot opposite Ordnance Survey field 60. The working inference is that Bute was still dealing with land in the area as owner in 1924."
+          ]
+        },
+        {
+          "h": "Limits and alternatives",
+          "li": [
+            "The page does not establish that the May drain agreement served the March plot; that link is expressly an inference.",
+            "OS field 60 is described as a field on the south-east edge of the village, not the farmhouse plot (OS field 36).",
+            "A plan showing the drain away from the house parcel, or a Registry note explaining the entry as a carry-over, would weaken the inference."
+          ]
+        },
+        {
+          "h": "What would resolve it",
+          "p": [
+            "Inspect the 1924 agreement and plan on the WA231076 file and DSA/12/4232. The route must be plotted before connecting the agreement to A2 or any other parcel."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0236-water-undertakings-return-1914-bute-spring-llandough/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0251": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The existing research page places three events side by side: the 1975 conveyance reserved 80-year rights to build roads and sewers across the farmhouse plot to serve development of retained land; BP Properties granted a charge to Intercontinental Land & Development in December 1986; and the BP Pension Fund sold about 1,300 acres in South Wales to Intercontinental in October 1988 after a tender. The working inference is limited: a registered title may have made land easier to sell for development. The page states that nothing read so far ties the 1982–83 registrations to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The theory that the 1988 sale was pre-arranged before the 1987 judgment is marked discarded. The buyer's own bank finance dates from April 1987, while its BP purchase contract and loans followed the September 1988 tender. The 1986 charge is treated as evidence of a commercial relationship, not a Llandough transaction."
+          ]
+        },
+        {
+          "h": "Separate discarded theory — L-04",
+          "p": [
+            "The suggestion that the 1974 licence letters misnamed non-existent companies is also marked discarded: BP Properties Limited was incorporated in July 1961, and the judgment recorded that Mary Buckler was also referred to as Mrs Williams."
+          ]
+        },
+        {
+          "h": "What would resolve S-01",
+          "li": [
+            "Land Authority for Wales board papers TNA WA 9/49 or the 1988 sale schedule showing whether Great House Farm was included and whether the 1983 title was relied on.",
+            "A schedule excluding the farm, or evidence that the sale was conceived only after the 1987 judgment, would refute the proposed link."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0251-companies-house-bp-properties-limited-00699446/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0252": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference I-04 — Ordnance Survey name change",
+          "p": [
+            "The existing research page records that the 1:2,500 OS sheet revised in 1969 and published in 1971 places “Ty Mawr Farm” west of the position where c.1900 and 1941 editions printed “Ty-mawr”. The change precedes the July 1972 outline planning permission and the 1974 attempt to revive the 1962 possession order. The map change itself is recorded; the suggestion that it helped merge the house parcel and fields in planning, enforcement or registration is expressly the family's hypothesis, not a fact shown by a document."
+          ]
+        },
+        {
+          "h": "Limits and test",
+          "li": [
+            "OS names do not define legal extent. “Great House farm” also appears in directories from 1887.",
+            "The hypothesis would be strengthened by OS revision papers or name-book entries identifying who requested the change and why; evidence of an ordinary OS revision with no outside request would weaken it."
+          ]
+        },
+        {
+          "h": "Current parcel model",
+          "p": [
+            "Do not use the place-name shift to collapse A1, A2 and B. The current working model keeps A1 (northern woodland), A2 (farmhouse/buildings/garden) and B (east fields) distinct."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0252-tna-os-35-2503-object-name-book-glamorgan-47-nw/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0263": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Former Parcel A theory — superseded grouping",
+          "p": [
+            "The source page's earlier theory grouped the 1970 VG41 green, the 1983 farmhouse title WA240304 and the 1994 woodland title WA735527 as three versions of Parcel A. That grouping is superseded and should not be used in the current catalogue. The current parcel model is A1 northern woodland, A2 farmhouse/buildings/garden, B east fields, and provisional C for the southern green."
+          ]
+        },
+        {
+          "h": "Reading against the earlier theory",
+          "p": [
+            "The source page states that the certified VG41 map shows a small roadside wedge in front of the church and that objection 314 was in the land section, not the ownership section. This weakens the proposal that the 1970 green covered the farmhouse parcel."
+          ]
+        },
+        {
+          "h": "Separate open theory — ground R8",
+          "p": [
+            "The page preserves an open question whether the 1958 council hearing and the 1970 green registration may be connected through a separate route. It expressly does not present this as a ground for reopening the 1987 judgment."
+          ]
+        },
+        {
+          "h": "What would settle it",
+          "li": [
+            "The certified VG41 plan, objection 314 and Commons Commissioner/council files.",
+            "The 1958 committee minutes and any evidence of notice or continuity between the hearing and the green registration."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0263-commons-registration-1965-publicity-glamorgan-notices-vg41/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0265": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Record-backed inference W-04 — why the 1982 application was made",
+          "p": [
+            "The existing research page concludes that the 30 November 1982 first-registration application for the fields was required by law, not a freely chosen date: compulsory registration had applied in the Vale since 1 December 1975, and the 19 November 1982 BP Pension Trust to BP Properties conveyance triggered the two-month application period under section 123 of the Land Registration Act 1925. The page's working inference is that the farmhouse application of 23 February 1983 on Form 1C was the voluntary step in this sequence."
+          ]
+        },
+        {
+          "h": "Discarded theories",
+          "li": [
+            "The page marks as discarded the theory that the eight-year gap after the 1974 letters was a chosen “stealth” moment, because the 1982 application followed a conveyance and statutory deadline.",
+            "It also marks as discarded the theory that the 1975 conveyance was void for late registration: compulsory registration in the Vale began after that conveyance."
+          ]
+        },
+        {
+          "h": "What would resolve the remaining details",
+          "p": [
+            "The 19 November 1982 conveyance and Form 1E on WA231076, plus the 1983 WA240304 file and register. The current catalogue records WA231076 as the 1982 application and WA240304 as the separate 1983 farmhouse application; the applications and their parcel descriptions must remain distinct."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0265-hmlr-registration-background-compulsory-1975-r29-certificate/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0268": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The existing research page groups the 1988 demolition, the missing 1988 Cadw file and official answers that the files “would have been destroyed” as matters that raise questions about how the listing request was handled. It also records the important limitation: these events occurred after the Court of Appeal judgment of 31 July 1987 and therefore cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken the theory",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or a destruction record would help establish what was considered and what happened to the file.",
+            "A documented routine destruction schedule covering that file would weaken the suggestion that its loss was unusual."
+          ]
+        },
+        {
+          "h": "Legal limit",
+          "p": [
+            "This is a later records-handling and heritage-process question, not evidence that the 1987 court was misled or a standalone ground for reopening the judgment."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0268-cadw-13428-lower-farmhouse-rhoose-listed-12-oct-1988/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0269": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The existing research page links the 1975 reserved road/sewer rights, the 1986 BP Properties charge to Intercontinental, and the October 1988 sale of about 1,300 acres in South Wales after a tender. The working inference is only that a registered title may have made land easier to sell for development. Nothing read in the source page ties the 1982–83 registrations to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The theory of a pre-arranged sale before the 1987 judgment is marked discarded: the buyer's financing and tender chronology point to an open sale process in 1988. The 1986 charge is treated as a commercial relationship, not evidence of a Llandough transaction."
+          ]
+        },
+        {
+          "h": "What would resolve the remaining inference",
+          "li": [
+            "TNA WA 9/49 board papers and the 1988 sale schedule, especially any identification of Great House Farm and reliance on the 1983 title.",
+            "A schedule excluding the farm would refute the proposed connection."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0269-tna-wa-9-49-land-authority-for-wales-board-1988/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0270": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The existing research page places the 1975 development rights, the 1986 charge to Intercontinental and the 1988 sale of about 1,300 acres in one chronology. Its working inference is that registration may have made land easier to sell for development; it expressly states that no material read so far connects the 1982–83 registration filings to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The source page rejects the theory that the sale was pre-arranged before the 1987 judgment. It points to the buyer's own bank finance in April 1987 and an open tender of about 800 parties before the September 1988 contract and October loans. The BP charge is contextual evidence of a commercial relationship, not a Llandough dealing."
+          ]
+        },
+        {
+          "h": "What would resolve S-01",
+          "li": [
+            "The Land Authority for Wales board papers TNA WA 9/49 and the 1988 sale schedule, to establish whether Great House Farm was in the package and whether the 1983 title was relied on."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0270-bp-pension-fund-1988-sale-intercontinental-law-llandough-press/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0271": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open theory H-02 — Cadw and the 1988 demolition",
+          "p": [
+            "The existing research page links the demolition, missing Cadw file and official statements that files “would have been destroyed” as questions about the handling of the listing request. It also expressly says that these events post-date the 31 July 1987 Court of Appeal judgment and therefore cannot have caused that judgment."
+          ]
+        },
+        {
+          "h": "What would confirm or weaken it",
+          "li": [
+            "The Welsh Office / Cadw 1988 file or its destruction record would clarify the process.",
+            "A documented routine destruction schedule covering the file would weaken the concern."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "This is a later heritage-records question. It is not proof of concealment, and it is not a standalone ground to reopen the 1987 judgment."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0271-tna-bd-34-114-historic-buildings-council-wales-1988-1989/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0273": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The existing research page associates the 1990 press report with a broader chronology of retained-land development rights, the 1986 Intercontinental charge and the 1988 BP Pension Fund sale. Its working inference is that registered title may have facilitated later development and sale; it states that no material read so far ties the 1982–83 registration filings to that transaction."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02",
+          "p": [
+            "The companion theory that the sale was pre-arranged before the 1987 judgment is marked discarded on the financing and tender chronology. The 1986 charge is treated as commercial context, not a Llandough transaction."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The 1990 newspaper item does not by itself establish the contents of the 1988 sale schedule or that Great House Farm was included.",
+            "The Land Authority board papers and the sale schedule are the records identified to test the connection."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0273-south-wales-echo-23-feb-1990-great-house-farm-homes-bid-village-green/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0278": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open theory R-01 — 1938 root of title and the farmhouse",
+          "p": [
+            "The existing research page tests the 1987 judgment's starting point: a February 1916 tenancy of “the whole of the farm” and BP's paper title. It proposes that the farmhouse title would be a problem if the 25 December 1938 Bute to Western Ground Rents conveyance did not include the farmhouse. The 1905 Bute conveyance and 1924 drain agreement show Bute dealing with land in the area; the page offers two possible explanations — a later deed brought the house back into the main estate, or the 1916 recital was loose."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
+          "li": [
+            "The source page itself notes that paper title was not in issue in the 1987 case and that the NLW limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "The 1916 recital does not identify a parcel plan in this catalogue entry. It must not be assumed to cover A2, and the 1939 DBDT123/7 agreement remains Parcel B only under the current parcel model.",
+            "The 1938 deed and plan have not been examined."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0278-nlw-bute-estate-records-llandough-manor-rentals-1808-1881-r-6-27-45-and-presentmen/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0289": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open inference S-01 — later development and the 1988 sale",
+          "p": [
+            "The existing research page places the 1975 reserved development rights, the 1986 Intercontinental charge and the 1988 sale of about 1,300 acres in South Wales side by side. Its limited inference is that a registered title may have made land easier to sell for development; the source page says nothing read so far ties the 1982–83 registration filings to that sale."
+          ]
+        },
+        {
+          "h": "Counter-evidence — S-02 discarded theory",
+          "p": [
+            "The idea that the sale was pre-arranged before the 1987 judgment is marked discarded because the buyer's financing and tender chronology point to a later open process. The 1986 charge is treated as a commercial relationship, not proof of a Llandough transaction."
+          ]
+        },
+        {
+          "h": "Limits",
+          "li": [
+            "The press snippets and company filings do not establish that Great House Farm was included in the 1988 sale.",
+            "The Land Authority board papers and sale schedule are needed to test that connection."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0289-snippets-only-bp-pension-trust-in-south-wales-1981-83-sale-of-its-residential-grou/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0291": {
+    "interpretation": {
+      "version": "0.4.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "Existing research-page interpretation",
+          "p": [
+            "The following is carried over from the linked Cedwyn Research Library page. The original page expressly labels its propositions as working hypotheses, inferences, theories, readings against the case or discarded theories — not findings. The record description above it is unchanged."
+          ]
+        },
+        {
+          "h": "Open theory R-01 — 1938 root of title and the farmhouse",
+          "p": [
+            "The existing research page questions whether the 25 December 1938 Bute to Western Ground Rents conveyance included the farmhouse, given the 1916 tenancy recital of “the whole of the farm” and the later description of BP's paper title. It notes that the 1905 Bute conveyance and 1924 drain agreement show Bute dealing with land in the area, but leaves open whether the house returned to the main estate by a later deed or whether the 1916 recital was imprecise."
+          ]
+        },
+        {
+          "h": "Counter-evidence and parcel limits",
+          "li": [
+            "The source page notes that paper title was not in issue in the 1987 case and that the NLW 33-acre limeworks bundle may fit a letting ending in 1912 rather than a sale.",
+            "No parcel plan in this entry establishes that the 1916 tenancy included A2. The 1939 DBDT123/7 agreement is Parcel B only under the current parcel model.",
+            "The 1938 conveyance and plan remain unexamined; the theory is open, not established."
+          ]
+        },
+        {
+          "h": "Source and editorial status",
+          "p": [
+            "Migrated from evidence/ev-0291-nlw-bute-catalogue-d153-llandough-33-acres-great-house-farm-limeworks-and-pwllypant-d242-d247-d258/index.html in unclehowell/cedwyn-research. The original research page should be consulted for its full evidence schedule and change history. This migration preserves the stated uncertainty and does not independently verify the underlying source records."
+          ]
+        }
+      ]
+    }
   }
 }
