@@ -75,7 +75,7 @@ test('live preservation map has unique events and valid override references', ()
   assert.equal(ids.size, liveData.events.length);
   for (const event of liveData.events) {
     assert.equal(event.email_id, event.id);
-    assert.match(event.date, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.match(event.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(event.recipients.length > 0);
     assert.ok(event.recipients.every(r => r.aliases && r.aliases.length));
   }
