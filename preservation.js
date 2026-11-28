@@ -9,7 +9,7 @@
   function normalise(value) {
     var s = String(value == null ? '' : value);
     if (typeof s.normalize === 'function') s = s.normalize('NFKD');
-    return s.replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+    return s.replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
   }
   function aliasMatches(value, alias) {
     var v = normalise(value), a = normalise(alias);
