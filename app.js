@@ -1,4 +1,4 @@
-/* Cedwyn records browser v0.9.0 (was the catalogue browser) — one front end for every record in the central catalogue.
+/* Cedwyn records browser v0.18.0 (was the catalogue browser) — one front end for every record in the central catalogue.
    Records are read live (REST /api/catalogue today; a GraphQL endpoint can be switched in via CONFIG or ?source=graphql&endpoint=...).
    Record page schema (v0.9.0, 9 Nov 2026, cedwyn-catalogue#30): preview or placeholder + link to the artifact -> record details
    (date, our catalogue reference, where the original(s) are, each linked to OUR archived copy) -> Description -> Transcript (text
@@ -28,7 +28,8 @@
    artist's impression whose words come only from its own fields, labelled as reconstructed; every result opens a page whose
    address carries its UID (?id=);
    a source file that a record describes folds into that record (sources.json 'rec' index); other sources are labelled
-   'Uncatalogued source' and open ?src=<key>. Record page: UID and title, preview, description, transcript, interpretation. — Tab agent    v0.17.0 (12 Nov 2026, cedwyn-catalogue#39): a TBD (to be determined) result type after PDF (it folds into More on a phone).
+   'Uncatalogued source' and open ?src=<key>. Record page: UID and title, preview, description, transcript, interpretation. — Tab agent    v0.18.0 (28 Nov 2026): every record and archived-source page now renders a provisional, explicitly metadata-based interpretation when no authored interpretation exists; it separates catalogue description from source examination and states the limits. Authored record/page interpretations take precedence. The fallback is a visible research placeholder, not a claim that the underlying source has been read.
+   v0.17.0 (12 Nov 2026, cedwyn-catalogue#39): a TBD (to be determined) result type after PDF (it folds into More on a phone).
    TBD results use the Images gallery layout with a TBD card; a TBD entry page shows what is not yet known and "Cited by": every page
    statement carrying a TBD marker, each linked to that marker's own anchor (page#tbd-NNNN-n). Page data in tbd.json; no record edited.
 */
@@ -716,9 +717,37 @@
     return '<div class="artifact"><strong>Document held privately — personal data</strong><span class="muted">The original is kept privately in the evidence repository and is not published here. The description and extract below are the public record of it.</span></div>';
   }
   function row(k, v, self) { return v ? '<tr><th>' + esc(k) + '</th><td>' + txt(v, self) + '</td></tr>' : ''; }
+  function autoInterp(r) {
+    var d = r.data || {}, kind = r.kind || 'record';
+    var basis = r.summary || d.description || d.provenance || d.extract || '';
+    var label = d.label || d.type || r.status || '';
+    var sections = [];
+    var lead = 'This provisional reading is generated from the catalogue entry, not from a new examination of the underlying original.';
+    if (basis) sections.push({ h: 'What the catalogue currently records', p: [basis] });
+    else if (d.reference || d.repository || d.source) {
+      sections.push({ h: 'What the catalogue currently identifies', p: [
+        [d.source, d.repository, d.reference].filter(Boolean).join(' · ') + '. The entry identifies a source or research lead, but the catalogue does not currently provide a substantive summary of its contents.'
+      ] });
+    } else {
+      sections.push({ h: 'What the catalogue currently identifies', p: [
+        'This entry identifies ' + (r.title || r.id || 'a catalogue item') + (r.date_display ? ' (' + r.date_display + ')' : '') + '. The available record fields do not yet describe its contents in enough detail for a source-specific conclusion.'
+      ] });
+    }
+    var limit;
+    if (kind === 'email') limit = 'The header, date, subject or correspondent metadata does not establish the full meaning of the exchange. Read the available public-safe transcript and attachments, and distinguish what the sender says from independently established facts.';
+    else if (kind === 'missing_record' || /not yet held|not held|missing/i.test(label)) limit = 'A catalogue placeholder or missing-record description is a research lead, not the missing document itself. It cannot establish the document’s wording, contents, execution, receipt or legal effect.';
+    else if (kind === 'forensic_assessment') limit = 'An assessment is an analytical work product, not primary evidence or a formal judicial or regulatory finding. Its conclusion is limited to the records and scope stated in the report.';
+    else if (kind === 'media') limit = 'A media entry or search-result preview is not necessarily the complete original. Verify the full item, date, provenance, context and any transcription before relying on it.';
+    else if (kind === 'person') limit = 'A person entry is an index and identity aid. It does not, without linked primary records, establish family relationships, property rights, occupation or the identity of similarly named people.';
+    else if (kind === 'catalogue_candidate') limit = 'A candidate entry is a lead for further checking, not an accepted source or established connection to Great House Farm / Tŷ Mawr.';
+    else limit = 'The catalogue description, label and provenance do not by themselves authenticate the underlying original or establish every statement it contains. Check the source, its context and linked records before drawing a conclusion.';
+    sections.push({ h: 'Limits of this reading', li: [limit] });
+    sections.push({ h: 'Editorial status', p: [lead + ' Replace this provisional reading with a source-specific interpretation when the original, transcript or stronger linked evidence has been examined.'] });
+    return { version: 'auto-0.1', sections: sections };
+  }
   function interpBlock(r, extra) {
     var it = r.interpretation || (r.data || {}).interpretation || (extra && extra.interpretation), h = '<section class="interp" aria-label="Interpretation"><div class="lab">Interpretation — our reading, not a finding</div>';
-    if (!it) return h + '<p class="nya">Interpretation not yet added.</p></section>';
+    if (!it) { it = autoInterp(r); h += '<p class="muted"><strong>Provisional catalogue reading</strong> · generated from available metadata; not a substitute for source examination.</p>'; }
     if (typeof it === 'string') return h + it.split(/\n{2,}/).map(function (p) { return '<p>' + txt(p, r.id) + '</p>'; }).join('') + '</section>';
     (it.sections || []).forEach(function (s) {
       h += '<h3>' + esc(s.h) + '</h3>';
@@ -726,6 +755,20 @@
       if (s.li) h += '<ul>' + s.li.map(function (p) { return '<li>' + txt(p, r.id) + '</li>'; }).join('') + '</ul>';
     });
     if (it.updated) h += '<p class="muted">Interpretation written ' + esc(it.updated) + (it.version ? ' · v' + esc(it.version) : '') + '. It reads the record; it does not change it.</p>';
+    return h + '</section>';
+  }
+  function sourceInterpBlock(it, extra, held, orig) {
+    var saved = extra && extra.interpretation, h = '<section class="interp" aria-label="Interpretation"><div class="lab">Interpretation — source-page reading, not a finding</div>';
+    if (saved) {
+      if (typeof saved === 'string') return h + saved.split(/\n{2,}/).map(function (p) { return '<p>' + txt(p, '') + '</p>'; }).join('') + '</section>';
+      (saved.sections || []).forEach(function (x) { h += '<h3>' + esc(x.h) + '</h3>'; if (x.p) x.p.forEach(function (p) { h += '<p>' + txt(p, '') + '</p>'; }); if (x.li) h += '<ul>' + x.li.map(function (p) { return '<li>' + txt(p, '') + '</li>'; }).join('') + '</ul>'; });
+      return h + '</section>';
+    }
+    h += '<p class="muted"><strong>Provisional source reading</strong> · generated from source-index metadata; not a substitute for reading the source itself.</p>';
+    h += '<h3>What this entry identifies</h3><p>' + txt('The index identifies “' + (it.t || 'untitled source') + '”' + (it.s ? ' on ' + it.s : '') + (it.dt ? ', captured or indexed on ' + String(it.dt).slice(0, 10) : '') + '.', '') + '</p>';
+    if (it.rec) h += '<p>This source is associated with catalogue record <a href="?id=' + esc(it.rec) + '">' + esc(it.rec) + '</a>. That association is a research link, not proof that every statement in the source is established.</p>';
+    h += '<h3>What it can and cannot establish</h3><p>' + (held ? 'An archived copy is recorded as held, so the source can be checked directly against that copy. ' : 'The archived copy is not recorded as held, so this page currently identifies a source lead rather than a source inspected here. ') + 'The title, host, capture date and catalogue association do not by themselves establish the source’s contents, accuracy, context or legal effect.' + (orig ? ' The original-site address is shown separately from the archived-copy status.' : '') + '</p>';
+    h += '<p class="muted">This is a metadata-based placeholder reading. Replace it with a source-specific interpretation after checking the complete item and recording any relevant extract, context and counter-evidence.</p>';
     return h + '</section>';
   }
   function srcsFor(id, x) { var out = []; Object.keys((x && x.rec) || {}).forEach(function (u) { if (x.rec[u] === id) { var t = ((x.items || []).filter(function (i) { return i.u === u; })[0] || {}).t; out.push({ u: u.split(' (')[0], k: skey(u), t: t || u }); } }); return out; }
@@ -817,7 +860,9 @@
   function renderSource(key) {                              // OUR archived copy of a page or file: the one place that links out (live site, then Internet Archive)
     foot(true);
     var back = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p>';
-    wbP.then(function () {
+    Promise.all([wbP, pagesP]).then(function (loaded) {
+      var pageExtras = loaded[1] || {};
+      var sourceExtra = pageExtras['SRC-' + key] || pageExtras[key] || null;
       var it = (all || []).filter(function (x) { return x.key === key; })[0] || SRCK[key];
       if (!it) { Object.keys(WB.byOrig).some(function (n) { var w = WB.byOrig[n]; if (skey(w.copy) === key) { it = { t: w.t, ou: w.copy, key: key, dt: w.dt, tab: 'web', s: host(w.orig) }; return true; } return false; }); }
       if (!it) { app.innerHTML = back + '<div class="err">Source ' + esc(key) + ' is not in the search index.</div>'; return; }
@@ -838,7 +883,7 @@
         (orig && held ? '<tr><th>Public archived copy</th><td><a href="' + esc(wbMachine(orig)) + '" rel="noopener external">Internet Archive Wayback Machine</a></td></tr>' : '') + '</tbody></table>';
       h += '<h2>Description</h2><p class="nya">Description not yet added.</p><p class="muted">' + esc(it.s || '') + '</p>';
       if (it.tab !== 'images') h += '<h2>Transcript</h2><p class="nya">' + (held ? 'The text is in <a href="' + esc(it.ou) + '">our archived copy</a>; a transcript is not yet added here.' : 'Transcript not yet added.') + '</p>';
-      h += '<h2>Interpretation</h2><section class="interp" aria-label="Interpretation"><div class="lab">Interpretation — our reading, not a finding</div><p class="nya">Interpretation not yet added.</p></section>';
+      h += '<h2>Interpretation</h2>' + sourceInterpBlock(it, sourceExtra, held, orig);
       app.innerHTML = h; hydrate(app); window.scrollTo(0, 0);
     });
   }
