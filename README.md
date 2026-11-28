@@ -26,7 +26,7 @@ The source of truth is the central catalogue (unclehowell/bucklerfamily-estate, 
 ## Preservation coverage
 The record-page panel displays the earliest located sent request that matches the record's declared holder, followed by related correspondence. It distinguishes formal notices from preservation consideration, retention requests, enquiries and oversight referrals. A record-level override can qualify series-level coverage (for example, EV-0266 / N13886486). A no-match means the holder/scope has not been verified in the current audit; it is not proof that no request was made. Draft-only entries are never counted as sent.
 
-The current audit is a first-pass holder-level mapping, not a completed item-by-item legal determination. It records recipient evidence and scope limitations in preservation.json. A13532569 is an archive-level authority record and is not assigned a separate preservation date.
+Run the matching/data checks with node --test tests/preservation.test.js. A GitHub Actions workflow runs syntax, JSON and mapping tests on relevant pushes and pull requests.\n\nThe current audit is a first-pass holder-level mapping, not a completed item-by-item legal determination. It records recipient evidence and scope limitations in preservation.json. A13532569 is an archive-level authority record and is not assigned a separate preservation date.
 
 ## Switching to GraphQL later
 `app.js` has two interchangeable sources with the same output shape: `rest` (today) and `graphql`. Set `CONFIG.source='graphql'` and
