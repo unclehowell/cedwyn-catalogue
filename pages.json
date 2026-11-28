@@ -568,25 +568,31 @@
   },
   "EV-0617": {
     "interpretation": {
-      "version": "0.1.0",
+      "version": "0.3.0",
       "updated": "28 November 2026",
       "sections": [
         {
-          "h": "How to use this legal reference",
+          "h": "What the existing research page establishes",
           "p": [
-            "This entry supplies a legal reference point for testing the chronology. Each proposed twelve-year period still requires its own dates, land parcel, relevant statutory regime, and account of what legally interrupted or completed the period."
+            "The twelve-year period for actions to recover land had applied from 1 January 1879 under the Real Property Limitation Act 1874; the Limitation Act 1939 restated the rule from 1 July 1940. The research page notes that the 18 May 1939 Parcel B letting (EV-0023) occurred while the twelve-year rule was already in force, that a written tenancy excludes the tenant's years from counting against the landlord, and that a mere visit or assertion does not stop time under the statutory provision quoted in the judgment."
           ]
         },
         {
-          "h": "Limits",
+          "h": "What it does not establish",
           "li": [
-            "A repeated twelve-year interval is a research pattern, not proof that every interval had the same legal effect."
+            "The 1940 Act did not introduce the twelve-year period for land. The applicable period and effect of any tenancy, acknowledgment, possession order or other event must be assessed under the law in force at the relevant time."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a statutory chronology aid alongside the full wording of the Acts and BP Properties Ltd v Buckler (EV-0080). Apply the rule parcel by parcel and distinguish A2, A1 and B; do not treat every twelve-year interval as a limitation period."
           ]
         },
         {
           "h": "Editorial status",
           "p": [
-            "AI-assisted working text prepared from the existing catalogue metadata and/or structured Level 1 assessment. No new inspection of the underlying original was performed in this migration."
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
           ]
         }
       ]
@@ -3433,6 +3439,678 @@
           "h": "Editorial status",
           "p": [
             "AI-assisted interpretation based on the catalogue summary and metadata. The underlying original was not newly inspected in this update."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0607": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "This research artifact plots 34 dated events on one 1870–1990 timeline and displays the exact gaps between selected pairs. It records several intervals close to twelve years, including 1926→1938, 1939→1952, 1949→1961, 1962→1974 and 1974→1986."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "A gap of about twelve years is not evidence of a common plan or intent. The page's own comparison shows that 11- and 13-year gaps occur at similar frequencies."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use the chart as a visual index for checking dates and selecting pairs for documentary investigation. Each event and parcel must be tested independently; chronology alone does not establish a legal or causal connection."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0608": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "This companion chart ranks fifteen dated pairs by closeness to twelve years. Four are within about two months of twelve years: 1962→1974, December 1926→25 December 1938, June 1963→23 May 1975, and the year-only 1916→1928 pair."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "About half of the takings on file have no twelve-year lead-in, including Leckwith Woods, Leckwith Common, Cogan Pill and several other events. Some dates are ranges because the month or day is unknown."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a comparison aid, not proof of coordinated action. The missing lead-ins and uncertain dates are counter-evidence against treating the pattern as universal."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0609": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The parcel-by-parcel table sets out 21 takings, the actor, stated public reason, preceding event, elapsed gap, instrument and whether the family's position was answered in the record. The page says the position was answered in part in 1958 and in full only at the 1986–87 trial."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The table draws no conclusion that the events formed a common plan. It also records that no taking of this farm by the War Agricultural Executive or Air Ministry has been found in the material reviewed."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use the table to compare individual events and documentary responses. Keep parcel identity and the stated reason for each event separate; the table is an analytical aid, not an independent title instrument."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0610": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The archive catalogue records a sale catalogue for quarry and lime-works plant at Llandough in November 1925. The research page notes that 6 November 1877 to 10 November 1925 is 48 years and four days, a period of almost exactly four twelve-year intervals."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The catalogue entry does not identify the land on which the plant stood or show that the sale ended a lease of the farmhouse parcel. The possible connection to a fixed-term 1877 quarry lease remains conditional."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Treat the plant sale as evidence of a quarrying-related event at Llandough and a lead to the original sale catalogue. Do not use the 48-year arithmetic to identify the parcel or infer the terms of the 1877 agreement."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0611": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The archive catalogue entry records the sale of Llandough Rectory in October 1926 and a plan marking adjoining land as part of the Bute Estate. The research page notes a 12-year-and-two-month interval between the sale and the 25 December 1938 conveyance date."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The sale plan has not been matched to Great House Farm fields. The temporal interval does not establish that the same land or transaction is involved."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as local estate context and a possible boundary-comparison lead. Do not equate land adjoining the Rectory with any Great House Farm parcel without matching the plan and schedule."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0612": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The archive catalogue records a December 1926 letting by the Marquis of Bute of land near Lewis Road to a public body. The research page notes that this date is about twelve years before the 25 December 1938 conveyance."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The parcel has not been matched to the farm fields. The date interval does not establish that the letting and the 1938 conveyance concern the same land."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as evidence of a Bute letting in the wider Llandough area and as a lead to DBDT123/6. Keep it geographically separate until the original plan or schedule is examined."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0613": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The Bute manorial catalogue entries show that manorial titles in Glamorgan were being wound down after the 1926 property-law changes. The 1938 correspondence with the Ministry about extinguishing manorial incidents coincides with the year of the reported sale to Western Ground Rents; the sale deed itself has not been examined."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "No record identified on the research page shows that any part of Great House Farm was copyhold of Llandough manor after 1900."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use the manorial records to test the status of the wider estate and the relationship between Bute, Mountjoy and Western Ground Rents. Do not infer that the Buckler family's holding was copyhold merely because Bute manorial records exist."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0614": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The National Archives catalogue history names Mountjoy Ltd as the Bute family company and records a 1938 sale of leasehold interests. Press reports identify Mountjoy as seller to Western Ground Rents, while the underlying 1938 deed has not been examined."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The research page notes that Mountjoy Ltd was formed in 1922, not 1926, and that the 1987 judgment does not mention Mountjoy. No Llandough-juxta-Penarth instrument in the DBDT catalogue names Mountjoy. The 1938 deed is needed to identify who conveyed the legal estate."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a lead to the corporate and estate structure behind the 1938 transaction. Distinguish the company's date of formation, the catalogue's 1926 property-history wording, and the legal identity of the 1938 transferor."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0615": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The press and company-record leads indicate that the quarry firm Lewis & Pritchard Ltd working at Llandough was wound up by 1926."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The records identified do not establish whose land the firm worked or the terms on which it occupied or used it."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use the winding-up material to trace the quarry operator and its business chronology. It does not establish the ownership of the quarry land or the end of any particular tenancy."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0616": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The enacted Law of Property Act 1922 provisions took effect on 1 January 1926 and converted copyhold land into freehold by statute, with manorial incidents to be extinguished within the statutory period. The research page also notes the related commencement of the Law of Property Act 1925 and Land Registration Act 1925."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "No record identified in the research page shows that the family's holding was ever copyhold. The statutory change cannot be applied to the farm without evidence of its tenure."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as the legal framework for interpreting Bute manorial records, especially EV-0613. It is not evidence that Great House Farm was copyhold or that the family acquired a freehold by enfranchisement."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0618": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The 1904–05 newspaper reports describe Cardiff's Western Sewer Sub-committee completing the purchase of a pumping-station site and sewer easements from the representatives of Lord Bute. The research page links this plausibly to the Western District outfall sewer easements recorded in EV-0013."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The 23 February 1905 deed has not been copied, so the precise land and terms remain unconfirmed. The page preserves an alternative possibility that the transaction concerned a Leckwith reservoir main."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use the press reports and the woodland register reference as leads to the original conveyance. Do not treat the connection to EV-0013 as settled until the deed and plan are inspected."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0619": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The research comparison finds that the 23 May 1975 BP covenant repeats the 5 March 1962 Western Ground Rents covenant almost word for word, including the 100-yard radius wording, the listed prohibited uses and the proviso that the covenant is not evidence of a building scheme."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The shared wording demonstrates continuity of drafting and estate management after BP acquired Western Ground Rents; it does not establish the intentions of any party or create proof of a building scheme."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a comparison of covenant wording and drafting lineage. Read the operative deeds and identify the benefited and burdened land before drawing any parcel or title conclusion."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0620": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The register entry records a 23 May 1975 conveyance within the BP group, six months before the Vale of Glamorgan became a compulsory registration area on 1 December 1975. The research page concludes that this internal conveyance did not itself trigger first registration."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The deed's plan and recitals have not been read. The register entry alone does not establish the exact land conveyed or the terms of the transfer."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a chronology point in the BP title chain. Obtain the deed and plan before using it to map the farmhouse plot or the retained land."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0621": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The legal note explains that the reduction from a 30-year to a 15-year root of title applied only to contracts made after 1 January 1970. The 31 December 1969 Western Ground Rents to BP Pension Trust sale therefore required a root predating December 1939; the 25 December 1938 conveyance is identified from later recitals as the likely root. The 1965 school-site contract also had to contract out of the 30-year rule to use that same 1938 deed."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The 1938 conveyance has not been examined. Starting title with a purchase from a great estate was common practice and is not, by itself, suspicious or evidence of a defective title."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this to identify why the 1938 conveyance and its plan are central to the later title abstracts. The recitals establish that later instruments refer to it; they do not substitute for the operative deed or establish which parcels it conveyed."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0622": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The research note explains the scope of the Crichel Down rules for surplus land acquired compulsorily by public bodies and identifies three National Archives files for further checking. It notes that MAF 11/1022 is dated two days after Mrs M. D. Buckler described the losses as a Welsh Crichel Down case."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The research page records that no requisition of this farm and no Air Ministry or airfield taking has been found in the material reviewed. Nearby public-body takings were attributed to Bute, Mountjoy, Western Ground Rents or a developer."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a research lead to test whether the Crichel Down framework has any application to the farm. Do not imply military requisition or an Air Ministry taking without a primary record."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0623": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The negative search record reports that 885 Financial Times issues from June 1983 to September 1986 were searched and no item was found concerning Llandough, Great House Farm, Tŷ Mawr, the named companies or the case."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "Absence from one newspaper title and date range does not establish that no report existed elsewhere or say anything about the merits of the dispute."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a bounded negative-search result. Preserve the search terms, dates and corpus so the scope of the negative finding remains clear."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0624": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The research page reports that Mountjoy Ltd was formed in May 1922 with £1,000,000 capital to take over Lord Bute's life interest in estates in South Wales and Scotland, and that the company was described as the Bute Estate, Cardiff. A 1932 report places a Mountjoy estate court leet dinner at Llandough. A similarly named company entered voluntary winding-up in 1955, but identity with the estate company is only considered probable."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "A company taking a tenant for life's interest would not, by that fact alone, hold the fee simple. The 1938 conveyance is needed to identify whether Mountjoy, Bute, settlement trustees or multiple parties conveyed the legal estate."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this to understand the corporate and settlement structure behind the Bute estate. Do not treat Mountjoy's corporate role as proof that it owned the freehold of Great House Farm."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0625": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The research page reconstructs the 1938 sale as one transaction: contracts in May, Western Ground Rents registration in July, manors and named lands kept back, and Mountjoy remaining mortgagee until 1944. It concludes that the Llandough manorial title stayed with Mountjoy in 1938 and identifies a separate Cardiff strip transfer reported in 1939."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "No record identified names a second grantee under the 25 December 1938 deed or establishes whether Great House Farm or Parcel B was included. No DBDT Llandough-juxta-Penarth instrument names Mountjoy. The deed itself has not been examined."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a working reconstruction of the wider estate transaction, not as proof of the contents of the missing conveyance. The 1938 deed and plan remain the decisive documents for identifying the land and parties."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0626": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The 1903 Penarth police-court reports use the name Cydfin for a wood in Leckwith and describe it as the property of Lord Bute. This provides a dated example of the place-name in use in the wider locality."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "A police-court report is not a title document. The name Cydfin in Leckwith does not establish that the wood was the same holding as Tŷ Mawr / Great House Farm at Llandough-juxta-Penarth."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as evidence of local place-name usage and as a lead for comparing historical nomenclature. Do not merge the Leckwith wood with the Llandough farm without matching boundaries and documentary context."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0627": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The research page traces the County Borough of Cardiff's continuity into the City Corporation and concludes that the 1905 and 1961 grantee was the same corporate body. The woodland register shows Cardiff as holder of rights, not registered proprietor; Forest of Cardiff is recorded as proprietor from 25 November 1994. The 1989 outline permission was granted by Vale of Glamorgan Borough Council."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "The material reviewed does not show Cardiff granting, advising or being consulted on the 1989 planning application. The Vale's consultation list is identified as the record that could resolve that question."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this to distinguish Cardiff's historical easement rights from ownership and from the separate 1989 planning authority. Do not attribute a planning role to Cardiff without the consultation record."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0628": {
+    "interpretation": {
+      "version": "0.3.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the existing research page establishes",
+          "p": [
+            "The authenticity audit concludes that every link in the paper title chain from 1922 to 1983 is known only from recitals, press reports or catalogues; no operative instrument from that chain is held in the reviewed corpus. The family-side material includes tithe, rate-book, tenancy and survey entries in John Williams's name, but the parcels they cover are not identified and none names the Tŷ Mawr house parcel. The 25 December 1938 conveyance is identified as the most useful missing document. BP Properties became registered proprietor at first registration in 1982/83; whether Mary Williams's claim was before HM Land Registry at that time is not shown in the records reviewed."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "Neither side's root of title is proved by an operative instrument in the material reviewed. The 1987 case was possessory, not documentary. This audit does not establish that either party's title was invalid or that the Land Registry had notice of Mary's claim."
+          ]
+        },
+        {
+          "h": "How to use this entry",
+          "p": [
+            "Use this as a high-level statement of the current documentary position and as a guide to priorities. Keep A2 (farmhouse and garden), A1 (northern woodland) and B (east fields) separate; a document identifying one parcel cannot be assumed to prove the title to another."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from the existing BucklerFamily.estate research page for this EV record (web/research/evidence/). The source page's own “Shows” and “Does not show” analysis is preserved here so it is visible in the central catalogue. The migration does not independently re-examine the underlying primary documents."
           ]
         }
       ]
