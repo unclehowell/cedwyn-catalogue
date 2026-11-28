@@ -1,0 +1,1373 @@
+{
+  "schema": "cedwyn-preservation-coverage/1",
+  "updated": "2026-11-28",
+  "audit": {
+    "status": "partial_holder_level_audit",
+    "register_snapshot": "2026-11-11",
+    "register_sent_rows": 43,
+    "register_draft_rows": 10,
+    "email_archive_last_message_date": "2026-11-12",
+    "email_archive_record_count": 1147,
+    "emails_backfilled": [
+      "EV-2051",
+      "EV-2052",
+      "EV-2053",
+      "EV-2054"
+    ],
+    "transcripts_backfilled": [
+      "EV-1922",
+      "EV-1926",
+      "EV-1933",
+      "EV-1940",
+      "EV-1947"
+    ],
+    "method": "Sent-email catalogue records were searched for preservation, retention, hold, destruction and disposal language; identified messages were checked against the Preservation Register and, where absent from the email segment, the connected Sent mailbox. Drafts and oversight referrals are not treated as confirmed custodian holds. Holder matching is a first-pass rule; record-specific scope still requires review.",
+    "notes": [
+      "A holder match means the request was addressed to that custodian for records relating to Great House Farm / Tŷ Mawr or the specific subject in the email. It does not mean every record held by that institution is within scope.",
+      "A13532569 is an archive-level authority/repository identifier, not an individual hospital record or a separate preservation request. No date is assigned to it independently.",
+      "BP email EV-1105 (7 June 2026) refers to a prior notice dated 15 May 2026. The original 15 May notice was not found in the connected Sent mailbox search. The UI therefore treats 7 June as the earliest verified BP corporate request and flags 15 May as unverified.",
+      "The Preservation Register cross-references Heneb to the 29 May EV-1071 message ID, but Heneb is not visible in the public email metadata. The 29 May recipient attribution remains unverified; the 28 September EV-1516 notice is the first directly visible Heneb notice.",
+      "EV-0266 represents the broad P35/11–29 Llandough Community Council minutes series (1982–2000). Glamorgan Archives was sent a preservation notice on 29 May (EV-1073), but only minute entries concerning Great House Farm / Tŷ Mawr fall within the stated request scope; the whole series is not established as covered.",
+      "EV-1213 (Audit Wales / ICO / SFO) and EV-1561 (CPS) are oversight/referral correspondence, not direct custodian preservation holds. The first direct CPS preservation request located is EV-1768.",
+      "EV-1689 is an RICS enquiry asking whether a preservation notice is appropriate; it is not confirmation of a hold.",
+      "The email archive snapshot ends on the date recorded above. Sent correspondence after that date has not yet been audited."
+    ]
+  },
+  "events": [
+    {
+      "id": "EV-1047",
+      "email_id": "EV-1047",
+      "date": "2026-05-17",
+      "category": "preservation_consideration",
+      "label": "Preservation consideration requested",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Cadw (Welsh Government)",
+          "aliases": [
+            "Cadw",
+            "Cadw (Welsh Government)",
+            "Welsh Government / Cadw"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "17 May is the earliest located preservation-related request to Cadw. It asks for review and preservation consideration; it is not confirmation that a formal hold was applied."
+    },
+    {
+      "id": "EV-2054",
+      "email_id": "EV-2054",
+      "date": "2026-05-26",
+      "category": "preservation_request",
+      "label": "Loosemores archival-material preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Loosemores",
+          "aliases": [
+            "Loosemores",
+            "John Loosemore & Co.",
+            "John Loosemore and Co."
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "26 May is the earliest located direct preservation request to Loosemores; EV-1922 is a later follow-up."
+    },
+    {
+      "id": "EV-1071",
+      "email_id": "EV-1071",
+      "date": "2026-05-29",
+      "category": "formal_preservation_notice",
+      "label": "Formal preservation notice",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Amgueddfa Cymru – Museum Wales",
+          "aliases": [
+            "Amgueddfa Cymru – Museum Wales",
+            "Amgueddfa Cymru - Museum Wales",
+            "National Museum Wales",
+            "Museum Wales"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Cadw (Welsh Government)",
+          "aliases": [
+            "Cadw",
+            "Cadw (Welsh Government)",
+            "Welsh Government / Cadw"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Vale of Glamorgan Council",
+          "aliases": [
+            "Vale of Glamorgan Council",
+            "Vale Council"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Heneb (formerly GGAT)",
+          "aliases": [
+            "Heneb",
+            "Heneb (formerly GGAT)",
+            "GGAT",
+            "Glamorgan-Gwent Archaeological Trust"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "The 11 November Preservation Register cross-references Heneb to this message ID, but Heneb is not visible in the public email metadata. Treat that recipient attribution as unverified until the original BCC/recipient evidence is checked."
+    },
+    {
+      "id": "EV-1073",
+      "email_id": "EV-1073",
+      "date": "2026-05-29",
+      "category": "formal_preservation_notice",
+      "label": "Formal preservation notice",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Glamorgan Archives",
+          "aliases": [
+            "Glamorgan Archives",
+            "Glamorgan Record Office",
+            "Glamorgan Archives / Glamorgan Record Office"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "29 May is the earliest located direct preservation notice to Glamorgan Archives. It concerns Great House Farm / Tŷ Mawr records, not every item in the archive."
+    },
+    {
+      "id": "EV-1094",
+      "email_id": "EV-1094",
+      "date": "2026-06-03",
+      "category": "preservation_request",
+      "label": "First-registration file preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "HM Land Registry",
+          "aliases": [
+            "HM Land Registry",
+            "Land Registry",
+            "HMLR"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Preservation request concerning the first-registration files for WA231076 and WA240304 and associated title material; not every Land Registry record."
+        }
+      ],
+      "note": "3 June is the earliest located direct request to HM Land Registry for the WA231076 / WA240304 files."
+    },
+    {
+      "id": "EV-1104",
+      "email_id": "EV-1104",
+      "date": "2026-06-07",
+      "category": "litigation_hold",
+      "label": "Litigation-hold / preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "South Wales Police",
+          "aliases": [
+            "South Wales Police",
+            "SWP"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Preservation request concerning records relating to the 1988 eviction/demolition and associated Great House Farm matters."
+        }
+      ],
+      "note": "7 June is the earliest located direct preservation request to South Wales Police."
+    },
+    {
+      "id": "EV-1105",
+      "email_id": "EV-1105",
+      "date": "2026-06-07",
+      "category": "litigation_hold",
+      "label": "BP records preservation / litigation-hold request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "BP corporate / BP Properties",
+          "aliases": [
+            "BP",
+            "BP Properties Ltd",
+            "BP Properties",
+            "BP Pension Trust",
+            "BP p.l.c."
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Request for BP-related files concerning Great House Farm / Tŷ Mawr and BP Properties Ltd v Buckler."
+        }
+      ],
+      "note": "This 7 June email is the earliest verified direct request to BP in the catalogue. It refers to an earlier notice dated 15 May 2026, but that original message was not found in the connected Sent mailbox; 15 May is an unverified prior-date claim."
+    },
+    {
+      "id": "EV-1213",
+      "email_id": "EV-1213",
+      "date": "2026-07-21",
+      "category": "oversight_enquiry",
+      "label": "Oversight / preservation-status enquiry",
+      "is_request": false,
+      "recipients": [
+        {
+          "name": "Audit Wales",
+          "aliases": [
+            "Audit Wales"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Information Commissioner's Office",
+          "aliases": [
+            "Information Commissioner's Office",
+            "ICO"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Serious Fraud Office",
+          "aliases": [
+            "SFO",
+            "Serious Fraud Office"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Oversight/status correspondence, not a direct preservation hold on these bodies' own records."
+    },
+    {
+      "id": "EV-1282",
+      "email_id": "EV-1282",
+      "date": "2026-08-09",
+      "category": "preservation_request",
+      "label": "Request to preserve and accession remaining material",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Cadw (Welsh Government)",
+          "aliases": [
+            "Cadw",
+            "Cadw (Welsh Government)",
+            "Welsh Government / Cadw"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up request concerning remaining heritage material and photographs; the earlier Cadw request is EV-1047."
+    },
+    {
+      "id": "EV-1367",
+      "email_id": "EV-1367",
+      "date": "2026-08-29",
+      "category": "preservation_request",
+      "label": "Wales Office records-preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Wales Office (UK Government)",
+          "aliases": [
+            "Wales Office",
+            "Wales Office (UK Government)",
+            "Office of the Secretary of State for Wales"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "29 August is the earliest located direct preservation request to the Wales Office."
+    },
+    {
+      "id": "EV-2051",
+      "email_id": "EV-2051",
+      "date": "2026-09-17",
+      "category": "preservation_request",
+      "label": "Treescene historical-records preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Treescene (Forest of Cardiff related party)",
+          "aliases": [
+            "Treescene",
+            "Treescene (Forest of Cardiff related party)"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "17 September request. Public email record is a safe extract; the original had five attachments which are not reproduced."
+    },
+    {
+      "id": "EV-1492",
+      "email_id": "EV-1492",
+      "date": "2026-09-27",
+      "category": "preservation_notice",
+      "label": "Persimmon title-file preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Persimmon Homes",
+          "aliases": [
+            "Persimmon Homes",
+            "Persimmon Homes (Wales) Ltd",
+            "Ideal Homes Wales"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Request concerning Church View Close / Great House Farm and titles WA231076 / WA240304."
+        }
+      ],
+      "note": "27 September request to preserve Persimmon / Ideal Homes successor records."
+    },
+    {
+      "id": "EV-1509",
+      "email_id": "EV-1509",
+      "date": "2026-09-28",
+      "category": "formal_preservation_notice",
+      "label": "Multi-recipient preservation notice",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Archaeology Data Service",
+          "aliases": [
+            "Archaeology Data Service",
+            "ADS"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "BP plc archive (BP Properties Ltd)",
+          "aliases": [
+            "BP plc archive (BP Properties Ltd)",
+            "BP Archive",
+            "BP plc archive"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Blake Morgan LLP",
+          "aliases": [
+            "Blake Morgan LLP",
+            "Blake Morgan"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Cardiff Council (FOI / property)",
+          "aliases": [
+            "Cardiff Council",
+            "Cardiff Council (FOI / property)"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Cardiff County Court / HMCTS Cardiff",
+          "aliases": [
+            "Cardiff County Court / HMCTS Cardiff",
+            "Cardiff County Court",
+            "HMCTS Cardiff"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Church in Wales",
+          "aliases": [
+            "Church in Wales"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Cotswold Archaeology",
+          "aliases": [
+            "Cotswold Archaeology"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Darwin Gray LLP",
+          "aliases": [
+            "Darwin Gray LLP",
+            "Darwin Gray"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Falcon Chambers / Landmark Chambers",
+          "aliases": [
+            "Falcon Chambers / Landmark Chambers",
+            "Falcon Chambers",
+            "Landmark Chambers"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "ITV Wales",
+          "aliases": [
+            "ITV Wales",
+            "ITV"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Linklaters LLP",
+          "aliases": [
+            "Linklaters LLP",
+            "Linklaters"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Ministry of Justice disclosure team",
+          "aliases": [
+            "Ministry of Justice disclosure team",
+            "Ministry of Justice",
+            "MOJ"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Modern Records Centre, Warwick",
+          "aliases": [
+            "Modern Records Centre, Warwick",
+            "Modern Records Centre"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "PEDW (planning appeals)",
+          "aliases": [
+            "PEDW",
+            "PEDW (planning appeals)"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Parliamentary Archives / House of Lords",
+          "aliases": [
+            "Parliamentary Archives / House of Lords",
+            "Parliamentary Archives",
+            "House of Lords Archives"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Senedd committee",
+          "aliases": [
+            "Senedd committee",
+            "Senedd"
+          ],
+          "evidence": "preservation_register_cross_reference",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "The Preservation Register cross-references this Gmail message to multiple recipients. Some recipients are not shown in the public email metadata (likely BCC); those recipient links remain register-sourced and should be checked against the original sent headers."
+    },
+    {
+      "id": "EV-1516",
+      "email_id": "EV-1516",
+      "date": "2026-09-28",
+      "category": "formal_preservation_notice",
+      "label": "Multi-recipient preservation notice",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "HM Land Registry",
+          "aliases": [
+            "HM Land Registry",
+            "Land Registry",
+            "HMLR"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "National Library of Wales",
+          "aliases": [
+            "National Library of Wales",
+            "NLW",
+            "Llyfrgell Genedlaethol Cymru"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "RCAHMW (Coflein / NMRW)",
+          "aliases": [
+            "RCAHMW",
+            "Royal Commission on the Ancient and Historical Monuments of Wales",
+            "Coflein",
+            "NMRW"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "South Wales Police",
+          "aliases": [
+            "South Wales Police",
+            "SWP"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "The National Archives",
+          "aliases": [
+            "The National Archives",
+            "TNA"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Wales Office (UK Government)",
+          "aliases": [
+            "Wales Office",
+            "Wales Office (UK Government)"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        },
+        {
+          "name": "Welsh Government",
+          "aliases": [
+            "Welsh Government"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "The 28 September notice is a later broad notice. HM Land Registry, South Wales Police and the Wales Office have earlier requests recorded separately."
+    },
+    {
+      "id": "EV-1518",
+      "email_id": "EV-1518",
+      "date": "2026-09-28",
+      "category": "retention_request",
+      "label": "Wales Office preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Wales Office (UK Government)",
+          "aliases": [
+            "Wales Office",
+            "Wales Office (UK Government)"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up / internal-review correspondence; first located request to the Wales Office remains EV-1367 (29 August)."
+    },
+    {
+      "id": "EV-1520",
+      "email_id": "EV-1520",
+      "date": "2026-09-28",
+      "category": "retention_request",
+      "label": "Vale of Glamorgan Council preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Vale of Glamorgan Council",
+          "aliases": [
+            "Vale of Glamorgan Council",
+            "Vale Council"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to the 29 May notice; asks that material in scope be preserved."
+    },
+    {
+      "id": "EV-1526",
+      "email_id": "EV-1526",
+      "date": "2026-09-28",
+      "category": "retention_request",
+      "label": "Cadw preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Cadw (Welsh Government)",
+          "aliases": [
+            "Cadw",
+            "Cadw (Welsh Government)",
+            "Welsh Government / Cadw"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up; first preservation-related request to Cadw is EV-1047 (17 May)."
+    },
+    {
+      "id": "EV-1561",
+      "email_id": "EV-1561",
+      "date": "2026-09-30",
+      "category": "oversight_referral",
+      "label": "CPS referral / request for consideration",
+      "is_request": false,
+      "recipients": [
+        {
+          "name": "Crown Prosecution Service",
+          "aliases": [
+            "Crown Prosecution Service",
+            "CPS"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "This correspondence is a referral for consideration and mentions preservation notices to principal record-holders; it is not treated as the first direct preservation request to CPS. The direct CPS request is EV-1768."
+    },
+    {
+      "id": "EV-1588",
+      "email_id": "EV-1588",
+      "date": "2026-10-07",
+      "category": "retention_request",
+      "label": "The National Archives preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "The National Archives",
+          "aliases": [
+            "The National Archives",
+            "TNA"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to the 28 September notice; asks that material in scope be preserved while the review is open."
+    },
+    {
+      "id": "EV-1614",
+      "email_id": "EV-1614",
+      "date": "2026-10-10",
+      "category": "retention_request",
+      "label": "Cadw preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Cadw (Welsh Government)",
+          "aliases": [
+            "Cadw",
+            "Cadw (Welsh Government)",
+            "Welsh Government / Cadw"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Further follow-up; not the first request."
+    },
+    {
+      "id": "EV-1616",
+      "email_id": "EV-1616",
+      "date": "2026-10-10",
+      "category": "follow_up",
+      "label": "Linklaters preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Linklaters LLP",
+          "aliases": [
+            "Linklaters LLP",
+            "Linklaters"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to the 28 September notice; the first request remains EV-1509."
+    },
+    {
+      "id": "EV-1618",
+      "email_id": "EV-1618",
+      "date": "2026-10-10",
+      "category": "follow_up",
+      "label": "Cotswold Archaeology preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Cotswold Archaeology",
+          "aliases": [
+            "Cotswold Archaeology"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to the 28 September notice; the first request remains EV-1509."
+    },
+    {
+      "id": "EV-2052",
+      "email_id": "EV-2052",
+      "date": "2026-10-10",
+      "category": "preservation_request",
+      "label": "Companies House dissolved-company file preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Companies House",
+          "aliases": [
+            "Companies House"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "10 October request to preserve surviving dissolved-company files for Western Ground Rents Ltd, BP Properties Ltd and Ideal Homes Wales."
+    },
+    {
+      "id": "EV-1674",
+      "email_id": "EV-1674",
+      "date": "2026-10-15",
+      "category": "preservation_follow_up",
+      "label": "HM Land Registry title-file preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "HM Land Registry",
+          "aliases": [
+            "HM Land Registry",
+            "Land Registry",
+            "HMLR"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up expressly refers to preservation notices of 3 June and 28 September; first request remains EV-1094."
+    },
+    {
+      "id": "EV-1685",
+      "email_id": "EV-1685",
+      "date": "2026-10-15",
+      "category": "preservation_enquiry",
+      "label": "National Library of Wales retention / preservation enquiry",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "National Library of Wales",
+          "aliases": [
+            "National Library of Wales",
+            "NLW",
+            "Llyfrgell Genedlaethol Cymru"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Asks the Library to confirm that specified Bute Estate records have not been withdrawn, transferred or disposed of and to apply its retention schedule; first request remains EV-1516."
+    },
+    {
+      "id": "EV-1689",
+      "email_id": "EV-1689",
+      "date": "2026-10-16",
+      "category": "preservation_enquiry",
+      "label": "RICS preservation enquiry",
+      "is_request": false,
+      "recipients": [
+        {
+          "name": "RICS",
+          "aliases": [
+            "RICS",
+            "Royal Institution of Chartered Surveyors"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Asks whether a preservation notice is appropriate for member files; this is an enquiry, not a direct hold request or confirmation."
+    },
+    {
+      "id": "EV-1690",
+      "email_id": "EV-1690",
+      "date": "2026-10-16",
+      "category": "preservation_enquiry",
+      "label": "Legal-regulator preservation enquiry",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Legal regulators",
+          "aliases": [
+            "Legal regulators",
+            "Legal Services Board",
+            "Solicitors Regulation Authority",
+            "Bar Standards Board"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "General request for guidance and preservation of relevant records; no hold confirmation is recorded."
+    },
+    {
+      "id": "EV-1691",
+      "email_id": "EV-1691",
+      "date": "2026-10-16",
+      "category": "formal_preservation_notice",
+      "label": "BP / Jo Norman preservation notice",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "BP plc archive (BP Properties Ltd)",
+          "aliases": [
+            "BP plc archive (BP Properties Ltd)",
+            "BP Archive",
+            "BP plc archive",
+            "BP"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "16 October follow-up to Jo Norman; earlier verified BP corporate request is EV-1105 (7 June), while the first specific BP Archive notice is EV-1509 (28 September)."
+    },
+    {
+      "id": "EV-1694",
+      "email_id": "EV-1694",
+      "date": "2026-10-16",
+      "category": "retention_request",
+      "label": "South Wales Police preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "South Wales Police",
+          "aliases": [
+            "South Wales Police",
+            "SWP"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up; first request remains EV-1104 (7 June)."
+    },
+    {
+      "id": "EV-1696",
+      "email_id": "EV-1696",
+      "date": "2026-10-16",
+      "category": "preservation_request",
+      "label": "Ministry of Defence records-preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Ministry of Defence (Army Secretariat)",
+          "aliases": [
+            "Ministry of Defence (Army Secretariat)",
+            "Ministry of Defence",
+            "MOD",
+            "Army Secretariat"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "16 October request to preserve potentially relevant material pending the outcome of the enquiries."
+    },
+    {
+      "id": "EV-1698",
+      "email_id": "EV-1698",
+      "date": "2026-10-16",
+      "category": "retention_request",
+      "label": "Llandough Community Council retention request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Llandough Community Council",
+          "aliases": [
+            "Llandough Community Council",
+            "Llandough-juxta-Penarth Community Council"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Asks the Council to confirm that relevant planning files, section 52/106 instruments and 1988–92 correspondence are being retained; this is a retention request, not confirmation of a hold."
+    },
+    {
+      "id": "EV-2053",
+      "email_id": "EV-2053",
+      "date": "2026-10-16",
+      "category": "preservation_request",
+      "label": "BP Legal litigation-file preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "BP Legal",
+          "aliases": [
+            "BP Legal",
+            "bplegal.co.uk"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "16 October request to preserve BP Properties Ltd v Buckler litigation files; distinct from BP Archive / BP corporate notices."
+    },
+    {
+      "id": "EV-1743",
+      "email_id": "EV-1743",
+      "date": "2026-10-20",
+      "category": "follow_up",
+      "label": "Persimmon preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Persimmon Homes",
+          "aliases": [
+            "Persimmon Homes",
+            "Persimmon Homes (Wales) Ltd",
+            "Ideal Homes Wales"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to 27 September; first request remains EV-1492."
+    },
+    {
+      "id": "EV-1745",
+      "email_id": "EV-1745",
+      "date": "2026-10-20",
+      "category": "follow_up",
+      "label": "Blake Morgan preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Blake Morgan LLP",
+          "aliases": [
+            "Blake Morgan LLP",
+            "Blake Morgan"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to 28 September; first request remains EV-1509."
+    },
+    {
+      "id": "EV-1768",
+      "email_id": "EV-1768",
+      "date": "2026-10-21",
+      "category": "preservation_request",
+      "label": "Crown Prosecution Service records-preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Crown Prosecution Service",
+          "aliases": [
+            "Crown Prosecution Service",
+            "CPS"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "21 October is the earliest located direct request to CPS to preserve surviving 1986–90 records within scope."
+    },
+    {
+      "id": "EV-1773",
+      "email_id": "EV-1773",
+      "date": "2026-10-21",
+      "category": "retention_request",
+      "label": "South Wales Police preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "South Wales Police",
+          "aliases": [
+            "South Wales Police",
+            "SWP"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Further follow-up; first request remains EV-1104 (7 June)."
+    },
+    {
+      "id": "EV-1786",
+      "email_id": "EV-1786",
+      "date": "2026-10-21",
+      "category": "retention_request",
+      "label": "Heneb source-file preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Heneb (formerly GGAT)",
+          "aliases": [
+            "Heneb",
+            "Heneb (formerly GGAT)",
+            "GGAT",
+            "Glamorgan-Gwent Archaeological Trust"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Asks Heneb to keep the physical source file unchanged and not weed it while the enquiry is open; the first register-linked notice is EV-1516 (28 September), subject to the unverified 29 May cross-reference in EV-1071."
+    },
+    {
+      "id": "EV-1823",
+      "email_id": "EV-1823",
+      "date": "2026-10-24",
+      "category": "follow_up",
+      "label": "BP preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "BP corporate / BP Properties",
+          "aliases": [
+            "BP",
+            "BP Properties Ltd",
+            "BP Properties",
+            "BP Pension Trust",
+            "BP p.l.c."
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up confirming the 28 September BP Archive notice and 16 October Jo Norman request; earlier verified BP corporate request EV-1105 is 7 June."
+    },
+    {
+      "id": "EV-1907",
+      "email_id": "EV-1907",
+      "date": "2026-10-29",
+      "category": "follow_up",
+      "label": "Companies House preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Companies House",
+          "aliases": [
+            "Companies House"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to the 10 October request; first located request is EV-2052."
+    },
+    {
+      "id": "EV-1920",
+      "email_id": "EV-1920",
+      "date": "2026-10-29",
+      "category": "follow_up",
+      "label": "National Library of Wales preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "National Library of Wales",
+          "aliases": [
+            "National Library of Wales",
+            "NLW",
+            "Llyfrgell Genedlaethol Cymru"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Follow-up to 28 September; first request remains EV-1516."
+    },
+    {
+      "id": "EV-1922",
+      "email_id": "EV-1922",
+      "date": "2026-10-29",
+      "category": "follow_up",
+      "label": "Loosemores preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Loosemores",
+          "aliases": [
+            "Loosemores",
+            "John Loosemore & Co.",
+            "John Loosemore and Co."
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "This 29 October email expressly refers to a preservation request of 26 May, now catalogued as EV-2054."
+    },
+    {
+      "id": "EV-1926",
+      "email_id": "EV-1926",
+      "date": "2026-10-29",
+      "category": "preservation_request",
+      "label": "Capital Law preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Capital Law",
+          "aliases": [
+            "Capital Law"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "29 October request to preserve relevant title, company and conveyancing records."
+    },
+    {
+      "id": "EV-1933",
+      "email_id": "EV-1933",
+      "date": "2026-10-31",
+      "category": "preservation_request",
+      "label": "Government Legal Department preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Government Legal Department (Bona Vacantia)",
+          "aliases": [
+            "Government Legal Department",
+            "Government Legal Department (Bona Vacantia)",
+            "GLD",
+            "Bona Vacantia"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "31 October request to preserve file, index, referral and correspondence records concerning the named companies and relevant land."
+    },
+    {
+      "id": "EV-1940",
+      "email_id": "EV-1940",
+      "date": "2026-10-31",
+      "category": "preservation_request",
+      "label": "Hugh James preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Hugh James",
+          "aliases": [
+            "Hugh James"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "31 October request to preserve the historic client file and its index."
+    },
+    {
+      "id": "EV-1947",
+      "email_id": "EV-1947",
+      "date": "2026-10-31",
+      "category": "preservation_request",
+      "label": "Mount Stuart / Bute archive preservation request",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Mount Stuart (Bute archive)",
+          "aliases": [
+            "Mount Stuart",
+            "Mount Stuart Trust",
+            "Bute Archive",
+            "Mount Stuart (Bute archive)"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "31 October request to preserve originals, copies, plans, indexes, correspondence and electronic records concerning the three identified documents."
+    },
+    {
+      "id": "EV-1974",
+      "email_id": "EV-1974",
+      "date": "2026-11-02",
+      "category": "follow_up",
+      "label": "Companies House preservation follow-up",
+      "is_request": true,
+      "recipients": [
+        {
+          "name": "Companies House",
+          "aliases": [
+            "Companies House"
+          ],
+          "evidence": "email_metadata",
+          "scope_note": "Records relating to Great House Farm / Tŷ Mawr, Llandough-juxta-Penarth and the stated litigation, title, planning, heritage or archaeological subject. This does not automatically cover unrelated holdings of the same institution."
+        }
+      ],
+      "note": "Further follow-up; first located request remains EV-2052."
+    }
+  ],
+  "drafts": [
+    {
+      "institution": "Charity Commission for England and Wales",
+      "aliases": [
+        "Charity Commission for England and Wales"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Court of Appeal (Civil Division), Civil Appeals Office",
+      "aliases": [
+        "Court of Appeal (Civil Division), Civil Appeals Office"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Cushman & Wakefield Debenham Tie Leung Ltd (successor to Debenham Tewson & Chinnocks / DTZ)",
+      "aliases": [
+        "Cushman & Wakefield Debenham Tie Leung Ltd (successor to Debenham Tewson & Chinnocks / DTZ)"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Forest of Cardiff (charity 1002867, company 02591796)",
+      "aliases": [
+        "Forest of Cardiff (charity 1002867, company 02591796)"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Historic England",
+      "aliases": [
+        "Historic England"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Information Commissioner's Office",
+      "aliases": [
+        "Information Commissioner's Office"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Natural Resources Wales",
+      "aliases": [
+        "Natural Resources Wales"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Public Services Ombudsman for Wales",
+      "aliases": [
+        "Public Services Ombudsman for Wales"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "The Wildlife Trust of South and West Wales",
+      "aliases": [
+        "The Wildlife Trust of South and West Wales"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    },
+    {
+      "institution": "Valuation Office Agency",
+      "aliases": [
+        "Valuation Office Agency"
+      ],
+      "status": "draft_only",
+      "note": "Listed in the 11 November 2026 Preservation Register as not yet sent. A draft is not a preservation request."
+    }
+  ],
+  "record_overrides": {
+    "EV-0059": {
+      "event_ids": [
+        "EV-1094"
+      ],
+      "confidence": "direct_title_reference",
+      "note": "WA231076 first-registration record. EV-1094 specifically requests preservation of the WA231076 / WA240304 registration files."
+    },
+    "EV-0066": {
+      "event_ids": [
+        "EV-1094"
+      ],
+      "confidence": "direct_title_reference",
+      "note": "WA240304 farmhouse first-registration record. EV-1094 specifically requests preservation of the WA231076 / WA240304 registration files."
+    },
+    "EV-0071": {
+      "event_ids": [
+        "EV-1094",
+        "EV-1674"
+      ],
+      "confidence": "direct_title_reference",
+      "note": "WA231076 registration-activity record. The HMLR request and follow-up expressly concern the two title files and related activity."
+    },
+    "EV-0078": {
+      "event_ids": [
+        "EV-1674"
+      ],
+      "confidence": "conditional",
+      "note": "2 February 1987 amalgamation application. Link to the HMLR follow-up is provisional; confirm that the application was included in the request's file scope."
+    },
+    "EV-0266": {
+      "event_ids": [
+        "EV-1073"
+      ],
+      "confidence": "conditional_series_scope",
+      "note": "N13886486 / P35/11–29 is a whole 1982–2000 minutes series. The 29 May request to Glamorgan Archives covers records concerning Great House Farm / Tŷ Mawr; only relevant minute entries may be within scope, not the entire series."
+    },
+    "EV-0269": {
+      "event_ids": [
+        "EV-1516",
+        "EV-1588"
+      ],
+      "confidence": "holder_scope",
+      "note": "TNA records notice. The request applies only to records in TNA custody concerning the specified Great House Farm / Tŷ Mawr subject."
+    }
+  },
+  "external_references": [
+    {
+      "reference": "N13886486",
+      "catalogue_record": "EV-0266",
+      "note": "Individual Discovery item: 1982–2000 Llandough-juxta-Penarth Community Council minutes, P35/11–29."
+    },
+    {
+      "reference": "F190850",
+      "catalogue_record": "EV-0266",
+      "note": "Collection-level Discovery page leading to the minutes item."
+    },
+    {
+      "reference": "A13532569",
+      "catalogue_record": null,
+      "note": "Archive-level authority/repository record for Glamorgan Archives; not an individual record and not assigned a separate request date."
+    }
+  ]
+}
