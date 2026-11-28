@@ -7183,5 +7183,45 @@
         }
       ]
     }
+  },
+  "EV-0031": {
+    "interpretation": {
+      "version": "0.5.0",
+      "updated": "28 November 2026",
+      "sections": [
+        {
+          "h": "What the current entry supports",
+          "p": [
+            "The existing research page records a family chronology identifying a further, unsuccessful 1954 attempt to place Frederick Buckler as a tenant. It is expressly distinct from the 1949–1953 unwritten-tenancy period. The source is currently an oral report with no identified speaker, contemporaneous document, repository or reference."
+          ]
+        },
+        {
+          "h": "What it does not establish",
+          "li": [
+            "It does not establish the terms, author, recipient, land concerned or reason the reported attempt failed.",
+            "It does not establish whether the matter was raised before Hollis J or the Court of Appeal, whether any attribution to Dillon LJ is accurate, or whether anyone intended to mislead the court.",
+            "The 1987 judgment does not mention a 1954 tenancy attempt."
+          ]
+        },
+        {
+          "h": "How to use it",
+          "p": [
+            "Treat this as a source-pending family-history lead. Locate the original 1954 record or identify the person who supplied the report; then compare it with the 1949–1953 tenancy records, the 1952 agents' letter, the 1955 claim/order and the material before the trial judge."
+          ]
+        },
+        {
+          "h": "Important separation",
+          "p": [
+            "The linked research page also carries a discarded hypothesis about the separate March 1965 offer to Mrs Buckler. That 1965 point does not interpret or corroborate the reported 1954 event and must not be conflated with it."
+          ]
+        },
+        {
+          "h": "Editorial status",
+          "p": [
+            "Migrated from evidence/ev-0031-1954-buckler-tenancy-attempt/index.html in unclehowell/cedwyn-research. The original 1954 source remains unlocated; this interpretation records the limits of the placeholder rather than inventing missing facts."
+          ]
+        }
+      ]
+    }
   }
 }
