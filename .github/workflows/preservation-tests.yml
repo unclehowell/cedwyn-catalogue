@@ -1,0 +1,49 @@
+name: Catalogue preservation checks
+
+on:
+  push:
+    branches:
+      - main
+      - feature/issue-53-preservation-date-email-modal
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'preservation.js'
+      - 'preservation.json'
+      - 'tests/**'
+      - '.github/workflows/preservation-tests.yml'
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'preservation.js'
+      - 'preservation.json'
+      - 'tests/**'
+      - '.github/workflows/preservation-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preservation-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preservation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check preservation.js
+          node --check tests/preservation.test.js
+      - name: Validate preservation data JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('preservation.json', 'utf8'))"
+      - name: Run preservation matching tests
+        run: node --test tests/preservation.test.js
