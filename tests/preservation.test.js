@@ -2,6 +2,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const P = require('../preservation.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const liveData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'preservation.json'), 'utf8'));
 
 const data = {
   events: [
@@ -65,4 +68,41 @@ test('does not promote an unverified register-only recipient to the first eviden
   const m = P.match({ id: 'EV-HENEB', kind: 'evidence', holder: 'Heneb' }, d);
   assert.equal(m.first.event.id, 'EV-visible');
   assert.equal(m.events.length, 2);
+});
+
+test('live preservation map has unique events and valid override references', () => {
+  const ids = new Set(liveData.events.map(e => e.id));
+  assert.equal(ids.size, liveData.events.length);
+  for (const event of liveData.events) {
+    assert.equal(event.email_id, event.id);
+    assert.match(event.date, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.ok(event.recipients.length > 0);
+    assert.ok(event.recipients.every(r => r.aliases && r.aliases.length));
+  }
+  for (const override of Object.values(liveData.record_overrides)) {
+    for (const id of override.event_ids) assert.ok(ids.has(id), 'missing override event ' + id);
+  }
+});
+
+test('live catalogue holders resolve to the expected earliest evidenced request', () => {
+  const cases = [
+    ['EV-0266', 'Glamorgan Archives', 'EV-1073'],
+    ['EV-0059', 'HM Land Registry', 'EV-1094'],
+    ['TEST-BP', 'BP', 'EV-1105'],
+    ['TEST-BP-ARCHIVE', 'BP Archive', 'EV-1509'],
+    ['TEST-HENEB', 'Heneb', 'EV-1786'],
+    ['TEST-LOOSEMORES', 'Loosemores', 'EV-2054'],
+    ['TEST-CPS', 'Crown Prosecution Service', 'EV-1768'],
+    ['TEST-COMPANIES-HOUSE', 'Companies House', 'EV-2052']
+  ];
+  for (const [id, holder, expected] of cases) {
+    const result = P.match({ id, kind: 'evidence', holder }, liveData);
+    assert.equal(result.first && result.first.event.id, expected, holder);
+  }
+});
+
+test('live ICO oversight enquiry is not promoted to a custodian preservation request', () => {
+  const result = P.match({ id: 'TEST-ICO', kind: 'evidence', holder: 'ICO' }, liveData);
+  assert.equal(result.first, null);
+  assert.equal(result.events.some(x => x.event.id === 'EV-1213'), true);
 });
