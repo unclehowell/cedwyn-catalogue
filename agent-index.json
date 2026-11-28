@@ -1,8 +1,8 @@
 {
-  "_about": "Machine-readable entry points for the Great House, Cedwyn Estate central catalogue. Page-only file: it holds no record data and changes no record (catalogue lock). Added 22 Nov 2026 (cedwyn-research#53 moved to the catalogue route). — Claude seat",
+  "_about": "Machine-readable entry points for the Great House, Cedwyn Estate central catalogue. Page-only file: it holds no record data and changes no record. Browser tabs are presentation categories, not a direct filter of the API kind field.",
   "name": "Great House, Cedwyn Estate records — central catalogue",
-  "version": "0.1.0",
-  "updated": "2026-11-22",
+  "version": "0.1.1",
+  "updated": "2026-11-28",
   "subject": {
     "place": "Great House Farm (Tŷ Mawr), Llandough-juxta-Penarth, Vale of Glamorgan, Wales",
     "neighbouring_manors": ["Llandough", "Leckwith", "Cogan"],
@@ -13,20 +13,32 @@
     "home": "https://bucklerfamily.estate/catalogue/",
     "record": "https://bucklerfamily.estate/catalogue/?id={id}",
     "search": "https://bucklerfamily.estate/catalogue/?q={query}",
-    "by_kind": "https://bucklerfamily.estate/catalogue/?kind={kind}",
-    "newest": "https://bucklerfamily.estate/catalogue/?sort=new",
+    "tabs": {
+      "all": "https://bucklerfamily.estate/catalogue/?tab=all",
+      "web": "https://bucklerfamily.estate/catalogue/?tab=web",
+      "images": "https://bucklerfamily.estate/catalogue/?tab=images",
+      "videos": "https://bucklerfamily.estate/catalogue/?tab=videos",
+      "pdf": "https://bucklerfamily.estate/catalogue/?tab=pdf",
+      "tbd": "https://bucklerfamily.estate/catalogue/?tab=tbd",
+      "news": "https://bucklerfamily.estate/catalogue/?tab=news",
+      "emails": "https://bucklerfamily.estate/catalogue/?tab=emails",
+      "books": "https://bucklerfamily.estate/catalogue/?tab=books",
+      "blog": "https://bucklerfamily.estate/catalogue/?tab=blog"
+    },
+    "newest": "https://bucklerfamily.estate/catalogue/?tab=all&sort=new",
     "record_file": "https://bucklerfamily.estate/catalogue/file/{id}",
     "archived_copy": "https://bucklerfamily.estate/catalogue/?src={key}"
   },
   "api": {
     "access": "read-only, no key",
-    "list": "https://cedwyn.bucklerfamily.estate/api/catalogue?limit={limit}&offset={offset}",
-    "record": "https://cedwyn.bucklerfamily.estate/api/catalogue/{id}",
+    "list": "https://bucklerfamily.estate/api/catalogue?limit={limit}&offset={offset}",
+    "record": "https://bucklerfamily.estate/api/catalogue/{id}",
     "max_limit_used_by_browser": 500,
     "cache_seconds": 300,
     "list_keys": ["db", "kinds", "total", "limit", "offset", "items"],
     "item_fields": ["id", "kind", "alias", "title", "date_display", "date_sort", "status", "holder", "body", "summary", "page", "data", "updated", "rev"],
-    "kinds": ["artifact", "catalogue_candidate", "email", "evidence", "forensic_assessment", "media", "missing_record", "person"]
+    "kinds": ["artifact", "catalogue_candidate", "email", "evidence", "forensic_assessment", "media", "missing_record", "person"],
+    "kind_filter_supported_by_browser": false
   },
   "id_prefixes": {
     "EV-": "evidence (email records also carry EV- ids)",
