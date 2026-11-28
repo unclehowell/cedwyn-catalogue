@@ -224,7 +224,7 @@
     } else {
       h += '<p class="preservation-muted">No verified preservation request has been matched to this record’s recorded holder in the current audit. This is an audit gap, not proof that no request exists.</p>';
     }
-    if (m.drafts.length && m.first) h += '<p class="preservation-muted">A separate draft is also recorded for ' + esc(m.drafts.map(function (d) { return d.institution; }).join(', ')) + '; drafts are not counted as sent requests.</p>';
+    if (m.drafts.length && m.events.length) h += '<p class="preservation-muted">A separate draft is also recorded for ' + esc(m.drafts.map(function (d) { return d.institution; }).join(', ')) + '; drafts are not counted as sent requests.</p>';
     if (audit.status === 'partial_holder_level_audit') h += '<p class="preservation-muted">First-pass holder-level audit. The date is the earliest located sent request in the current email archive; recipient evidence and item-level scope are qualified above.</p>';
     h += '</section>';
     return h;
@@ -256,7 +256,9 @@
       var out = '<p class="preservation-muted">For ' + esc(recordTitle || recordId) + '. Showing the public-safe copy held in the catalogue’s Emails segment. The original mailbox messages and attachments are not changed by this view.</p>';
       rows.forEach(function (entry) {
         var ev = entry.event, rec = entry.record;
+        var recipientNames = (ev.recipients || []).map(function (x) { return x.name; }).join(', ');
         out += '<article class="preservation-email"><h3>' + esc(addedOn(ev.date)) + ' — ' + esc(ev.label || 'Preservation correspondence') + '</h3>';
+        if (recipientNames) out += '<p class="preservation-email-meta">Recipient(s) linked in the preservation audit: ' + esc(recipientNames) + '</p>';
         if (ev.note) out += '<p class="preservation-email-meta">' + esc(ev.note) + '</p>';
         if (rec) {
           out += emailBlock(rec);
