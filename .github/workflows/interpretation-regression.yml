@@ -8,6 +8,7 @@ on:
       - 'app.js'
       - 'pages.json'
       - 'tests/interpretation.test.js'
+      - 'tests/search-sort.test.js'
       - '.github/workflows/interpretation-regression.yml'
   pull_request:
     paths:
@@ -37,3 +38,5 @@ jobs:
         run: node --check app.js
       - name: Protect authored interpretations and record/source fallbacks
         run: node --test tests/interpretation.test.js
+      - name: Protect source-date and title sorting
+        run: node --test tests/search-sort.test.js
