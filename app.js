@@ -506,7 +506,7 @@
     var counts = { all: hits.length }; hits.forEach(function (it) { if (it.tab !== 'all') counts[it.tab] = (counts[it.tab] || 0) + 1; });
     var rows = tab === 'all' ? hits : hits.filter(function (it) { return it.tab === tab; });
     rows = rows.slice().sort(function (a, b) {
-      function dateKey(x) { var v = String(x.ds || ''); return /^\\d{4}(?:-\\d{2})?(?:-\\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
+      function dateKey(x) { var v = String(x.ds || ''); return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
       function byDate(desc) {
         var ad = dateKey(a), bd = dateKey(b);
         if (!ad && bd) return 1;
