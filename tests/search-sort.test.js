@@ -12,7 +12,7 @@ test('search results default to source date newest-first in every tab', () => {
 
 test('missing and unsafe dates sort after dated records in both directions', () => {
   assert.ok(app.includes('return /^\\d{4}(?:-\\d{2})?(?:-\\d{2})?$/'));
-  assert.match(app, /if \(!ad && bd\) return 1; if \(ad && !bd\) return -1/);
+  assert.match(app, /if \(!ad && bd\) return 1;\s*if \(ad && !bd\) return -1/);
   assert.match(app, /if \(sort === 'date'\) return byDate\(false\)/);
   assert.match(app, /if \(sort === 'date-desc'\) return byDate\(true\)/);
 });
