@@ -497,7 +497,7 @@
     relabel();
   }
   function renderList() {
-    var q = (P.get('q') || '').trim(), tab = P.get('tab') || 'all', sort = P.get('sort') || (tab === 'emails' && !q ? 'date-desc' : 'rel');
+    var q = (P.get('q') || '').trim(), tab = P.get('tab') || 'all', sort = P.get('sort') || 'date-desc';
     if (!q && !P.get('tab')) return homePage();
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'all';
     window.__cs = location.search || './'; foot(true);
@@ -506,11 +506,27 @@
     var counts = { all: hits.length }; hits.forEach(function (it) { if (it.tab !== 'all') counts[it.tab] = (counts[it.tab] || 0) + 1; });
     var rows = tab === 'all' ? hits : hits.filter(function (it) { return it.tab === tab; });
     rows = rows.slice().sort(function (a, b) {
-      if (sort === 'new') return String(b.dt || '').localeCompare(String(a.dt || ''));
-      if (sort === 'date') return String(a.ds || '9999').localeCompare(String(b.ds || '9999'));
-      if (sort === 'date-desc') return String(b.ds || '').localeCompare(String(a.ds || ''));
+      function dateKey(x) { var v = String(x.ds || ''); return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
+      function byDate(desc) {
+        var ad = dateKey(a), bd = dateKey(b);
+        if (!ad && bd) return 1;
+        if (ad && !bd) return -1;
+        if (!ad && !bd) return 0;
+        return desc ? bd.localeCompare(ad) : ad.localeCompare(bd);
+      }
+      if (sort === 'new') {
+        var nd = String(a.dt || ''), md = String(b.dt || '');
+        if (!nd && md) return 1; if (nd && !md) return -1;
+        return md.localeCompare(nd);
+      }
+      if (sort === 'date') return byDate(false);
+      if (sort === 'date-desc') return byDate(true);
+      if (sort === 'title' || sort === 'title-desc') {
+        var cmp = String(a.t || '').localeCompare(String(b.t || ''), 'en', { sensitivity: 'base', numeric: true });
+        return sort === 'title-desc' ? -cmp : cmp;
+      }
       if (sort === 'id') { if (a.id && b.id) return a.id.localeCompare(b.id, 'en', { numeric: true }); return a.id ? -1 : b.id ? 1 : 0; }
-      if (q && b.sc !== a.sc) return b.sc - a.sc;
+      if (sort === 'rel' && q && b.sc !== a.sc) return b.sc - a.sc;
       if ((b.tk || b.img && !b.lg ? 1 : 0) !== (a.tk || a.img && !a.lg ? 1 : 0)) return (b.tk || b.img && !b.lg ? 1 : 0) - (a.tk || a.img && !a.lg ? 1 : 0);
       if (a.id && b.id) return a.id.localeCompare(b.id, 'en', { numeric: true });
       return a.id ? -1 : b.id ? 1 : 0;
@@ -522,7 +538,7 @@
       return '<a href="' + esc(href) + '"' + (PIN[t[0]] ? '' : ' data-tm="1"') + (on ? ' aria-current="page" class="on"' : '') + '>' + t[1] + '</a>';
     }).join('') + '<div class="tmore" hidden><button type="button" id="tabmore" aria-haspopup="true" aria-expanded="false" aria-controls="tabmenu">More</button>' +
       '<div class="tmenu" id="tabmenu" role="menu" aria-label="More result types" hidden></div></div></nav>';
-    h += '<div class="meta"><span>About ' + rows.length + ' result' + (rows.length === 1 ? '' : 's') + (q ? ' for <b>' + esc(q) + '</b>' : '') + '</span><select id="sort" aria-label="Sort"><option value="rel">Sort: relevance</option><option value="id">Sort: record number</option><option value="new">Sort: recently added</option><option value="date">Sort: date (oldest)</option><option value="date-desc">Sort: date (newest)</option></select></div></div>';
+    h += '<div class="meta"><span>About ' + rows.length + ' result' + (rows.length === 1 ? '' : 's') + (q ? ' for <b>' + esc(q) + '</b>' : '') + '</span><select id="sort" aria-label="Sort"><option value="date-desc">Sort: source date (newest)</option><option value="date">Sort: source date (oldest)</option><option value="title">Sort: title (A–Z)</option><option value="title-desc">Sort: title (Z–A)</option><option value="rel">Sort: relevance</option><option value="id">Sort: record number</option><option value="new">Sort: recently added</option></select></div></div>';
     if (!rows.length) h += '<p class="none">No results' + (q ? ' for <b>' + esc(q) + '</b>' : '') + (tab !== 'all' ? ' in ' + TABS.filter(function (t) { return t[0] === tab; })[0][1] + '. Try <a href="?' + esc(qs({ tab: '' })) + '">All</a>.' : '.') + '</p>';
     var page = rows.slice(0, shown);
     function lead(it) { var l = leadLine(resDate(it), it.lb); return l ? '<span class="gd">' + l + '</span>' : ''; }
