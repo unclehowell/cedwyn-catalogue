@@ -1,0 +1,37 @@
+name: No-script catalogue fallback
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'worker/bfe-catalogue.js'
+      - 'tests/nojs-fallback.test.js'
+      - '.github/workflows/nojs-catalogue-fallback.yml'
+  pull_request:
+    paths:
+      - 'worker/bfe-catalogue.js'
+      - 'tests/nojs-fallback.test.js'
+      - '.github/workflows/nojs-catalogue-fallback.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nojs-catalogue-fallback-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker module syntax
+        run: node --input-type=module --check < worker/bfe-catalogue.js
+      - name: Protect no-script rendering, privacy and error states
+        run: node --test tests/nojs-fallback.test.js
