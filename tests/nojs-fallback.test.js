@@ -31,6 +31,7 @@ test('email and private record fallbacks do not print correspondence or private 
   assert.match(worker, /if \(privateRecord\) \{/);
   assert.match(worker, /else if \(emailRecord\) \{/);
   assert.match(worker, /if \(!privateRecord && !emailRecord\)/);
+  assert.match(worker, /fallbackPrivate\(r\) \|\| r\.kind === 'email'/);
   assert.match(worker, /typeof r\.body === 'string' && r\.body/);
 });
 
