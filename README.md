@@ -13,6 +13,8 @@ reader's browser (REST: `GET /api/catalogue?limit=500&offset=N` for the list, `G
 So a record added to the catalogue appears here, with its own page, as soon as the API serves it (the API caches for up to 5 minutes).
 No build step and no extra commit are needed per record.
 
+The Worker also server-renders the first 30 public results and every `?id=<record>` page into the HTML response. Search (`q`), kind filtering and previous/next pagination work as ordinary GET links without JavaScript. The interactive browser then enhances this same page when JavaScript is available. Email transcripts/headers and items marked as private are intentionally omitted from the no-script detail view; the interactive viewer continues to apply its record-specific redaction rules.
+
 ## Record page layout (the standard; schema of 9 Nov 2026, issue #30)
 1. **Preview** — the artifact itself (its derived thumbnail) or a labelled placeholder, with the link to the artifact. The link opens **our archived copy**, never the external site; where no archived copy is held yet the caption states that and there is no link. Records held privately (subject-access or personal data) show "Document held privately — personal data".
 2. **Record details, directly under the preview** — date of the record; our catalogue reference (EV-/MR-/CH-/MED-/AR- id, alias, holder's reference); location of the original record(s): the holder, and each original's website address as text, linked to **our archived copy's catalogue entry** (`?src=<key>`), or to our own file for copies we host.
