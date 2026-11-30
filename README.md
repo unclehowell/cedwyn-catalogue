@@ -2,7 +2,7 @@
 
 One front end for every record in the central Cedwyn catalogue (evidence, artifacts, missing records, people, candidates).
 
-- **Live:** https://bucklerfamily.estate/catalogue/ (served from this repo's `main` by the Cloudflare Worker `bfe-catalogue`, source in `worker/bfe-catalogue.js`; a push to `main` is live within about 2 minutes). The old address https://catalogue.bucklerfamily.estate/ 301-redirects there, path and query kept. Every webapp lives at a path of bucklerfamily.estate (`/<app>/`), never a subdomain.
+- **Live:** https://bucklerfamily.estate/catalogue/ (served by the Cloudflare Worker `bfe-catalogue`, source in `worker/bfe-catalogue.js`; page assets are read from this repo's `main` and appear after edge-cache expiry, while Worker-code changes require a separate Cloudflare deployment). The old address https://catalogue.bucklerfamily.estate/ 301-redirects there, path and query kept. Every webapp lives at a path of bucklerfamily.estate (`/<app>/`), never a subdomain.
 - **A record:** `https://bucklerfamily.estate/catalogue/?id=EV-0680`
 - **Search:** `?q=ministry+of+defence`, `?kind=evidence`, `?sort=new`
 
@@ -12,6 +12,8 @@ The source of truth is the central catalogue (unclehowell/cedwyn, `data/core`), 
 reader's browser (REST: `GET /api/catalogue?limit=500&offset=N` for the list, `GET /api/catalogue/<id>` for one record).
 So a record added to the catalogue appears here, with its own page, as soon as the API serves it (the API caches for up to 5 minutes).
 No build step and no extra commit are needed per record.
+
+The Worker also server-renders the first 30 public results and every `?id=<record>` page into the HTML response. Search (`q`), kind filtering and previous/next pagination work as ordinary GET links without JavaScript. The interactive browser then enhances this same page when JavaScript is available. Email transcripts/headers and items marked as private are intentionally omitted from the no-script detail view; the interactive viewer continues to apply its record-specific redaction rules.
 
 ## Record page layout (the standard; schema of 9 Nov 2026, issue #30)
 1. **Preview** — the artifact itself (its derived thumbnail) or a labelled placeholder, with the link to the artifact. The link opens **our archived copy**, never the external site; where no archived copy is held yet the caption states that and there is no link. Records held privately (subject-access or personal data) show "Document held privately — personal data".
