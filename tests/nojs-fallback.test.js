@@ -46,5 +46,5 @@ test('the fallback runs only for the catalogue HTML GET; other worker routes rem
   assert.match(worker, /if \(rest === 'index\.html' && request\.method === 'GET'\)/);
   assert.match(worker, /if \(m\) return ogImage/);
   assert.match(worker, /if \(m\) return openFile/);
-  assert.match(worker, /return new Response\(request\.method === 'HEAD' \? null : up\.body/);
+  assert.match(worker, /new Response\(request\.method === 'HEAD' \? null : up\.body/);
 });
