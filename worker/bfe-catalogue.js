@@ -122,13 +122,15 @@ function fallbackRecordRows(r) {
     ['Kind', fallbackKindLabel(r.kind)],
     ['Date', r.date_display || ''],
     ['Status', r.status || ''],
-    ['Holder', r.holder || d.repository || ''],
+    ['Holder', r.holder || '']
+  ];
+  if (!fallbackPrivate(r)) rows.push(
     ['Type', d.type || ''],
     ['Evidence label', d.label || ''],
     ['Reference', d.their_ref || d.reference || ''],
     ['Evidence grade', d.evidence_grade ? d.evidence_grade + (d.grade_note ? ' — ' + d.grade_note : '') : ''],
     ['How to obtain', d.obtain || '']
-  ];
+  );
   return rows.filter(x => x[1] !== '').map(x =>
     '<tr><th scope="row">' + q(x[0]) + '</th><td>' + q(x[1]) + '</td></tr>'
   ).join('');
@@ -207,7 +209,7 @@ function fallbackListHTML(data, url, params, query, kind, offset) {
     if (!IDRE.test(id)) return '';
     const title = String(r.title || id);
     const meta = [r.date_display, fallbackKindLabel(r.kind), r.status].filter(Boolean).join(' · ');
-    const summary = String(r.summary || '');
+    const summary = fallbackPrivate(r) || r.kind === 'email' ? '' : String(r.summary || '');
     return '<a class="rec" href="' + BASE + '?id=' + encodeURIComponent(id) + '">' +
       '<span class="id">' + q(id) + '</span><span class="t">' + q(title) + '</span>' +
       (meta ? '<span class="m">' + q(meta) + '</span>' : '') +
