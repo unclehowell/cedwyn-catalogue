@@ -10,9 +10,13 @@
 // logos/logos.json; logos/map.json maps each email record to its logo). An email record's link preview (og:image, and
 // og/<ID>.jpg) is that logo, or the neutral email picture for personal, private or unlisted mail. No third-party logo service.
 // 2.1.1: og:image size for a logo is its real 192 x 192.
+// 2.3.1 (2 Dec 2026): when the /api/catalogue subrequest fails (seen live: HTTP 404, because a same-zone subrequest from a
+// Worker goes to origin unless the global_fetch_strictly_public compatibility flag is set), the page is served as it
+// stands and the interactive browser renders the results, instead of the no-script view replacing it with an error.
+// The fix for no-script readers is the flag (worker/wrangler.toml). — Claude agent
 // 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
@@ -238,8 +242,9 @@ async function catalogueFallback(url) {
   if (id) {
     if (!IDRE.test(id)) return fallbackErrorHTML('The requested record reference is not in the expected format.', '/catalogue/');
     const response = await fetch(API + encodeURIComponent(id), { headers: { accept: 'application/json' } });
-    if (response.status === 404) return fallbackErrorHTML('No public record was found for ' + id + '.', '/catalogue/');
-    if (!response.ok) return fallbackErrorHTML('The record service returned HTTP ' + response.status + '.', url.pathname + url.search);
+    // A 404 here is not proof the record is missing: the same-zone subrequest itself answers 404 (see 2.3.1 note), and
+    // it would tell every no-script reader of a real record that "No public record was found". The browser decides.
+    if (!response.ok) return null;   // service unreachable from here: leave the page to the interactive browser
     const payload = await response.json();
     return fallbackRecordHTML(payload.item, payload.links);
   }
@@ -254,7 +259,7 @@ async function catalogueFallback(url) {
   if (query) params.set('q', query);
   if (kind) params.set('kind', kind);
   const response = await fetch(APEX + '/api/catalogue?' + params.toString(), { headers: { accept: 'application/json' } });
-  if (!response.ok) return fallbackErrorHTML('The catalogue service returned HTTP ' + response.status + '.', url.pathname + url.search);
+  if (!response.ok) return null;   // service unreachable from here: leave the page to the interactive browser
   return fallbackListHTML(await response.json(), url, params, query, kind, offset);
 }
 async function withCatalogueFallback(resp, url) {
@@ -262,8 +267,11 @@ async function withCatalogueFallback(resp, url) {
   try {
     inner = await catalogueFallback(url);
   } catch (e) {
-    inner = fallbackErrorHTML('The catalogue could not be read just now. Please retry in a moment.', url.pathname + url.search);
+    inner = null;
   }
+  // No server-rendered view could be built: serve the page unchanged. With JavaScript the browser search still works;
+  // an error box here would hide a working catalogue (2 Dec 2026: every no-script visitor saw "temporarily unavailable").
+  if (inner == null) return resp;
   return new HTMLRewriter().on('main#app', {
     element(element) { element.setInnerContent(inner, { html: true }); }
   }).transform(resp);
