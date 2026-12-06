@@ -35,11 +35,16 @@ test('email and private record fallbacks do not print correspondence or private 
   assert.match(worker, /typeof r\.body === 'string' && r\.body/);
 });
 
-test('API failures produce a visible retry state rather than a permanent loading label', () => {
+test('a malformed record reference still gets a clear message; a 404 never claims a real record is missing', () => {
   assert.match(worker, /function fallbackErrorHTML\(message, retry\)/);
-  assert.match(worker, /Catalogue temporarily unavailable/);
-  assert.match(worker, /Retry this page/);
-  assert.match(worker, /catalogue could not be read just now/);
+  assert.match(worker, /not in the expected format/);
+  assert.doesNotMatch(worker, /No public record was found for/);
+});
+
+test('an unreachable catalogue service never replaces the working page with an error', () => {
+  assert.doesNotMatch(worker, /service returned HTTP/);
+  assert.match(worker, /if \(inner == null\) return resp;/);
+  assert.match(worker, /catch \(e\) \{\n    inner = null;/);
 });
 
 test('the fallback runs only for the catalogue HTML GET; other worker routes remain intact', () => {

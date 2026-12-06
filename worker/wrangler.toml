@@ -1,0 +1,13 @@
+# bfe-catalogue — deployment settings (reference for whoever deploys the Worker; the repo does not deploy it).
+# global_fetch_strictly_public makes the Worker's own fetch of https://bucklerfamily.estate/api/catalogue go through the
+# zone's front door (and so to the /api/ Worker) instead of straight to origin, which answers 404. Without it the
+# server-rendered no-script catalogue cannot be built (seen live 2 Dec 2026). Alternative: a service binding to the
+# /api/ Worker. — Claude agent
+name = "bfe-catalogue"
+main = "bfe-catalogue.js"
+compatibility_date = "2026-11-30"
+compatibility_flags = ["global_fetch_strictly_public"]
+routes = [
+  { pattern = "bucklerfamily.estate/catalogue*", zone_name = "bucklerfamily.estate" },
+  { pattern = "catalogue.bucklerfamily.estate/*", zone_name = "bucklerfamily.estate" }
+]
