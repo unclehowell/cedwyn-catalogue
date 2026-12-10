@@ -115,6 +115,25 @@ function fallbackPrivate(r) {
 function fallbackKindLabel(k) {
   return String(k || '').replace(/[_-]+/g, ' ');
 }
+function fallbackSourceAssessmentText(r) {
+  const d = r && r.data || {};
+  let list = d.source_assessments || r.source_assessments || d.source_assessment || r.source_assessment || [];
+  if (!Array.isArray(list)) list = [list];
+  return list.filter(a => a && typeof a === 'object').slice(0, 12).map(a => {
+    const letter = String(a.source_reliability || 'F').toUpperCase();
+    const number = Number.isInteger(Number(a.information_credibility)) ? Number(a.information_credibility) : 6;
+    const scope = a.assessment_scope === 'statement_level' ? 'statement-level' : 'record-level screen';
+    const relationship = String(a.source_relationship || 'unknown').replace(/_/g, ' ');
+    const status = String(a.review_status || a.assessment_status || 'not assessed').replace(/_/g, ' ');
+    const sourceBasis = String(a.source_reliability_basis || '').trim();
+    const infoBasis = String(a.information_credibility_basis || '').trim();
+    return letter + number + ' (source reliability / information credibility); ' + scope +
+      '; relationship: ' + relationship + '; status: ' + status +
+      (sourceBasis ? '; source basis: ' + sourceBasis : '') +
+      (infoBasis ? '; proposition basis: ' + infoBasis : '') +
+      (a.limitations ? '; limits: ' + String(a.limitations) : '');
+  }).join(' | ');
+}
 function fallbackRecordRows(r) {
   const d = r.data || {};
   const rows = [
@@ -129,6 +148,7 @@ function fallbackRecordRows(r) {
     ['Evidence label', d.label || ''],
     ['Reference', d.their_ref || d.reference || ''],
     ['Evidence grade', d.evidence_grade ? d.evidence_grade + (d.grade_note ? ' — ' + d.grade_note : '') : ''],
+    ['Source assessment (separate A-F / 1-6 axes)', fallbackSourceAssessmentText(r)],
     ['How to obtain', d.obtain || '']
   );
   return rows.filter(x => x[1] !== '').map(x =>
