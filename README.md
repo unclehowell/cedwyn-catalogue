@@ -13,6 +13,8 @@ reader's browser (REST: `GET /api/catalogue?limit=500&offset=N` for the list, `G
 So a record added to the catalogue appears here, with its own page, as soon as the API serves it (the API caches for up to 5 minutes).
 No build step and no extra commit are needed per record.
 
+The catalogue remains a read-only browser. To submit a new source or a clearly attributed second-hand account, use the human review form at https://bucklerfamily.estate/spill/#source-intake. It captures the source relationship, A–F reliability and 2–6 information-credibility grades separately, together with their bases and provenance. Submissions enter editorial review; they are not published automatically.
+
 The Worker also server-renders the first 30 public results and every `?id=<record>` page into the HTML response. Search (`q`), kind filtering and previous/next pagination work as ordinary GET links without JavaScript. The interactive browser then enhances this same page when JavaScript is available. Email transcripts/headers and items marked as private are intentionally omitted from the no-script detail view; the interactive viewer continues to apply its record-specific redaction rules.
 
 ## Record page layout (the standard; schema of 9 Nov 2026, issue #30)
