@@ -7,6 +7,7 @@ on:
     paths:
       - 'worker/bfe-catalogue.js'
       - 'tests/nojs-fallback.test.js'
+      - 'tests/source-assessment-display.test.js'
       - '.github/workflows/nojs-catalogue-fallback.yml'
   pull_request:
     paths:
@@ -34,4 +35,4 @@ jobs:
       - name: Check Worker module syntax
         run: node --input-type=module --check < worker/bfe-catalogue.js
       - name: Protect no-script rendering, privacy and error states
-        run: node --test tests/nojs-fallback.test.js
+        run: node --test tests/nojs-fallback.test.js tests/source-assessment-display.test.js
