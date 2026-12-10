@@ -124,6 +124,7 @@ function fallbackSourceAssessmentText(r) {
     const number = Number.isInteger(Number(a.information_credibility)) ? Number(a.information_credibility) : 6;
     const scope = a.assessment_scope === 'statement_level' ? 'statement-level' : 'record-level screen';
     const relationship = String(a.source_relationship || 'unknown').replace(/_/g, ' ');
+    const relationshipBasis = String(a.source_relationship_basis || '').trim();
     const status = String(a.review_status || a.assessment_status || 'not assessed').replace(/_/g, ' ');
     const sourceBasis = String(a.source_reliability_basis || '').trim();
     const infoBasis = String(a.information_credibility_basis || '').trim();
@@ -131,6 +132,7 @@ function fallbackSourceAssessmentText(r) {
       '; relationship: ' + relationship + '; status: ' + status +
       (sourceBasis ? '; source basis: ' + sourceBasis : '') +
       (infoBasis ? '; proposition basis: ' + infoBasis : '') +
+      (relationshipBasis ? '; relationship/directness basis: ' + relationshipBasis : '') +
       (a.limitations ? '; limits: ' + String(a.limitations) : '');
   }).join(' | ');
 }
