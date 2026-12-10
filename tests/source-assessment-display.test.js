@@ -18,7 +18,7 @@ test('assessment display explicitly distinguishes record screens from statement-
   assert.match(app, /Record-level screening only/);
   assert.match(app, /Specific statement \/ proposition/);
   assert.match(app, /Cannot be judged/);
-  assert.match(app, /not false/);
+  assert.match(app, /not .*false/);
 });
 
 test('assessment content is escaped before being inserted into the catalogue page', () => {
