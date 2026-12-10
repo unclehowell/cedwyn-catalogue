@@ -732,6 +732,74 @@
   function artifactCard(r) {
     return '<div class="artifact"><strong>Document held privately — personal data</strong><span class="muted">The original is kept privately in the evidence repository and is not published here. The description and extract below are the public record of it.</span></div>';
   }
+  function assessmentValues(r) {
+    var d = r && r.data || {};
+    var a = d.source_assessments || r.source_assessments || d.source_assessment || r.source_assessment || [];
+    if (!Array.isArray(a)) a = [a];
+    return a.filter(function (x) { return x && typeof x === 'object'; }).slice(0, 12);
+  }
+  function sourceAssessmentHTML(r) {
+    var list = assessmentValues(r);
+    if (!list.length) return '';
+    var relNames = {
+      first_hand_contemporaneous: 'First-hand, contemporaneous',
+      official_record_of_its_own_action: 'Official record of the institution’s own action',
+      first_hand_retrospective_testimony: 'First-hand retrospective testimony',
+      second_hand_account: 'Second-hand account',
+      secondary_narrative: 'Secondary narrative',
+      tertiary_summary_or_catalogue_description: 'Tertiary summary or catalogue description',
+      research_inference: 'Research inference',
+      unknown: 'Unknown / not yet established',
+      contemporaneous_primary_record: 'Contemporaneous primary record',
+      later_official_judgment_recital: 'Later official judgment recital',
+      official_register_or_schedule_recital: 'Official register or schedule recital',
+      partial_or_later_recital: 'Partial record or later recital',
+      later_official_record_or_catalogue_description: 'Later official record or catalogue description',
+      contemporaneous_first_hand_diary: 'First-hand contemporaneous diary',
+      contemporaneous_press_report: 'Contemporaneous press report',
+      contemporaneous_press_ocr_transcription: 'Contemporaneous press report (OCR only)',
+      unclassified_family_or_visual_record: 'Family or visual record — form unresolved',
+      retrospective_family_account_directness_unverified: 'Retrospective family account — directness unverified',
+      retrospective_testimony_directness_unverified: 'Retrospective testimony — directness unverified',
+      family_supplied_photograph_unverified: 'Family-supplied photograph — not authenticated',
+      uninspected_attachment_or_retrieval_lead: 'Uninspected attachment or retrieval lead',
+      official_online_index_capture: 'Official online index capture'
+    };
+    var relLabels = {
+      A: 'Completely reliable', B: 'Usually reliable', C: 'Fairly reliable',
+      D: 'Not usually reliable', E: 'Unreliable', F: 'Cannot be judged'
+    };
+    var infoLabels = {
+      1: 'Confirmed by independent sources', 2: 'Probably true', 3: 'Possibly true',
+      4: 'Doubtful', 5: 'Improbable', 6: 'Cannot be judged'
+    };
+    var escText = function (v) { return esc(String(v == null ? '' : v)); };
+    var out = '<section class="source-assessment"><h2>Source assessment</h2><p class="muted">Separate axes: source reliability (A–F) and information credibility (1–6). They are not added or averaged. A score of 6 means “cannot be judged”, not “false”.</p>';
+    list.forEach(function (a, i) {
+      var letter = String(a.source_reliability || 'F').toUpperCase();
+      var number = Number.isInteger(Number(a.information_credibility)) ? Number(a.information_credibility) : 6;
+      var scope = a.assessment_scope === 'statement_level' ? 'Specific statement / proposition' : 'Record-level screening only';
+      var status = a.review_status || a.assessment_status || 'not assessed';
+      var basis = '<details><summary>Assessment basis, provenance and limitations</summary>';
+      if (a.proposition) basis += '<p><strong>Proposition assessed:</strong> ' + escText(a.proposition) + '</p>';
+      basis += '<p><strong>Why this source grade:</strong> ' + escText(a.source_reliability_basis || 'Not yet supplied.') + '</p>';
+      basis += '<p><strong>Why this information grade:</strong> ' + escText(a.information_credibility_basis || 'Not yet supplied.') + '</p>';
+      basis += '<p><strong>Access:</strong> ' + escText(a.access_status || 'Unknown') + ' · <strong>Authenticity:</strong> ' + escText(a.authenticity_status || 'Unknown') + ' · <strong>Completeness:</strong> ' + escText(a.completeness_status || 'Unknown') + '</p>';
+      if (a.independent_origin_id) basis += '<p><strong>Source origin:</strong> ' + escText(a.independent_origin_id) + '</p>';
+      if (a.corroborating_origin_ids && a.corroborating_origin_ids.length) basis += '<p><strong>Proposed corroborating origins (not automatically verified):</strong> ' + escText(a.corroborating_origin_ids.join(', ')) + '</p>';
+      if (a.derived_from && a.derived_from.length) basis += '<p><strong>Derived from:</strong> ' + escText(a.derived_from.join(', ')) + '</p>';
+      if (a.corroboration_status) basis += '<p><strong>Corroboration status:</strong> ' + escText(a.corroboration_status) + '</p>';
+      if (a.circular_reporting_status) basis += '<p><strong>Circular-reporting check:</strong> ' + escText(a.circular_reporting_status) + '</p>';
+      if (a.limitations) basis += '<p><strong>Limitations:</strong> ' + escText(a.limitations) + '</p>';
+      if (a.assessed_by || a.assessed_at) basis += '<p><strong>Assessed:</strong> ' + escText(a.assessed_by || 'Unspecified') + (a.assessed_at ? ' · ' + escText(a.assessed_at) : '') + '</p>';
+      if (a.reviewed_by || a.reviewed_at) basis += '<p><strong>Reviewed:</strong> ' + escText(a.reviewed_by || 'Unspecified') + (a.reviewed_at ? ' · ' + escText(a.reviewed_at) : '') + '</p>';
+      basis += '</details>';
+      out += '<article class="source-assessment-card"><div class="source-assessment-head"><strong>' + escText(letter + number) + '</strong><span>' + escText(scope) + '</span><span>' + escText(status.replace(/_/g, ' ')) + '</span></div>';
+      out += '<dl><div><dt>Source reliability</dt><dd>' + escText(letter + ' — ' + (relLabels[letter] || 'Unrated')) + '</dd></div><div><dt>Information credibility</dt><dd>' + escText(number + ' — ' + (infoLabels[number] || 'Unrated')) + '</dd></div></dl>';
+      out += '<p><strong>Source relationship:</strong> ' + escText(relNames[a.source_relationship] || String(a.source_relationship || 'Unknown').replace(/_/g, ' ')) + (a.source_kind ? ' · ' + escText(String(a.source_kind).replace(/_/g, ' ')) : '') + '</p>' + basis + '</article>';
+    });
+    return out + '</section>';
+  }
   function row(k, v, self) { return v ? '<tr><th>' + esc(k) + '</th><td>' + txt(v, self) + '</td></tr>' : ''; }
   function autoInterp(r) {
     var d = r.data || {}, kind = r.kind || 'record';
@@ -863,6 +931,7 @@
       else if (extra && extra.extract) h += '<h2>Transcript</h2>' + trx('<p class="muted">' + esc(extra.extract_label || 'Extract (public-safe, verbatim)') + '</p><blockquote class="verbatim">' + txt(extra.extract, r.id) + '</blockquote>');
       else if (isText(r)) h += '<h2>Transcript</h2><p class="nya">Transcript not yet added.</p>';
       h += '<h2>Interpretation</h2>' + interpBlock(r, extra);
+      h += sourceAssessmentHTML(r);
       h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id + (r.alias ? ' (' + r.alias + ')' : ''), r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) +
         row('Date', r.date_display) + row('Status', r.status) + row('Type', d.type) + row('Evidence label', d.label) + row('Holder', r.holder || d.repository, r.id) +
         row('Reference', d.their_ref || d.reference) + row('Artifact', d.artifact) + row('Evidence grade', d.evidence_grade ? d.evidence_grade + (d.grade_note ? ' — ' + d.grade_note : '') : '') +
