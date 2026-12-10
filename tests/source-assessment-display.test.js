@@ -11,6 +11,8 @@ test('interactive record pages display separate source and proposition axes', ()
   assert.match(app, /Source reliability/);
   assert.match(app, /Information credibility/);
   assert.match(app, /Source relationship/);
+  assert.match(app, /source_relationship_basis/);
+  assert.match(app, /Why this source relationship\/directness/);
   assert.match(app, /h \+= sourceAssessmentHTML\(r\)/);
 });
 
