@@ -782,6 +782,7 @@
       var status = String(a.review_status || a.assessment_status || 'not assessed');
       var basis = '<details><summary>Assessment basis, provenance and limitations</summary>';
       if (a.proposition) basis += '<p><strong>Proposition assessed:</strong> ' + escText(a.proposition) + '</p>';
+      if (a.source_relationship_basis) basis += '<p><strong>Why this source relationship/directness:</strong> ' + escText(a.source_relationship_basis) + '</p>';
       basis += '<p><strong>Why this source grade:</strong> ' + escText(a.source_reliability_basis || 'Not yet supplied.') + '</p>';
       basis += '<p><strong>Why this information grade:</strong> ' + escText(a.information_credibility_basis || 'Not yet supplied.') + '</p>';
       basis += '<p><strong>Access:</strong> ' + escText(a.access_status || 'Unknown') + ' · <strong>Authenticity:</strong> ' + escText(a.authenticity_status || 'Unknown') + ' · <strong>Completeness:</strong> ' + escText(a.completeness_status || 'Unknown') + '</p>';
