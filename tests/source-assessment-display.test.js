@@ -35,4 +35,6 @@ test('server-rendered no-JavaScript record pages show the same independent axes'
   assert.match(worker, /d\.source_assessments/);
   assert.match(worker, /source_reliability_basis/);
   assert.match(worker, /information_credibility_basis/);
+  assert.match(worker, /source_relationship_basis/);
+  assert.match(worker, /relationship\/directness basis/);
 });
