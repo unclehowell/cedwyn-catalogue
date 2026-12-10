@@ -779,7 +779,7 @@
       var letter = String(a.source_reliability || 'F').toUpperCase();
       var number = Number.isInteger(Number(a.information_credibility)) ? Number(a.information_credibility) : 6;
       var scope = a.assessment_scope === 'statement_level' ? 'Specific statement / proposition' : 'Record-level screening only';
-      var status = a.review_status || a.assessment_status || 'not assessed';
+      var status = String(a.review_status || a.assessment_status || 'not assessed');
       var basis = '<details><summary>Assessment basis, provenance and limitations</summary>';
       if (a.proposition) basis += '<p><strong>Proposition assessed:</strong> ' + escText(a.proposition) + '</p>';
       basis += '<p><strong>Why this source grade:</strong> ' + escText(a.source_reliability_basis || 'Not yet supplied.') + '</p>';
