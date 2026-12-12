@@ -35,6 +35,22 @@ test('email and private record fallbacks do not print correspondence or private 
   assert.match(worker, /typeof r\.body === 'string' && r\.body/);
 });
 
+
+test('email deep links render from the canonical public core index without the REST API', () => {
+  assert.ok(worker.includes("const CORE_EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails/'"));
+  assert.ok(worker.includes('async function coreEmailRecord(id)'));
+  assert.ok(worker.includes('record.public !== true'));
+  assert.ok(worker.includes('const email = await coreEmailRecord(id).catch(() => null)'));
+  assert.ok(worker.includes('if (email) return fallbackRecordHTML(email.item, email.links)'));
+  assert.ok(worker.includes('const core = await coreEmailRecord(id).catch(() => null)'));
+});
+
+test('the browser email fallback uses the same canonical central record repository', () => {
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.ok(app.includes("https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/"));
+  assert.ok(app.includes("data/core/records/emails/"));
+});
+
 test('API failures produce a visible retry state rather than a permanent loading label', () => {
   assert.match(worker, /function fallbackErrorHTML\(message, retry\)/);
   assert.match(worker, /Catalogue temporarily unavailable/);
