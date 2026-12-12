@@ -57,7 +57,7 @@ test('EV-2375 resolves from the central index and public email part without usin
   const start = worker.indexOf("const CORE_EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails/'");
   const end = worker.indexOf('async function catalogueFallback(url)', start);
   assert.ok(start >= 0 && end > start, 'central email resolver is present');
-  const resolverSource = worker.slice(start, end) + '\\ncoreEmailRecord;';
+  const resolverSource = worker.slice(start, end) + '\ncoreEmailRecord;';
   const requests = [];
   const lookup = vm.runInNewContext(resolverSource, {
     fetch: async url => {
@@ -102,7 +102,7 @@ test('EV-2375 resolves from the central index and public email part without usin
 test('central email resolver never serves a core record unless public is true', async () => {
   const start = worker.indexOf("const CORE_EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails/'");
   const end = worker.indexOf('async function catalogueFallback(url)', start);
-  const resolverSource = worker.slice(start, end) + '\\ncoreEmailRecord;';
+  const resolverSource = worker.slice(start, end) + '\ncoreEmailRecord;';
   const lookup = vm.runInNewContext(resolverSource, {
     fetch: async url => ({
       ok: true,
