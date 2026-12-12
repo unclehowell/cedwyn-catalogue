@@ -7,10 +7,12 @@ One front end for every record in the central Cedwyn catalogue (evidence, artifa
 - **Search:** `?q=ministry+of+defence`, `?kind=evidence`, `?sort=new`
 
 ## Where the data comes from
-The source of truth is the central catalogue (unclehowell/cedwyn, `data/core`), served at
-`https://cedwyn.bucklerfamily.estate/api/catalogue`. This repo holds **no copy of the records**: the browser reads them live in the
-reader's browser (REST: `GET /api/catalogue?limit=500&offset=N` for the list, `GET /api/catalogue/<id>` for one record).
-So a record added to the catalogue appears here, with its own page, as soon as the API serves it (the API caches for up to 5 minutes).
+The source of truth is the central catalogue in `unclehowell/bucklerfamily-estate`, branch `main`, under `data/core`.
+This repo holds **no record copy**. Non-email records use the read-only catalogue REST API
+(`GET /api/catalogue?limit=500&offset=N` and `GET /api/catalogue/<id>`). Email records (EV-0906 onwards) use the canonical
+central email index and part files directly from `data/core/records/emails/`. Both the browser and the server-rendered Worker
+resolve those email records from the same public core files, including when the REST index has not yet been refreshed. The server
+checks each core record's `public: true` flag and never emits message transcripts or private headers in its no-script view.
 No build step and no extra commit are needed per record.
 
 The catalogue remains a read-only browser. To submit a new source or a clearly attributed second-hand account, use the human review form at https://bucklerfamily.estate/spill/#source-intake. It captures the source relationship, A–F reliability and 2–6 information-credibility grades separately, together with their bases and provenance. Submissions enter editorial review; they are not published automatically.

@@ -1,4 +1,4 @@
-// bfe-catalogue 2.3.0 — serves unclehowell/cedwyn-catalogue (main) at https://bucklerfamily.estate/catalogue/
+// bfe-catalogue 2.4.0 — serves unclehowell/cedwyn-catalogue (main) at https://bucklerfamily.estate/catalogue/
 // and 301s the old catalogue.bucklerfamily.estate host there (path and query kept). Owner 6 Nov 2026 09:48: no
 // subdomains, paths of bucklerfamily.estate. Files come from the repo (edge-cached 2 min), so a push is live within minutes.
 // 2.0.0 (10 Nov 2026, cedwyn-catalogue#32): a record address (?id=EV-…) carries its own link-preview tags (og:/twitter:
@@ -10,9 +10,9 @@
 // logos/logos.json; logos/map.json maps each email record to its logo). An email record's link preview (og:image, and
 // og/<ID>.jpg) is that logo, or the neutral email picture for personal, private or unlisted mail. No third-party logo service.
 // 2.1.1: og:image size for a logo is its real 192 x 192.
-// 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
+// 2.4.0 (12 Dec 2026): server-rendered email record pages read the canonical public core index and email part files directly; the Worker does not depend on a lagging API index for EV email deep links.\n// 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
@@ -81,10 +81,15 @@ async function recordMeta(id) {
   const M = ((await repoJSON('thumbs/og-meta.json')) || {}).items || {}, e = M[id] || null;
   const R = await recIndex(), x = R[id] || null;
   const priv = !!(e && e[2]);
-  const title = e ? e[0] : 'Record ' + id;
-  const desc = (e && e[1]) || 'A record in the Great House, Cedwyn Estate catalogue.';
+  let title = e ? e[0] : 'Record ' + id;
+  let desc = (e && e[1]) || 'A record in the Great House, Cedwyn Estate catalogue.';
   const real = !!(x && x.s != null && !priv);
-  if (isEmailId(id)) { const k = await logoKey(id); return { title, desc, img: APEX + BASE + 'logos/' + k + '.png', w: 192, h: 192, real: k !== 'email', type: 'image/png', logo: true }; }
+  if (isEmailId(id)) {
+    const core = await coreEmailRecord(id).catch(() => null);
+    if (core) { title = core.item.title || title; desc = core.item.summary || desc; }
+    const k = await logoKey(id);
+    return { title, desc, img: APEX + BASE + 'logos/' + k + '.png', w: 192, h: 192, real: k !== 'email', type: 'image/png', logo: true };
+  }
   if (!real) return { title, desc, img: '', real: false };   // 2.2.0: no placeholder picture for a pending record
   return { title, desc, img: APEX + BASE + 'og/' + encodeURIComponent(id) + '.jpg', w: x.w, h: x.h, real };
 }
@@ -255,10 +260,95 @@ function fallbackListHTML(data, url, params, query, kind, offset) {
   out += '</nav><p class="muted">Machine-readable index: <a href="' + q(apiURL) + '">catalogue JSON</a>.</p>';
   return out;
 }
+const CORE_EMAILS = 'https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/data/core/records/emails/';
+let coreEmailIndexP = null;
+const coreEmailPartP = Object.create(null);
+
+async function coreEmailJSON(name) {
+  const response = await fetch(CORE_EMAILS + name, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!response.ok) throw new Error('central email record source returned HTTP ' + response.status);
+  return response.json();
+}
+function coreEmailIndex() {
+  if (!coreEmailIndexP) coreEmailIndexP = coreEmailJSON('index.json').catch(error => {
+    coreEmailIndexP = null;
+    throw error;
+  });
+  return coreEmailIndexP;
+}
+function coreEmailPart(part) {
+  const file = 'emails-' + String(part).padStart(2, '0') + '.json';
+  if (!coreEmailPartP[part]) coreEmailPartP[part] = coreEmailJSON(file).catch(error => {
+    delete coreEmailPartP[part];
+    throw error;
+  });
+  return coreEmailPartP[part];
+}
+function coreEmailItem(record) {
+  const e = record.email || {};
+  const p = record.provenance || {};
+  const institutions = Array.isArray(e.institutions)
+    ? e.institutions.map(x => ({ name: String((x && x.name) || '') })).filter(x => x.name)
+    : [];
+  return {
+    id: record.id,
+    kind: 'email',
+    alias: Array.isArray(record.aliases) ? (record.aliases[0] || null) : null,
+    title: record.title || record.id,
+    date_display: (record.date || {}).display || '',
+    date_sort: (record.date || {}).sort || '',
+    status: record.transcript_status || 'not yet transcribed',
+    holder: p.holder || '',
+    body: null,
+    summary: record.description || '',
+    page: typeof record.page === 'string' ? record.page : null,
+    updated: record.updated || null,
+    rev: record.rev || 1,
+    data: {
+      type: 'Email',
+      label: 'EMAIL',
+      reference: p.reference || '',
+      email: {
+        direction: e.direction || '',
+        datetime: e.datetime || '',
+        institutions,
+        from: e.from || '',
+        subject: e.subject || '',
+        transcript_public: !!e.transcript_public,
+        headers_only: !!e.headers_only,
+        attachments: Number(e.attachments || 0)
+      },
+      sources: Array.isArray(record.sources) ? record.sources : [],
+      detail: Array.isArray(record.detail) ? record.detail : [],
+      scope: record.scope || {}
+    }
+  };
+}
+async function coreEmailRecord(id) {
+  if (!/^EV-\d{4,}$/.test(String(id || ''))) return null;
+  const index = await coreEmailIndex();
+  const row = (index.records || []).find(item => item && item[0] === id);
+  if (!row) return null;
+  const part = Number(row[8]);
+  if (!Number.isSafeInteger(part) || part < 1 || part > 99) return null;
+  const shard = await coreEmailPart(part);
+  const record = (shard.records || []).find(item => item && item.id === id);
+  if (!record || record.public !== true) return null;
+  const item = coreEmailItem(record);
+  const related = Array.isArray(record.related) ? record.related : [];
+  return {
+    item,
+    links: related.map(target => ({ dst: typeof target === 'string' ? target : target && (target.id || target.dst || target.target) })).filter(link => link.dst)
+  };
+}
+
 async function catalogueFallback(url) {
   const id = (url.searchParams.get('id') || '').trim().toUpperCase();
   if (id) {
     if (!IDRE.test(id)) return fallbackErrorHTML('The requested record reference is not in the expected format.', '/catalogue/');
+    // Email IDs use the canonical public core records, matching the browser's emGet() fallback.
+    const email = await coreEmailRecord(id).catch(() => null);
+    if (email) return fallbackRecordHTML(email.item, email.links);
     const response = await fetch(API + encodeURIComponent(id), { headers: { accept: 'application/json' } });
     if (response.status === 404) return fallbackErrorHTML('No public record was found for ' + id + '.', '/catalogue/');
     if (!response.ok) return fallbackErrorHTML('The record service returned HTTP ' + response.status + '.', url.pathname + url.search);
