@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Artifact Browser / Evidence Dashboard — content layer only.
+     Dashboard+facet completion of /catalogue/; zero hard-coded records.
+     Data: _db/view.json derived by tools/derive_artifact_browser.py (ADR-002). -->
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Artifact Browser · Evidence Dashboard · Cedwyn</title></head>
+<body>
+<h1>Artifact Browser</h1>
+<p id="meta">Loading derived view…</p>
+<section id="dashboard" aria-label="Counts"></section>
+<form id="filters">
+  <label>Search <input name="q" type="search"></label>
+  <label>Collection <select name="collection">
+    <option value="records">Records (excl. email)</option>
+    <option value="emails">Email only</option>
+    <option value="gaps">Gaps</option>
+    <option value="all">All</option></select></label>
+  <label>Kind <select name="kind"><option value="">any</option></select></label>
+  <label>Type <select name="type"><option value="">any</option></select></label>
+  <label>Held <select name="held_class"><option value="">any</option></select></label>
+  <label>Transcript <select name="transcript_state"><option value="">any</option></select></label>
+  <label>Interpretation <select name="interpretation_state"><option value="">any</option></select></label>
+  <label>Holder <select name="holder"><option value="">any</option></select></label>
+  <label>Decade <select name="decade"><option value="">any</option></select></label>
+  <label>Scope tag <input name="tag" type="text"></label>
+  <label>From year <input name="from" type="number"></label>
+  <label>To year <input name="to" type="number"></label>
+</form>
+<p id="count"></p>
+<table><thead><tr><th>ID</th><th>Kind/Type</th><th>Date</th><th>Holder / reference</th>
+<th>Held</th><th>Transcript</th><th>Interpretation</th><th>Title — neutral description</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+const FACETS=["kind","type","held_class","transcript_state","interpretation_state","holder","decade"];
+let VIEW=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rowsFor(c){return c==="all"?VIEW.collections.records.concat(VIEW.collections.emails):VIEW.collections[c];}
+function render(){
+  const f=new FormData(document.getElementById("filters"));
+  const q=(f.get("q")||"").toLowerCase(), tag=(f.get("tag")||"").toLowerCase();
+  const from=+f.get("from")||null, to=+f.get("to")||null;
+  let rows=rowsFor(f.get("collection")).filter(r=>{
+    for(const k of FACETS){const v=f.get(k); if(v && String(r[k]??"")!==v) return false;}
+    if(tag && !(r.scope_tags||[]).some(t=>t.toLowerCase().includes(tag))) return false;
+    const y=r.date_sort?parseInt(String(r.date_sort).slice(0,4)):null;
+    if(from && (!y||y<from)) return false;
+    if(to && (!y||y>to)) return false;
+    if(q && !`${r.id} ${r.title||""} ${r.summary||""} ${r.holder||""}`.toLowerCase().includes(q)) return false;
+    return true;});
+  document.getElementById("count").textContent=
+    `Showing ${rows.length} of ${VIEW.source_total} public catalogue records (derived ${VIEW.generated}, source ${VIEW.source}).`;
+  document.getElementById("rows").innerHTML=rows.slice(0,500).map(r=>`<tr>
+    <td><a href="${esc(r.link)}">${esc(r.id)}</a></td>
+    <td>${esc(r.kind)}${r.type?" / "+esc(r.type):""}</td>
+    <td>${esc(r.date_display||r.date_sort||"date not recorded")}</td>
+    <td>${esc(r.holder||"—")}${r.reference?" · "+esc(r.reference):""}</td>
+    <td>${esc(r.held_class)}</td><td>${esc(r.transcript_state)}</td>
+    <td>${esc(r.interpretation_state)}</td>
+    <td><strong>${esc(r.title||"")}</strong>${r.summary?" — "+esc(r.summary):" — (no neutral description yet: gap)"}</td></tr>`).join("");
+  const p=new URLSearchParams(); for(const [k,v] of f) if(v) p.set(k,v);
+  history.replaceState(null,"","?"+p.toString());
+}
+fetch("_db/view.json").then(r=>r.json()).then(v=>{VIEW=v;
+  document.getElementById("meta").textContent=
+    `${v.counts.records} records + ${v.counts.emails} emails; ${v.counts.gaps} gap rows. One derived view, no hard-coded records.`;
+  document.getElementById("dashboard").innerHTML=FACETS.map(k=>
+    `<p><strong>${k}:</strong> `+Object.entries(v.facets[k]||{}).sort((a,b)=>b[1]-a[1]).slice(0,20)
+      .map(([n,c])=>`${esc(n)} (${c})`).join(" · ")+"</p>").join("");
+  for(const k of FACETS){const sel=document.querySelector(`select[name="${k}"]`);
+    for(const n of Object.keys(v.facets[k]||{}).sort()) sel.add(new Option(n,n));}
+  const init=new URLSearchParams(location.search);
+  for(const [k,val] of init){const el=document.querySelector(`[name="${k}"]`); if(el) el.value=val;}
+  document.getElementById("filters").addEventListener("input",render); render();
+}).catch(e=>{document.getElementById("meta").textContent="Derived view unavailable: "+e;});
+</script></body></html>
