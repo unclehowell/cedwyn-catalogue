@@ -12,7 +12,7 @@
 // 2.1.1: og:image size for a logo is its real 192 x 192.
 // 2.4.0 (12 Dec 2026): server-rendered email record pages read the canonical public core index and email part files directly; the Worker does not depend on a lagging API index for EV email deep links.\n// 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.4.1'; // 2.4.1 (19 Dec 2026, #82): Linked records show the other end of a link, so a citation links back to its parcel (PL-000N)
+const VERSION = '2.5.0'; // 2.4.1 (19 Dec 2026, #82): Linked records show the other end of a link, so a citation links back to its parcel (PL-000N)
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
@@ -169,9 +169,8 @@ function fallbackRecordHTML(r, links) {
   const privateRecord = fallbackPrivate(r);
   const emailRecord = String(r.kind || '').toLowerCase() === 'email';
   const title = String(r.title || id);
-  let out = '<p class="muted"><a href="/catalogue/">← Back to the catalogue</a></p>' +
-    '<p class="uid">Catalogue reference: <b>' + q(id) + '</b></p>' +
-    '<h1>' + q(id) + ': ' + q(title) + '</h1>' +
+  let out = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="/catalogue/">≪</a></p>' +
+    '<h1 style="font-size:1.02rem;margin:.1em 0 .4em">' + q(id) + ': ' + q(title) + '</h1>' +
     '<p class="muted">This record page is server-rendered. JavaScript adds the full interactive preview and browsing features but is not required to read this page.</p>' +
     '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + fallbackRecordRows(r) + '</tbody></table>';
   if (privateRecord) {
@@ -197,9 +196,9 @@ function fallbackRecordHTML(r, links) {
     const target = String((l && (l.target || l.to || (String(l.src || '').toUpperCase() === id.toUpperCase() ? l.dst : l.src))) || '').toUpperCase();
     return target !== id.toUpperCase() && IDRE.test(target) ? target : '';
   }).filter(Boolean))).sort();
-  if (targets.length) out += '<h2>Linked records</h2><p>' + targets.map(x =>
-    '<a href="/catalogue/?id=' + encodeURIComponent(x) + '">' + q(x) + '</a>'
-  ).join(' · ') + '</p>';
+  if (targets.length) out += '<h2>Linked records</h2><ul class="linked">' + targets.map(x =>
+    '<li><a href="/catalogue/?id=' + encodeURIComponent(x) + '"><b>' + q(x) + '</b><span data-reltitle="' + q(x) + '"></span></a></li>'
+  ).join('') + '</ul>';
   if (typeof r.page === 'string' && r.page.charAt(0) === '/' && r.page.indexOf('//') !== 0) {
     out += '<p class="muted">Related site page: <a href="' + q(r.page) + '">' + q(r.page) + '</a></p>';
   }
