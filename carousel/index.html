@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Carousel · Great House, Cedwyn Estate</title>
+<meta name="description" content="Skip through every catalogue record in a collection — the barn, the manor house, the cemetery — one artefact at a time.">
+<style>
+:root{--bg:#f7f5ef;--fg:#1d1d24;--mut:#5d5d6b;--card:#fff;--line:#d9d5c8;--acc:#7a3b12}
+@media (prefers-color-scheme:dark){:root{--bg:#16161d;--fg:#e9e9f0;--mut:#a3a3b5;--card:#1f1f29;--line:#33333f;--acc:#f0b27a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}header{border-bottom:2px solid var(--acc);padding:10px 16px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+header a.home{font-weight:700;text-decoration:none;color:var(--acc);letter-spacing:.04em}header nav a{font-size:14px;margin-right:12px;color:var(--mut);text-decoration:none}
+main{max-width:56rem;margin:0 auto;padding:12px 16px 28px}h1{font-size:1.25rem;margin:.2em 0}.muted{color:var(--mut);font-size:14px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage .pic{display:block;width:100%;height:min(58vh,520px);object-fit:contain;background:#111}
+.stage .sketch{height:min(58vh,520px);display:flex;align-items:center;justify-content:center;background:#f6f1e3;color:#55554c;font:italic 20px Georgia,serif;text-align:center;padding:24px}
+.cap{padding:12px 16px}.cap .id{font-weight:700;color:var(--acc);font-size:14px}.cap h2{font-size:1.05rem;margin:.15em 0}
+.cap p{margin:.3em 0;color:var(--mut);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;margin:12px 0}
+.bar button,.bar a.expand{font:inherit;font-size:20px;min-width:52px;height:52px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
+.bar a.expand{font-size:16px;font-weight:600;color:var(--acc);margin-left:auto}
+.prog{flex:1;height:5px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.count{font-size:14px;color:var(--mut);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.grid a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--fg)}
+.grid b{display:block;color:var(--acc);font-size:18px}.grid span{color:var(--mut);font-size:14px}
+footer{max-width:56rem;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><a class="home" href="/">BUCKLERFAMILY.ESTATE</a><nav><a href="/catalogue/">Catalogue</a><a href="/catalogue/carousel/">Catalogue Carousel</a></nav></header>
+<main id="app"><p class="muted">Loading collections…</p></main>
+<footer>Catalogue Carousel · every record hashtagged for its collection · expand any slide for its full record</footer>
+<script src="../tags.js?v=1"></script>
+<script>
+(function(){
+var app=document.getElementById('app'),P=new URLSearchParams(location.search),tag=(P.get('tag')||'').toLowerCase();
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function all(){var out=[];function page(off){return fetch('/api/catalogue?limit=500&offset='+off).then(function(r){return r.json();}).then(function(d){out=out.concat(d.items||[]);return (d.items||[]).length&&out.length<(d.total||0)?page(out.length):out;});}return page(0);}
+all().then(function(items){
+  var byTag={};
+  items.forEach(function(r){CedwynTags.derive(r).forEach(function(t){(byTag[t]=byTag[t]||[]).push(r);});});
+  if(!tag||!byTag[tag]){
+    var keys=Object.keys(byTag).sort(function(a,b){return byTag[b].length-byTag[a].length;});
+    app.innerHTML='<h1>Catalogue Carousel</h1><p class="muted">Pick a collection. Slides advance on their own; expand any slide for its full record.</p><div class="grid">'+
+      keys.map(function(t){return '<a href="?tag='+t+'"><b>#'+t+'</b><span>'+esc(CedwynTags.label(t))+' · '+byTag[t].length+' records</span></a>';}).join('')+'</div>';
+    return;
+  }
+  var list=byTag[tag].slice().sort(function(a,b){return String(a.date_sort||'9999').localeCompare(String(b.date_sort||'9999'));});
+  var i=Math.max(0,list.findIndex(function(r){return r.id===(P.get('id')||'').toUpperCase();})),timer=null,raf=null,start=0;
+  document.title='#'+tag+' · Catalogue Carousel';
+  function draw(){
+    var r=list[i],desc=r.summary||(r.data&&r.data.description)||'';
+    app.innerHTML='<h1>#'+esc(tag)+' <span class="muted">'+esc(CedwynTags.label(tag))+' collection</span></h1>'+
+    '<div class="stage"><img class="pic" alt="Preview of '+esc(r.title)+'" src="/catalogue/og/'+encodeURIComponent(r.id)+'.jpg" onerror="this.outerHTML=\'<div class=&quot;sketch&quot;>Illustration — AI artist’s impression<br>'+esc(r.id)+'</div>\'">'+
+    '<div class="cap"><span class="id">'+esc(r.id)+'</span> <span class="muted">'+esc(r.date_display||'')+'</span><h2>'+esc(r.title)+'</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div></div>'+
+    '<div class="bar"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button>'+
+    '<div class="prog"><i id="prog"></i></div><span class="count">'+(i+1)+' / '+list.length+'</span>'+
+    '<a class="expand" href="/catalogue/?id='+encodeURIComponent(r.id)+'">Expand ⤢</a></div>'+
+    '<p class="muted">Leave it untouched and the next record slides in after 7 seconds.</p>';
+    document.getElementById('prev').onclick=function(){go(i-1);};
+    document.getElementById('next').onclick=function(){go(i+1);};
+    arm();
+  }
+  function arm(){
+    clearTimeout(timer);cancelAnimationFrame(raf);start=performance.now();
+    var bar=document.getElementById('prog');
+    (function tick(now){if(bar)bar.style.width=Math.min(100,(now-start)/70)+'%';if(now-start<7000)raf=requestAnimationFrame(tick);})(start);
+    timer=setTimeout(function(){go(i+1);},7000);
+  }
+  function go(n){i=(n+list.length)%list.length;draw();}
+  var x0=null;
+  app.addEventListener('pointerdown',function(e){x0=e.clientX;clearTimeout(timer);cancelAnimationFrame(raf);});
+  app.addEventListener('pointerup',function(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>48)go(i+(dx<0?1:-1));else arm();});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+  draw();
+}).catch(function(e){app.innerHTML='<p>Collections could not be read just now ('+esc(e.message)+'). <a href="/catalogue/">Open the catalogue</a>.</p>';});
+})();
+</script>
+</body>
+</html>
