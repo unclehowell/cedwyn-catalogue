@@ -7234,13 +7234,35 @@
         {
           "h": "What the snippets record",
           "p": [
-            "John Williams of Great House Farm claimed damages for sheep worried by dogs in March-April 1925, the defendant being Cardiff City captain James Blair; a pony was offered for sale from the farm in June 1937; a twelve-bore gun was lost from the farm in February 1939. The 2 April 1925 hearing was identified from owner-supplied screenshots on 19 December 2026 and is staged in data/core/records/newspaper-batch-2026-12-19.json pending the catalogue D1 update."
+            "John Williams of Great House Farm claimed damages for sheep worried by dogs in March-April 1925, the defendant being Cardiff City captain James Blair; a pony was offered for sale from the farm in June 1937; a twelve-bore gun was lost from the farm in February 1939. The 2 April 1925 hearing was identified from owner-supplied screenshots on 19 December 2026; the catalogue record title, date, holder and description were updated the same day (rev 2), status remaining SOURCE PENDING / SNIPPET ONLY."
           ]
         },
         {
           "h": "Limits",
           "p": [
             "Snippet only: outcomes, any award, the pony seller's identity and the gun's owner are not shown. These items evidence a working farm and the Williams name at Great House Farm; they do not prove tenure or title."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-2071": {
+    "extract_label": "Search-result snippet (South Wales Daily News, 1 March 1917, p.6; full page not read, OCR provisional)",
+    "extract": "LLANDOUGH: at Penarth, Manasseh Angel, The Highlands, Llandough, was summoned for keeping a dangerous dog. John Williams, Great House Farm, gave evidence that on 2 and 6 February the dog visited his sheepfold and worried sheep [snippet ends].",
+    "interpretation": {
+      "version": "0.1.0",
+      "updated": "19 December 2026",
+      "sections": [
+        {
+          "h": "What the snippet records",
+          "p": [
+            "A sheep-worrying prosecution naming John Williams at Great House Farm in 1917. Penarth court identifies Llandough-juxta-Penarth. It evidences occupation and livestock farming; it does not prove tenure or title."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "Snippet only: outcome, penalty and compensation unknown until the full page is read."
           ]
         }
       ]
