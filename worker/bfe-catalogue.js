@@ -12,7 +12,7 @@
 // 2.1.1: og:image size for a logo is its real 192 x 192.
 // 2.4.0 (12 Dec 2026): server-rendered email record pages read the canonical public core index and email part files directly; the Worker does not depend on a lagging API index for EV email deep links.\n// 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.4.0';
+const VERSION = '2.4.1'; // 2.4.1 (19 Dec 2026, #82): Linked records show the other end of a link, so a citation links back to its parcel (PL-000N)
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
@@ -194,7 +194,7 @@ function fallbackRecordHTML(r, links) {
     }
   }
   const targets = Array.from(new Set((links || []).map(l => {
-    const target = String((l && (l.target || l.dst || l.to || l.src)) || '').toUpperCase();
+    const target = String((l && (l.target || l.to || (String(l.src || '').toUpperCase() === id.toUpperCase() ? l.dst : l.src))) || '').toUpperCase();
     return target !== id.toUpperCase() && IDRE.test(target) ? target : '';
   }).filter(Boolean))).sort();
   if (targets.length) out += '<h2>Linked records</h2><p>' + targets.map(x =>
