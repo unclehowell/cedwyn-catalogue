@@ -7223,5 +7223,71 @@
         }
       ]
     }
+  },
+  "EV-0285": {
+    "extract_label": "Search-result snippets (British Newspaper Archive / Findmypast; full pages not read, OCR provisional)",
+    "extract": "26 Mar 1925, p.4: damages in respect of losses by dogs worrying sheep claimed by Mr John Williams, Great House Farm, Llandough. 2 Apr 1925, p.10 (added 19 Dec 2026): James Blair, Cardiff City captain, at Penarth police court to answer John Williams of Great House Farm's claim. 8-9 Jun 1937, p.3: PONY, 12.2, ride or drive; best offer. - Great House Farm, Llandough, near Penarth. 6 Feb 1939, p.2: LOST from Great House Farm, Twelve-bore Gun; number known. - Williams, Llandough.",
+    "interpretation": {
+      "version": "0.1.0",
+      "updated": "19 December 2026",
+      "sections": [
+        {
+          "h": "What the snippets record",
+          "p": [
+            "John Williams of Great House Farm claimed damages for sheep worried by dogs in March-April 1925, the defendant being Cardiff City captain James Blair; a pony was offered for sale from the farm in June 1937; a twelve-bore gun was lost from the farm in February 1939. The 2 April 1925 hearing was identified from owner-supplied screenshots on 19 December 2026 and is staged in data/core/records/newspaper-batch-2026-12-19.json pending the catalogue D1 update."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "Snippet only: outcomes, any award, the pony seller's identity and the gun's owner are not shown. These items evidence a working farm and the Williams name at Great House Farm; they do not prove tenure or title."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0229": {
+    "extract_label": "Search-result snippet (Western Mail, 27 November 1959, p.7; full page not read)",
+    "extract": "Girl hurt. - Mary Butler, aged five was injured in a collision with a car near her home at Great House Farm, Llandough, last night. She was taken to Llandough Hospital. Her injuries are not serious.",
+    "interpretation": {
+      "version": "0.1.0",
+      "updated": "19 December 2026",
+      "sections": [
+        {
+          "h": "Reading",
+          "p": [
+            "The Llandough Hospital reference points to Llandough-juxta-Penarth. Butler may be a press or OCR error for Buckler, and a Mary Buckler birth registration in the March quarter of 1954 would fit aged five, but the child's identity is not proved."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "Snippet only. It does not prove tenure, occupation rights or the child's identity."
+          ]
+        }
+      ]
+    }
+  },
+  "EV-0230": {
+    "extract_label": "Search-result snippet (Western Mail, 5 August 1936, p.10; full page not read)",
+    "extract": "LLANDOUGH BRIDE: wedding at Llandough Church of Fred Buckler of Barry and Mary Doreen (Nancy) Williams of Great House Farm. She wore ivory satin with a girdle beaded with gold beads and a wreath of orange blossom [snippet ends].",
+    "interpretation": {
+      "version": "0.1.0",
+      "updated": "19 December 2026",
+      "sections": [
+        {
+          "h": "Reading",
+          "p": [
+            "Mary Doreen (Nancy) Williams was of Great House Farm at her marriage to Fred Buckler, reported 5 August 1936. The exact ceremony date is not established by the snippet."
+          ]
+        },
+        {
+          "h": "Limits",
+          "p": [
+            "Snippet only; full report not read."
+          ]
+        }
+      ]
+    }
   }
 }
