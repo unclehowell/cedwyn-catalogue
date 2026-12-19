@@ -1,4 +1,4 @@
-/* Cedwyn records browser v0.18.0 (was the catalogue browser) — one front end for every record in the central catalogue.
+/* Cedwyn records browser v0.21.0 (was the catalogue browser) — one front end for every record in the central catalogue.
    Records are read live (REST /api/catalogue today; a GraphQL endpoint can be switched in via CONFIG or ?source=graphql&endpoint=...).
    Record page schema (v0.9.0, 9 Nov 2026, cedwyn-catalogue#30): preview or placeholder + link to the artifact -> record details
    (date, our catalogue reference, where the original(s) are, each linked to OUR archived copy) -> Description -> Transcript (text
@@ -684,9 +684,9 @@
     if (!id) return '';
     var u = shareBase() + '?' + (kind === 'src' ? 'src=' : 'id=') + encodeURIComponent(id), t = String(title || id), e = encodeURIComponent;
     var igl = navigator.share ? 'Instagram' : 'Copy link to share on Instagram';
-    function a(href, k, lab) { return '<a class="shb" href="' + esc(href) + '"' + (k === 'em' ? '' : ' target="_blank" rel="noopener"') + ' aria-label="Share on ' + lab + '" title="' + lab + '">' + ICON[k] + (big ? '<span>' + lab + '</span>' : '') + '</a>'; }
+    function a(href, k, lab) { return '<a class="shb" href="' + esc(href) + '"' + (k === 'em' ? '' : ' target="_blank" rel="noopener"') + ' aria-label="Share on ' + lab + '" title="' + lab + '">' + ICON[k] + '</a>'; }
     return '<div class="shr" role="group" aria-label="Share ' + esc(id) + '">' +
-      '<button type="button" class="shb" data-share="ig" data-u="' + esc(u) + '" data-t="' + esc(t) + '" aria-label="' + igl + '" title="' + igl + '">' + ICON.ig + (big ? '<span>' + igl + '</span>' : '') + '</button>' +
+      '<button type="button" class="shb" data-share="ig" data-u="' + esc(u) + '" data-t="' + esc(t) + '" aria-label="' + igl + '" title="' + igl + '">' + ICON.ig + '</button>' +
       a('https://www.facebook.com/sharer/sharer.php?u=' + e(u), 'fb', 'Facebook') + a('https://x.com/intent/post?url=' + e(u) + '&text=' + e(t), 'x', 'X') +
       a('https://www.linkedin.com/sharing/share-offsite/?url=' + e(u), 'li', 'LinkedIn') + a('mailto:?subject=' + e(t) + '&body=' + e(t + '\n\n' + u), 'em', 'Email').replace('Share on Email', 'Share by email') + '</div>';
   }
@@ -702,12 +702,100 @@
   });
   (function () {
     var s = document.createElement('style');
-    s.textContent = '.shr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px;align-items:center}.shb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:28px;padding:0 6px;border:1px solid var(--line,#ccc);border-radius:999px;background:var(--card,#fff);color:var(--fg,#222);font:inherit;font-size:12px;line-height:1;text-decoration:none;cursor:pointer}' +
+    s.textContent = '.shr{display:flex;flex-wrap:nowrap;gap:6px;margin:2px 0 6px;align-items:center}.shr .shb{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%}.shr .shb svg{width:17px;height:17px}.backrow{margin:0}.backic{display:inline-block;font-size:24px;font-weight:700;line-height:1;text-decoration:none;padding:2px 8px 6px 0}body.recpage main{padding-top:6px}body.recpage h1{font-size:1.02rem;line-height:1.3;margin:.1em 0 .4em;font-weight:600}body.recpage .prev{margin:2px 0 8px}body.recpage .prev img{width:100%;max-height:66vh;object-fit:contain}.sketchfig{cursor:zoom-in}.sketchfig svg{display:block;width:100%;height:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px}@media(max-width:640px){body.recpage .prev img,.sketchfig svg{height:60vh;max-height:60vh}}.linked{list-style:none;padding:0;margin:6px 0}.linked li{padding:7px 0;border-bottom:1px solid var(--line)}.linked a{text-decoration:none;color:var(--fg)}.linked b{color:var(--acc)}.fullmodal{position:fixed;inset:0;z-index:999;background:rgba(8,8,10,.96);display:flex;align-items:center;justify-content:center}.fmbody{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:44px 8px 8px;box-sizing:border-box}.fmbody img,.fmbody video,.fmbody svg{max-width:100%;max-height:100%;object-fit:contain}.fmbody iframe{width:100%;height:100%;border:0;background:#fff}.fmclose{position:absolute;top:8px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #888;background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}.fmraw{position:absolute;top:16px;left:14px;z-index:2;color:#fff;font-size:14px}.shb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:28px;padding:0 6px;border:1px solid var(--line,#ccc);border-radius:999px;background:var(--card,#fff);color:var(--fg,#222);font:inherit;font-size:12px;line-height:1;text-decoration:none;cursor:pointer}' +
       '.shb svg{width:14px;height:14px;flex:none}.shb:hover{border-color:var(--acc,#7a3b12);color:var(--acc,#7a3b12)}.shmsg{font-size:12px;color:var(--mut,#666);flex-basis:100%}.fopen{font-weight:600}.fpend{font-size:14px;color:var(--mut,#666);margin:6px 0}.arcl{display:inline-block;font-size:13px;margin-top:2px}';
     document.head.appendChild(s);
   })();
 
   /* ---- record page (v0.7.0): UID and title -> preview -> description, transcript -> interpretation -> record details ---- */
+  /* ---- v0.21.0 (19 Dec 2026, cedwyn-catalogue#85): pencil-sketch placeholder for a record with nothing to display.
+     Parcels get a sketch map of the estate with their parcel picked out; other records get a sketch suited to
+     their kind/type/title. Always watermarked as an illustration, never presented as the original. ---- */
+  function sketchSeed(s) { var h = 7; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return function () { h = (h * 73 + 41) % 9973; return h / 9973; }; }
+  function parcelSketch(r) {
+    var id = r.id, rnd = sketchSeed(id), trees = '', i, x, y;
+    for (i = 0; i < 46; i++) { x = 46 + rnd() * 300; y = 42 + rnd() * 92; trees += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (7 + rnd() * 8).toFixed(0) + '" fill="none" stroke="#5a5a52" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M' + x.toFixed(0) + ' ' + (y + 8).toFixed(0) + ' v7" stroke="#5a5a52" stroke-width="1.4"/>'; }
+    function hl(parcel, shape) { var on = (id === 'PL-0001' && (parcel === 'A1' || parcel === 'A2')) || (id === 'PL-0002' && parcel === 'A1') || (id === 'PL-0003' && parcel === 'A2') || (id === 'PL-0004' && parcel === 'B') || (id === 'PL-0005' && parcel === 'C');
+      return shape.replace('__F__', on ? 'rgba(122,59,18,.20)' : 'rgba(0,0,0,.015)').replace('__S__', on ? '#7a3b12' : '#6b6b60').replace('__W__', on ? '3.4' : '1.6'); }
+    return '<svg viewBox="0 0 640 520" role="img" aria-label="Pencil sketch map: ' + esc(r.title) + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="640" height="520" fill="#f6f1e3"/>' +
+      '<path d="M28 492 C160 452 300 478 612 428" fill="none" stroke="#8a8a7c" stroke-width="2" stroke-dasharray="7 5"/><text x="520" y="492" font="italic 15px Georgia,serif" fill="#6b6b60">to Penarth →</text>' +
+      hl('A1', '<path d="M38 36 L362 26 L378 150 L210 168 L44 156 Z" fill="__F__" stroke="__S__" stroke-width="__W__" stroke-linejoin="round"/>') + trees +
+      '<text x="176" y="104" font="600 21px Georgia,serif" fill="#44443c">A1 · north wood</text>' +
+      hl('B', '<path d="M392 34 L606 48 L598 330 L404 344 L386 170 Z" fill="__F__" stroke="__S__" stroke-width="__W__" stroke-linejoin="round"/>') +
+      '<path d="M398 128 L602 140 M402 224 L600 232 M496 42 L492 340" stroke="#8a8a7c" stroke-width="1.3" stroke-dasharray="6 4" fill="none"/>' +
+      '<path d="M420 90 q40 14 70 2 M420 180 q42 14 68 2 M522 286 q36 12 62 2" stroke="#9a9a8c" fill="none" stroke-width="1.3"/>' +
+      '<text x="452" y="196" font="600 21px Georgia,serif" fill="#44443c">B · eastern fields</text>' +
+      hl('A2', '<path d="M52 176 L376 166 L388 344 L66 356 Z" fill="__F__" stroke="__S__" stroke-width="__W__" stroke-linejoin="round"/>') +
+      '<g stroke="#3f3f38" stroke-width="2.2" fill="none" stroke-linejoin="round"><path d="M128 300 v-58 l62-34 62 34 v58 Z" fill="rgba(255,255,255,.35)"/><path d="M118 246 l72-42 72 42 M150 300 v-34 h26 v34 M208 300 v-34 h26 v34 M182 208 v-24 h18 v16"/></g>' +
+      '<path d="M86 330 q70-18 150-6 M96 344 q80-14 170-4" stroke="#8a8a7c" fill="none" stroke-width="1.3" stroke-dasharray="5 4"/>' +
+      '<text x="118" y="152" font="600 21px Georgia,serif" fill="#44443c">A2 · house, buildings &amp; garden</text>' +
+      hl('C', '<path d="M66 372 L388 360 L404 452 L84 466 Z" fill="__F__" stroke="__S__" stroke-width="__W__" stroke-linejoin="round"/>') +
+      '<path d="M110 420 q60-16 120-4 M250 438 q60-14 110-4" stroke="#8a8a7c" fill="none" stroke-width="1.3"/>' +
+      '<circle cx="330" cy="404" r="15" fill="none" stroke="#6b6b60" stroke-dasharray="3 2"/><path d="M330 419 v12" stroke="#6b6b60"/>' +
+      '<text x="128" y="414" font="600 21px Georgia,serif" fill="#44443c">C · green south of the house</text>' +
+      '<g stroke="#44443c" fill="#44443c"><path d="M612 96 v-52" stroke-width="2"/><path d="M612 34 l-7 16 h14 Z"/><text x="604" y="116" font="600 17px Georgia,serif" stroke="none">N</text></g>' +
+      '<text x="320" y="282" text-anchor="middle" transform="rotate(-14 320 282)" font="700 30px Georgia,serif" fill="rgba(90,70,40,.20)" letter-spacing="2">ILLUSTRATION</text>' +
+      '<text x="320" y="316" text-anchor="middle" transform="rotate(-14 320 316)" font="italic 19px Georgia,serif" fill="rgba(90,70,40,.24)">AI artist’s impression — not a surveyed boundary</text></svg>';
+  }
+  function genericSketch(r) {
+    var t = ((r.data || {}).type || '') + ' ' + (r.title || '') + ' ' + (r.kind || ''), rnd = sketchSeed(r.id), lines = '', i;
+    for (i = 0; i < 9; i++) lines += '<path d="M' + (196 + rnd() * 8) + ' ' + (150 + i * 30) + ' h' + (190 + rnd() * 60) + '" stroke="#9a9a8c" stroke-width="2" stroke-linecap="round"/>';
+    var scene;
+    if (/map|plan|tithe|parcel|land|field|green|wood/i.test(t)) scene = '<path d="M70 420 C180 300 240 380 330 250 S520 130 580 90" fill="none" stroke="#6b6b60" stroke-width="2.4" stroke-dasharray="8 6"/><path d="M90 120 L300 90 L330 260 L120 300 Z M330 260 L560 210 L580 420 L350 450 Z" fill="rgba(122,59,18,.10)" stroke="#55554c" stroke-width="2.2"/><circle cx="205" cy="195" r="34" fill="none" stroke="#6b6b60" stroke-dasharray="3 3"/><path d="M470 320 q50-20 90 0" stroke="#8a8a7c" fill="none"/>';
+    else if (/newspaper|press|echo|times|mail|gazette|herald|post/i.test(t)) scene = '<rect x="150" y="56" width="340" height="408" fill="rgba(255,255,255,.4)" stroke="#55554c" stroke-width="2.4"/><path d="M176 104 h288 M176 128 h288" stroke="#44443c" stroke-width="5"/><path d="M320 150 v290" stroke="#9a9a8c" stroke-dasharray="4 4"/>' + lines.replace(/M19[0-9]/g, 'M176');
+    else if (/film|footage|video|broadcast|television/i.test(t)) scene = '<rect x="110" y="110" width="420" height="300" rx="18" fill="rgba(0,0,0,.06)" stroke="#55554c" stroke-width="2.6"/><path d="M292 196 l96 64-96 64 Z" fill="none" stroke="#7a3b12" stroke-width="3"/><path d="M210 110 l90-58 M430 110 l-90-58" stroke="#6b6b60" stroke-width="2.4"/>';
+    else if (/photo|image|house|building|farm|manor|church|excavat|archaeolog|cemetery|burial/i.test(t)) scene = '<path d="M60 440 q180-50 300-18 q140 30 220-10" fill="none" stroke="#8a8a7c" stroke-width="2"/><g stroke="#3f3f38" stroke-width="2.4" fill="none"><path d="M205 410 v-150 l115-72 115 72 v150 Z" fill="rgba(255,255,255,.35)"/><path d="M188 268 l132-86 132 86 M262 410 v-84 h44 v84 M348 410 v-84 h44 v84 M306 190 v-42 h26 v30"/></g><circle cx="112" cy="330" r="42" fill="none" stroke="#6b6b60" stroke-dasharray="3 3"/><path d="M112 372 v48 M516 300 a38 38 0 1 1 .1 0 M516 338 v72" stroke="#6b6b60" fill="none"/>';
+    else if (/book|directory|volume|journal/i.test(t)) scene = '<path d="M320 120 C250 84 170 84 120 104 v330 c50-20 130-20 200 16 c70-36 150-36 200-16 V104 c-50-20-130-20-200 16 Z" fill="rgba(255,255,255,.4)" stroke="#55554c" stroke-width="2.4"/><path d="M320 120 v330" stroke="#9a9a8c"/>' + lines;
+    else scene = '<rect x="170" y="52" width="300" height="416" fill="rgba(255,255,255,.45)" stroke="#55554c" stroke-width="2.4"/><path d="M170 52 l54 0 v54 Z" fill="#f6f1e3" stroke="#55554c"/>' + lines + '<circle cx="404" cy="404" r="30" fill="none" stroke="#7a3b12" stroke-width="2.4"/><path d="M404 434 l-12 34 M404 434 l14 32" stroke="#7a3b12" fill="none"/>';
+    return '<svg viewBox="0 0 640 520" role="img" aria-label="Pencil sketch illustration: ' + esc(r.title) + '" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="520" fill="#f6f1e3"/>' + scene +
+      '<text x="320" y="282" text-anchor="middle" transform="rotate(-14 320 282)" font="700 30px Georgia,serif" fill="rgba(90,70,40,.18)" letter-spacing="2">ILLUSTRATION</text>' +
+      '<text x="320" y="316" text-anchor="middle" transform="rotate(-14 320 316)" font="italic 19px Georgia,serif" fill="rgba(90,70,40,.22)">AI artist’s impression</text></svg>';
+  }
+  function sketchFig(r, note) {
+    var svg = (r.kind === 'place' || /^PL-/.test(r.id)) ? parcelSketch(r) : genericSketch(r);
+    return '<figure class="prev sketchfig" role="button" tabindex="0" aria-label="Enlarge illustration for ' + esc(r.title) + '" data-sketch="' + esc(r.id) + '">' + svg +
+      '<figcaption>Illustration — AI artist’s impression, not the original' + (note ? ' · ' + note : '') + '</figcaption></figure>';
+  }
+  var SKETCHED = {};
+  function openFull(html, rawHref) {
+    var m = document.createElement('div'); m.className = 'fullmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<button type="button" class="fmclose" aria-label="Close">×</button>' + (rawHref ? '<a class="fmraw" href="' + esc(rawHref) + '" target="_blank" rel="noopener">Open raw file ↗</a>' : '') + '<div class="fmbody">' + html + '</div>';
+    document.body.appendChild(m); document.body.style.overflow = 'hidden';
+    function close() { m.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('fmclose')) close(); });
+    document.addEventListener('keydown', onKey); m.querySelector('.fmclose').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var sk = e.target.closest && e.target.closest('.sketchfig');
+    if (sk) { e.preventDefault(); var r = SKETCHED[sk.getAttribute('data-sketch')]; if (r) openFull((r.kind === 'place' || /^PL-/.test(r.id)) ? parcelSketch(r) : genericSketch(r)); return; }
+    var a = e.target.closest && e.target.closest('.prev a[data-full]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    var href = a.getAttribute('data-full'), kind = a.getAttribute('data-kind') || '', img = a.querySelector('img');
+    var html;
+    if (kind === 'pdf' || /\.pdf($|[?#])/i.test(href)) html = '<iframe src="' + esc(href) + '" title="Record file"></iframe>';
+    else if (kind === 'video' || /\.(mp4|webm|mov)($|[?#])/i.test(href)) html = '<video src="' + esc(href) + '" controls autoplay playsinline></video>';
+    else if (kind === 'img' || /\.(jpe?g|png|webp|gif)($|[?#])/i.test(href)) html = '<img src="' + esc(href) + '" alt="Record file">';
+    else if (img && img.src && img.src.indexOf('data:image/gif') !== 0) html = '<img src="' + esc(img.src) + '" alt="Record preview">';
+    else html = '<iframe src="' + esc(href) + '" title="Record file"></iframe>';
+    openFull(html, href);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sketchfig')) { e.preventDefault(); e.target.click(); }
+  });
+  function hydrateLinked(ids) {
+    (ids || []).slice(0, 60).forEach(function (x) {
+      SRC.get(x).then(function (d) {
+        var el = document.querySelector('[data-reltitle="' + x + '"]'); if (!el || !d.item) return;
+        el.textContent = ' — ' + d.item.title + (d.item.date_display ? ' (' + d.item.date_display + ')' : '');
+      }).catch(function () {});
+    });
+  }
+  function linkedList(ids) {
+    return '<ul class="linked">' + ids.map(function (x) { return '<li><a href="?id=' + esc(x) + '"><b>' + esc(x) + '</b><span data-reltitle="' + esc(x) + '"></span></a></li>'; }).join('') + '</ul>';
+  }
   function previewFig(r, srcs) {                            // v0.11.0: the preview cut from the record's own file; tapping it opens the file
     if (isPrivate(r)) return '';
     var ti = TI[r.id], k = r.id, ou = ti && ti.u;
@@ -716,7 +804,7 @@
     var c = copyOf(ou), href = fileHref(r) || (c ? (ours(ou) && !WB.byCopy[nurl(ou)] ? c.copy : '?src=' + c.key) : '');
     var lab = ti.previewLabel || (ti.c === 'cropped-picture' ? 'Picture from the file' : ti.k === 'pdf' || /\.pdf/i.test(ou || '') ? 'First page' : ti.k === 'page' ? 'Picture from the record\'s page' : 'Preview'), openLabel = ti.openLabel || 'Open file';
     var img = '<img data-tk="' + esc(k) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Preview of ' + esc(r.title) + '">';
-    return '<figure class="prev">' + (href ? '<a href="' + esc(href) + '">' + img + '</a>' : img) + '<figcaption>' + esc(lab) + ' · ' + (href ? '<a class="fopen" href="' + esc(href) + '">' + esc(openLabel) + '</a>' : 'file pending') + '</figcaption></figure>';
+    return '<figure class="prev">' + (href ? '<a href="' + esc(href) + '" data-full="' + esc(href) + '" data-kind="' + esc(ti.k || '') + '" aria-label="Open file full screen">' + img + '</a>' : img) + '<figcaption>' + esc(lab) + ' · ' + (href ? '<a class="fopen" href="' + esc(href) + '">' + esc(openLabel) + '</a>' : 'file pending') + '</figcaption></figure>';
   }
   function recordPdf(r) {
     var ti = TI[r.id], href = ti && ti.embedPdf && ti.k === 'pdf' ? fileHref(r) : null;
@@ -857,7 +945,7 @@
     return h + '</section>';
   }
   function srcsFor(id, x) { var out = []; Object.keys((x && x.rec) || {}).forEach(function (u) { if (x.rec[u] === id) { var t = ((x.items || []).filter(function (i) { return i.u === u; })[0] || {}).t; out.push({ u: u.split(' (')[0], k: skey(u), t: t || u }); } }); return out; }
-  function uidLine(id, lab) { var url = 'https://bucklerfamily.estate/catalogue/?' + (lab === 'src' ? 'src=' : 'id=') + id; return '<p class="uid">' + (lab === 'src' ? 'Source key' : 'Record UID') + ' <b>' + esc(id) + '</b> · <a href="' + esc(url) + '">' + esc(url.replace('https://', '')) + '</a></p>'; }
+  function uidLine(id, lab) { return ''; }
   function locLink(u, t) {                                   // where an original lives: the text names the original, the link opens OUR copy
     var c = copyOf(u), shown = (c && c.orig) || String(u || '').split(' (')[0];
     if (!c) return '<span>' + esc(t ? t + ' — ' : '') + esc(shown) + '</span> <span class="muted">(our archived copy is not held yet)</span>';
@@ -872,56 +960,57 @@
     var hold = r.holder || d.repository, ref = [r.id + (r.alias ? ' (' + r.alias + ')' : ''), d.their_ref || d.reference ? 'holder\'s reference ' + (d.their_ref || d.reference) : ''].filter(Boolean).join(' · ');
     return '<table class="ghf-ev-table recmeta"><tbody>' + row('Date of the record', r.date_display || 'not recorded') +
       (r.updated ? '<tr><th>' + ((r.rev || 1) > 1 ? 'Catalogue entry updated' : 'Added to catalogue') + '</th><td>' + esc(addedOn(r.updated)) + ((r.rev || 1) > 1 ? ' (revision ' + esc(r.rev) + ')' : '') + '</td></tr>' : '') +   // v0.14.0: the catalogue date lives here, not on results
-      '<tr><th>Catalogue reference</th><td>' + esc(ref) + '</td></tr>' +
       '<tr><th>Original record' + (locs.length > 1 ? 's' : '') + '</th><td>' + (hold ? txt(hold, r.id) + (locs.length ? '<br>' : '') : '') +
       (locs.length ? locs.join('<br>') : (hold ? '' : '<span class="muted">not recorded</span>')) + '</td></tr></tbody></table>';
   }
   function isText(r) { var t = String(((r.data || {}).type) || '') + ' ' + (KINDS[r.kind] || ''); return !isFootage(r) && r.kind !== 'artifact' && r.kind !== 'media' && !IMGRE.test(t); }
   function renderTBD(id) {                                  // v0.17.0: a TBD entry: mostly blank by design; what is unknown, and every statement citing it
-    foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
+    document.body.classList.add('recpage'); foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
     Promise.all([SRC.get(id).catch(function () { return { item: null, links: [] }; }), tbdP]).then(function (a) {
       var r = a[0] && a[0].item, e = ((a[1] || {}).entries || {})[id];
       if (!r && !e) throw new Error('not found');
       e = e || {}; var d = (r && r.data) || {}, title = (r && r.title) || e.label || id, cb = e.cited_by || [];
       ttl(id + ' · ');
-      var h = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p>' + uidLine(id) +
+      var h = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p>' + uidLine(id) +
         '<h1>' + esc(id) + ': ' + esc(title) + ' <span class="tbdp tbdh">TBD</span></h1>';
       h += '<p class="tbdst">' + (r ? 'Catalogue entry · to be determined' : 'Proposed catalogue entry · to be determined. The entry is waiting for approval to join the catalogue; until then this page shows what is not yet known and the statements that cite it.') + '</p>';
-      h += '<h2>Preview</h2><span class="th gim tbdpv">' + card({ tab: 'tbd', id: id }) + '</span><p class="fpend">No file: the record itself is to be determined</p>';
+      var tbdRec = { id: id, title: title, kind: 'tbd', data: d }; SKETCHED[id] = tbdRec;
       h += shareRow('id', id, id + ': ' + title, 1);
+      h += sketchFig(tbdRec, 'no file: the record itself is to be determined');
       h += '<h2>What is not yet known</h2>';
       var un = [].concat(r && r.summary ? [r.summary] : [], r && d.description && d.description !== r.summary ? [d.description] : [], r ? [] : (e.unknown || []));
       if (!un.length) un = e.unknown || [];
       h += un.length ? un.map(function (p) { return '<p>' + txt(p, id) + '</p>'; }).join('') : '<p class="nya">Not yet written.</p>';
       var rel = (e.related || []).filter(function (x) { return x !== id; });
-      if (rel.length) h += '<h2>Related records</h2><p>' + rel.map(function (x) { return '<a href="?id=' + esc(x) + '">' + esc(x) + '</a>'; }).join(' · ') + '</p>';
+      if (rel.length) h += '<h2>Related records</h2>' + linkedList(rel);
       h += '<h2 id="cited-by">Cited by (' + cb.length + ')</h2>';
       h += cb.length ? '<ol class="cby">' + cb.map(function (c) {
         var href = c.page + '#' + c.anchor;
         return '<li><a class="cbl" href="' + esc(href) + '">' + esc(c.page_title || c.page) + ' <span class="cba">#' + esc(c.anchor) + '</span></a>' + (c.text ? '<blockquote class="cbt">' + esc(c.text) + ' <span class="tbdp">TBD</span></blockquote>' : '') + '</li>';
       }).join('') + '</ol>' : '<p class="nya">No page cites this entry yet.</p>';
       if (r) h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) + row('Date', r.date_display) + row('Status', r.status) + row('Holder', r.holder || d.repository, r.id) + '</tbody></table>';
-      app.innerHTML = h; window.scrollTo(0, 0);
-    }).catch(function (err) { app.innerHTML = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p><div class="err">Entry ' + esc(id) + ' could not be read (' + esc(err.message) + ').</div>'; });
+      app.innerHTML = h; hydrateLinked(rel); window.scrollTo(0, 0);
+    }).catch(function (err) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Entry ' + esc(id) + ' could not be read (' + esc(err.message) + ').</div>'; });
   }
   function renderRecord(id) {
     if (/^TBD-/.test(id)) return renderTBD(id);
-    foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
+    document.body.classList.add('recpage'); foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
     Promise.all([SRC.get(id), pagesP, thumbsP, extraP, wbP, logosP]).then(function (a) {
       var r = a[0].item, links = a[0].links, extra = (a[1] || {})[id] || null, srcs = srcsFor(id, a[3]);
       if (!r) throw new Error('not found');
       var d = r.data || {}; ttl(r.id + ' · ');
       var rel = {}; (links || []).forEach(function (l) { var t = l.target || l.to || (l.src === r.id ? l.dst : l.src) || l.id || l.dst; if (t && t !== r.id) rel[t] = 1; });
       (JSON.stringify(r).match(IDRE) || []).forEach(function (m) { if (m !== r.id) rel[m] = 1; });
-      var h = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p>' + uidLine(r.id) + '<h1>' + esc(r.id) + ': ' + esc(r.title) + '</h1>';
+      var h = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p>' + uidLine(r.id) + '<h1>' + esc(r.id) + ': ' + esc(r.title) + '</h1>';
       var pv = previewFig(r, srcs);
+      SKETCHED[r.id] = r;
+      h += shareRow('id', r.id, r.id + ': ' + r.title, 1);
       if (r.kind === 'email') h += emailBlock(r);                // v0.10.0: an email shows its header, not a picture
-      else { h += '<h2>Preview</h2>';
+      else {
       if (isPrivate(r)) h += artifactCard(r);
       else if (pv) h += pv;
-      if (!pv && !isPrivate(r)) h += srcs && srcs.length ? '<p class="fopen"><a href="' + esc(srcs[0].u) + '" rel="noopener">Open archived file</a> · preview not generated</p>' : '<p class="fpend">File pending</p>'; }
+      else h += sketchFig(r, srcs && srcs.length ? '<a href="' + esc(srcs[0].u) + '" rel="noopener">open archived file</a>' : 'file pending'); }
       h += recordPdf(r);
-      h += shareRow('id', r.id, r.id + ': ' + r.title, 1);
       h += metaBlock(r, srcs);
       h += '<h2>Description</h2>';
       var desc = [r.summary, d.description && d.description !== r.summary ? d.description : '', d.provenance].filter(Boolean);
@@ -939,14 +1028,14 @@
         row('Why we believe it exists', d.why_we_believe_it_exists, r.id) + row('How to obtain', d.obtain, r.id) + row('Source', typeof d.source === 'string' ? d.source : '', r.id) + (r.kind === 'forensic_assessment' ? row('Semantic version', 'v' + d.version + ' (SemVer 2.0.0)') : '') +
 
         row('Record entry', 'revision ' + (r.rev || 1) + (r.updated ? ', updated ' + r.updated.slice(0, 10) : '')) + '</tbody></table>';
-      if (Object.keys(rel).length) h += '<h2>Linked records</h2><p>' + Object.keys(rel).sort().map(function (x) { return '<a href="?id=' + x + '">' + x + '</a>'; }).join(' \u00b7 ') + '</p>';
+      if (Object.keys(rel).length) h += '<h2>Linked records</h2>' + linkedList(Object.keys(rel).sort());
       h += '<p class="muted">Raw record: <a href="' + esc(CONFIG.rest + '/' + r.id) + '">JSON</a>' + (r.page && r.page.charAt(0) === '/' ? ' · ' + (r.kind === 'forensic_assessment' ? 'Assessment page: ' : 'Earlier page: ') + '<a href="https://bucklerfamily.estate' + esc(r.page) + '">' + esc(r.page) + '</a>' : '') + '</p>';
-      app.innerHTML = rdx(h, r.id); hydrate(app); window.scrollTo(0, 0);
-    }).catch(function (e) { app.innerHTML = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p><div class="err">Record ' + esc(id) + ' could not be read (' + esc(e.message) + '). It may not be in the records yet.</div>'; });
+      app.innerHTML = rdx(h, r.id); hydrate(app); hydrateLinked(Object.keys(rel)); window.scrollTo(0, 0);
+    }).catch(function (e) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Record ' + esc(id) + ' could not be read (' + esc(e.message) + '). It may not be in the records yet.</div>'; });
   }
   function renderSource(key) {                              // OUR archived copy of a page or file: the one place that links out (live site, then Internet Archive)
-    foot(true);
-    var back = '<p class="muted"><a href="' + esc(window.__cs || './') + '">← Back to search</a></p>';
+    document.body.classList.add('recpage'); foot(true);
+    var back = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p>';
     Promise.all([wbP, pagesP]).then(function (loaded) {
       var pageExtras = loaded[1] || {};
       var sourceExtra = pageExtras['SRC-' + key] || pageExtras[key] || null;
@@ -957,12 +1046,12 @@
       var held = ours(it.ou), w = WB.byCopy[nurl(it.ou)], orig = w ? w.orig : (held ? null : it.ou);
       var h = back + uidLine(key, 'src') + '<h1>' + esc(it.t) + '</h1>' + (held ? '<p class="unc">Our archived copy</p>' : '<p class="unc">Uncatalogued source</p>') +
         (it.rec ? '<p class="muted">Described by catalogue record <a href="?id=' + esc(it.rec) + '">' + esc(it.rec) + '</a>.</p>' : '<p class="muted">No catalogue record describes this ' + (held ? 'archived copy' : 'source') + ' yet, so it has no record UID; it is listed for the catalogue to take up.</p>');
-      h += '<h2>Preview</h2>';
-      var img = it.tk ? '<img data-tk="' + esc(it.tk) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Preview of ' + esc(it.t) + '">' : it.img ? '<img src="' + esc(it.img) + '" alt="Preview of ' + esc(it.t) + '" onerror="this.remove()">' : '';
-      if (held) h += img ? '<figure class="prev"><a href="' + esc(it.ou) + '">' + img + '</a><figcaption>' + (it.tab === 'pdf' ? 'First page' : 'Preview') + ' · <a href="' + esc(it.ou) + '">open our archived copy</a></figcaption></figure>'
-        : '<div class="artifact"><strong>' + esc(it.ty || 'Source') + '</strong><span class="muted">No preview yet. <a href="' + esc(it.ou) + '">Open our archived copy</a>.</span></div>';
-      else h += (img ? '<figure class="prev">' + img + '<figcaption>Preview · our archived copy is not held yet</figcaption></figure>' : '<div class="artifact"><strong>' + esc(it.ty || 'Source') + '</strong><span class="muted">Our archived copy of this source is not held yet.</span></div>');
       h += shareRow('src', key, it.t, 1);
+      var img = it.tk ? '<img data-tk="' + esc(it.tk) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Preview of ' + esc(it.t) + '">' : it.img ? '<img src="' + esc(it.img) + '" alt="Preview of ' + esc(it.t) + '" onerror="this.remove()">' : '';
+      var srcRec = { id: key, title: it.t, kind: 'source', data: { type: it.ty || '' } }; SKETCHED[key] = srcRec;
+      if (held) h += img ? '<figure class="prev"><a href="' + esc(it.ou) + '" data-full="' + esc(it.ou) + '" data-kind="' + (it.tab === 'pdf' ? 'pdf' : '') + '" aria-label="Open file full screen">' + img + '</a><figcaption>' + (it.tab === 'pdf' ? 'First page' : 'Preview') + ' · <a href="' + esc(it.ou) + '">open our archived copy</a></figcaption></figure>'
+        : sketchFig(srcRec, '<a href="' + esc(it.ou) + '">open our archived copy</a>');
+      else h += (img ? '<figure class="prev">' + img + '<figcaption>Preview · our archived copy is not held yet</figcaption></figure>' : sketchFig(srcRec, 'our archived copy is not held yet'));
       h += '<table class="ghf-ev-table recmeta"><tbody>' + row('Date captured', it.dt ? String(it.dt).slice(0, 10) : 'not recorded') +
         '<tr><th>Catalogue reference</th><td>' + esc(key) + (it.rec ? ' · described by <a href="?id=' + esc(it.rec) + '">' + esc(it.rec) + '</a>' : '') + '</td></tr>' +
         '<tr><th>Our archived copy</th><td>' + (held ? '<a href="' + esc(it.ou) + '">' + esc(it.ou.replace(/^https?:\/\//, '')) + '</a>' : '<span class="muted">not held yet</span>') + '</td></tr>' +
