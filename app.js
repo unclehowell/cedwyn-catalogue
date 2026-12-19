@@ -49,7 +49,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var IDRE = /\b(FA|EV|MR|MED|AR|PE|CC|EM|TBD|PL)-\d{3,4}\b/g;
   function linkIds(html, self) { return html.replace(IDRE, function (m) { return m === self ? m : '<a href="?id=' + m + '">' + m + '</a>'; }); }
-  function txt(s, self) { return linkIds(esc(s), self); }
+  function txt(s, self) { var h = esc(s); if (window.CedwynTags) h = CedwynTags.linkMentions(h); return linkIds(h, self); }
   function getJSON(u) { return fetch(u, { headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 
   /* ---- data layer: two interchangeable sources with the same shape ---- */
@@ -1029,6 +1029,7 @@
 
         row('Record entry', 'revision ' + (r.rev || 1) + (r.updated ? ', updated ' + r.updated.slice(0, 10) : '')) + '</tbody></table>';
       if (Object.keys(rel).length) h += '<h2>Linked records</h2>' + linkedList(Object.keys(rel).sort());
+      if (window.CedwynTags) h += CedwynTags.chips(r);
       h += '<p class="muted">Raw record: <a href="' + esc(CONFIG.rest + '/' + r.id) + '">JSON</a>' + (r.page && r.page.charAt(0) === '/' ? ' · ' + (r.kind === 'forensic_assessment' ? 'Assessment page: ' : 'Earlier page: ') + '<a href="https://bucklerfamily.estate' + esc(r.page) + '">' + esc(r.page) + '</a>' : '') + '</p>';
       app.innerHTML = rdx(h, r.id); hydrate(app); hydrateLinked(Object.keys(rel)); window.scrollTo(0, 0);
     }).catch(function (e) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Record ' + esc(id) + ' could not be read (' + esc(e.message) + '). It may not be in the records yet.</div>'; });
