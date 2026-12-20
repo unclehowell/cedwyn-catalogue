@@ -1,4 +1,4 @@
-/* Cedwyn records browser v0.21.0 (was the catalogue browser) — one front end for every record in the central catalogue.
+/* Cedwyn records browser v0.23.0 (was the catalogue browser) — one front end for every record in the central catalogue.
    Records are read live (REST /api/catalogue today; a GraphQL endpoint can be switched in via CONFIG or ?source=graphql&endpoint=...).
    Record page schema (v0.9.0, 9 Nov 2026, cedwyn-catalogue#30): preview or placeholder + link to the artifact -> record details
    (date, our catalogue reference, where the original(s) are, each linked to OUR archived copy) -> Description -> Transcript (text
@@ -185,6 +185,7 @@
   }
   var SRC = Sources[CONFIG.source] || Sources.rest;
   var pagesP = getJSON(CONFIG.pages + '?v=' + Math.floor(Date.now() / 300000)).catch(function () { return {}; });
+  var presP = getJSON('preservation.json?v=' + Math.floor(Date.now() / 300000)).catch(function () { return { records: {}, custodians: [] }; });
   /* v0.17.0 (12 Nov 2026, cedwyn-catalogue#39): TBD (to be determined) entries. tbd.json is page data only: for each TBD id, the short
      label its page markers carry, a plain note of what is not yet known, related record ids, and "cited by": every page statement that
      carries a TBD marker, with the marker's own anchor (page#tbd-NNNN-n). A TBD id that the catalogue does not serve yet is shown as a
@@ -952,6 +953,35 @@
     var href = WB.byCopy[nurl(c.copy)] || !ours(u) ? '?src=' + c.key : c.copy;
     return '<a href="' + esc(href) + '">' + esc(t || shown) + '</a> <span class="muted">· ' + esc(c.orig ? host(c.orig) : 'our archive') + ' · our archived copy</span>';
   }
+
+  /* ---- preservation traffic light (v0.23.0, owner 20 Dec 2026): per record, earliest request date +
+     reply none(grey)/amber(ambiguous, general or partial)/red(expressly refused)/green(agreed, scope stated).
+     Data: record data.preservation if present, else preservation.json by record id, else custodian match on holder,
+     else grey not-asked. No date/status is invented: unknown earliest date shows "date not verified". Tap opens detail modal. */
+  function presFor(r, pres) {
+    var d = (r && r.data) || {};
+    if (d.preservation) return d.preservation;
+    if (pres && pres.records && pres.records[r.id]) return pres.records[r.id];
+    var hold = String(r.holder || d.repository || '');
+    var c = ((pres && pres.custodians) || []).filter(function (x) { return x.match && hold.toLowerCase().indexOf(String(x.match).toLowerCase()) >= 0; })[0];
+    if (c) return c;
+    return { custodian: hold || 'Holder not recorded', request_status: 'not_asked', request_earliest: null, reply_status: 'none', reply_date: null, scope: 'No preservation request for this record is recorded yet.', note: '' };
+  }
+  function presBlock(r, pres) {
+    var p = presFor(r, pres), st = ['none','amber','red','green'].indexOf(p.reply_status) >= 0 ? p.reply_status : 'none';
+    var label = { none: p.request_status === 'asked' ? 'No reply' : 'Not asked', amber: 'Amber — ambiguous / partial', red: 'Red — refused', green: 'Green — agreed to preserve' }[st];
+    var dots = ['red','amber','green'].map(function (c) { return '<span class="presdot' + (st === c ? ' on ' + c : '') + '" aria-hidden="true"></span>'; }).join('') + (st === 'none' ? '<span class="presdot on grey" aria-hidden="true"></span>' : '');
+    var req = p.request_status === 'asked' ? 'Preservation requested' + (p.request_earliest ? ' ' + esc(emDate(p.request_earliest)) + ' (earliest recorded)' : ' (earliest date not verified)') : 'Preservation not yet requested';
+    var detail = [p.custodian ? 'Custodian: ' + p.custodian : '', req + '.', 'Reply: ' + label + (p.reply_date ? ' (' + emDate(p.reply_date) + ')' : '') + '.', p.scope || '', p.note || ''].filter(Boolean).join(' ');
+    return '<p class="presrow"><button type="button" class="presbtn" data-pres="' + esc(detail) + '" aria-label="Preservation status: ' + esc(label) + '. ' + esc(req) + '"><span class="preslights">' + dots + '</span><span><strong>Preservation:</strong> ' + esc(label) + ' · ' + esc(req) + '</span></button></p>';
+  }
+  (function () { var s = document.createElement('style'); s.textContent = '.presrow{margin:.5rem 0}.presbtn{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;font:inherit;padding:.55rem .7rem;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card,#fff);color:var(--fg,#222);cursor:pointer}.preslights{display:inline-flex;gap:4px;flex:none}.presdot{width:14px;height:14px;border-radius:50%;background:#d8d8d8;border:1px solid #999}.presdot.on.red{background:#d32f2f}.presdot.on.amber{background:#f2a900}.presdot.on.green{background:#2e9e4f}.presdot.on.grey{background:#8a8a8a}'; document.head.appendChild(s);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pres]'); if (!b) return;
+      var m = document.createElement('div'); m.className = 'fullmodal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+      m.innerHTML = '<button type="button" class="fmclose" aria-label="Close">×</button><div style="background:#fff;color:#111;max-width:560px;margin:1rem;padding:1.2rem;border-radius:14px"><h2 style="margin-top:0">Records preservation</h2><p>' + esc(b.getAttribute('data-pres')) + '</p><p class="muted">Grey = no reply / not asked · Amber = ambiguous, general or partial · Red = expressly refused · Green = agreed to preserve, scope as stated.</p></div>';
+      m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.classList.contains('fmclose')) m.remove(); });
+      document.body.appendChild(m); }); })();
+
   function metaBlock(r, srcs) {                              // directly under the preview: date, our catalogue reference, where the original(s) are
     var d = r.data || {}, ti = TI[r.id], seen = {}, locs = [];
     (srcs || []).forEach(function (s) { if (!seen[nurl(s.u)]) { seen[nurl(s.u)] = 1; locs.push(locLink(s.u, s.t)); } });
@@ -995,7 +1025,7 @@
   function renderRecord(id) {
     if (/^TBD-/.test(id)) return renderTBD(id);
     document.body.classList.add('recpage'); foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
-    Promise.all([SRC.get(id), pagesP, thumbsP, extraP, wbP, logosP]).then(function (a) {
+    Promise.all([SRC.get(id), pagesP, thumbsP, extraP, wbP, logosP, presP]).then(function (a) {
       var r = a[0].item, links = a[0].links, extra = (a[1] || {})[id] || null, srcs = srcsFor(id, a[3]);
       if (!r) throw new Error('not found');
       var d = r.data || {}; ttl(r.id + ' · ');
@@ -1011,7 +1041,7 @@
       else if (pv) h += pv;
       else h += sketchFig(r, srcs && srcs.length ? '<a href="' + esc(srcs[0].u) + '" rel="noopener">open archived file</a>' : 'file pending'); }
       h += recordPdf(r);
-      h += metaBlock(r, srcs);
+      h += metaBlock(r, srcs); h += presBlock(r, a[6]);
       h += '<h2>Description</h2>';
       var desc = [r.summary, d.description && d.description !== r.summary ? d.description : '', d.provenance].filter(Boolean);
       if (desc.length) h += desc.map(function (p) { return '<p>' + txt(p, r.id) + '</p>'; }).join('');

@@ -1,0 +1,317 @@
+{
+ "version": "1.0.0",
+ "as_of": "2026-12-20",
+ "legend": {
+  "none": "No reply / not asked (grey)",
+  "amber": "Ambiguous, general or partial — no named hold for this record/scope",
+  "red": "Expressly refused / would not confirm",
+  "green": "Agreed to preserve, scope as stated"
+ },
+ "records": {
+  "EV-0213": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-0234": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-2511": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "MED-0220": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-2510": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-0850": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-0211": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-0280": {
+   "custodian": "National Library of Wales",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": null,
+   "scope": "General/acknowledgement only for this record; no named hold confirmed. NLW D153 preservation + physical-check draft HubSpot gate 0/10 due 21 Dec 2026, not sent.",
+   "note": "Earliest request date not verified in register; not invented."
+  },
+  "EV-0291": {
+   "custodian": "National Library of Wales",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": null,
+   "scope": "General/acknowledgement only for this record; no named hold confirmed. NLW D153 preservation + physical-check draft HubSpot gate 0/10 due 21 Dec 2026, not sent.",
+   "note": "Earliest request date not verified in register; not invented."
+  },
+  "EV-2508": {
+   "custodian": "Family / catalogue copy",
+   "request_status": "not_asked",
+   "request_earliest": null,
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "No preservation request specific to this record found in register/Gmail/HubSpot checks to 20 Dec 2026.",
+   "note": "Mary statement held in catalogue; original holder preservation not asked."
+  },
+  "EV-2509": {
+   "custodian": "Unknown — original unlocated",
+   "request_status": "not_asked",
+   "request_earliest": null,
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "No preservation request specific to this record found in register/Gmail/HubSpot checks to 20 Dec 2026.",
+   "note": "Cannot request preservation until holder identified; settling bundles asked via Glamorgan/NLW drafts."
+  },
+  "EV-0006": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Bute-Thomas instrument unlocated; Glamorgan/NLW settling-bundle drafts gate 0/10."
+  },
+  "EV-0008": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "EV-2512": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "not_asked",
+   "request_earliest": null,
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "No preservation request specific to this record found in register/Gmail/HubSpot checks to 20 Dec 2026.",
+   "note": "Wish-list lead only; exact DBDT reference unconfirmed, specific request in gate draft."
+  },
+  "EV-2513": {
+   "custodian": "D219 holder to confirm (Glamorgan/NLW)",
+   "request_status": "not_asked",
+   "request_earliest": null,
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "No specific preservation request found; holder/reference to confirm.",
+   "note": ""
+  },
+  "EV-0284": {
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  "VALE-PLANNING-2020-01590-HYB": {
+   "custodian": "Vale of Glamorgan Council",
+   "request_status": "asked",
+   "request_earliest": "2026-09-17",
+   "reply_status": "amber",
+   "reply_date": "2026-12-16",
+   "scope": "PARTIAL: 16 Dec 2026 Vale confirmed previous/historic requests handled by Information Governance team preserved, none deleted/destroyed. Planning file 2020/01590/HYB and 00212103 handling records not yet expressly confirmed; extension asked, outer date 18 Jan 2027.",
+   "note": "Amber for planning-file scope; green only for historic-request scope."
+  }
+ },
+ "custodians": [
+  {
+   "match": "Glamorgan Archives",
+   "custodian": "Glamorgan Archives",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "amber",
+   "reply_date": "2026-10-22",
+   "scope": "General: designated suitable for permanent preservation, will not be destroyed; no named case hold, officer, date applied or systems confirmed for this record.",
+   "note": "Specific named-hold + physical-check draft in HubSpot gate 0/10 (20 Dec 2026), not sent."
+  },
+  {
+   "match": "National Library of Wales",
+   "custodian": "National Library of Wales",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": null,
+   "scope": "General/acknowledgement only for this record; no named hold confirmed. NLW D153 preservation + physical-check draft HubSpot gate 0/10 due 21 Dec 2026, not sent.",
+   "note": "Earliest request date not verified in register; not invented."
+  },
+  {
+   "match": "Vale of Glamorgan",
+   "custodian": "Vale of Glamorgan Council",
+   "request_status": "asked",
+   "request_earliest": "2026-09-17",
+   "reply_status": "amber",
+   "reply_date": "2026-12-16",
+   "scope": "Partial green: historic/previous requests preserved, none deleted (16 Dec 2026). Amber for any wider/planning-file scope until expressly confirmed.",
+   "note": ""
+  },
+  {
+   "match": "BP",
+   "custodian": "BP / Watson Farley",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "red",
+   "reply_date": "2026-11-21",
+   "scope": "Expressly would not confirm hold / blanket preservation request.",
+   "note": ""
+  },
+  {
+   "match": "Persimmon",
+   "custodian": "Persimmon",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "red",
+   "reply_date": "2026-11-04",
+   "scope": "Refused engagement/search; title root declined.",
+   "note": "Earliest request date not verified."
+  },
+  {
+   "match": "Heneb",
+   "custodian": "Heneb",
+   "request_status": "asked",
+   "request_earliest": "2026-09-24",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Asked, no preservation reply found; EIR scope restricted via Cadw to 8 Jun 2027, voluntary preservation draft gate 0/10.",
+   "note": ""
+  },
+  {
+   "match": "Historic Environment Record",
+   "custodian": "Heneb",
+   "request_status": "asked",
+   "request_earliest": "2026-09-24",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Asked, no preservation reply found.",
+   "note": ""
+  },
+  {
+   "match": "Church in Wales",
+   "custodian": "Church in Wales",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": "2026-12-15",
+   "scope": "Holding reply only; original not located, no preservation agreement.",
+   "note": ""
+  },
+  {
+   "match": "RCAHMW",
+   "custodian": "RCAHMW",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": null,
+   "scope": "Named routing only; no explicit preservation agreement/hold.",
+   "note": "RC26-0485 due 29 Dec 2026."
+  },
+  {
+   "match": "Royal Commission",
+   "custodian": "RCAHMW",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "amber",
+   "reply_date": null,
+   "scope": "Named routing only; no explicit preservation agreement/hold.",
+   "note": ""
+  },
+  {
+   "match": "Museum Wales",
+   "custodian": "Amgueddfa Cymru / Museum Wales",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Preservation request, no reply found.",
+   "note": ""
+  },
+  {
+   "match": "Amgueddfa",
+   "custodian": "Amgueddfa Cymru / Museum Wales",
+   "request_status": "asked",
+   "request_earliest": "2026-09-28",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Preservation request, no reply found.",
+   "note": ""
+  },
+  {
+   "match": "South Wales Police",
+   "custodian": "South Wales Police",
+   "request_status": "asked",
+   "request_earliest": null,
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Asked; no preservation agreement found.",
+   "note": ""
+  },
+  {
+   "match": "HM Land Registry",
+   "custodian": "HM Land Registry",
+   "request_status": "asked",
+   "request_earliest": "2026-06-03",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Preservation request, no reply found.",
+   "note": ""
+  },
+  {
+   "match": "HMLR",
+   "custodian": "HM Land Registry",
+   "request_status": "asked",
+   "request_earliest": "2026-06-03",
+   "reply_status": "none",
+   "reply_date": null,
+   "scope": "Preservation request, no reply found.",
+   "note": ""
+  }
+ ]
+}
