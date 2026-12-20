@@ -1,12 +1,23 @@
 <!doctype html>
-<!-- Artifact Browser / Evidence Dashboard — content layer only.
-     Dashboard+facet completion of /catalogue/; zero hard-coded records.
-     Data: _db/view.json derived by tools/derive_artifact_browser.py (ADR-002). -->
+<!-- Artifact Browser / Evidence Dashboard v0.2.0 (20 Dec 2026, cedwyn-catalogue#73 follow-up).
+     Reads the shared catalogue live from /api/catalogue (the same API /catalogue/ uses);
+     no derived snapshot, no hard-coded records or counts. The as-of stamp is the moment
+     this page fetched the API, shown with the API total and the latest catalogue-entry
+     update in the fetched set, so a stale view can never pass as current. -->
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>Artifact Browser · Evidence Dashboard · Cedwyn</title></head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact Browser · Evidence Dashboard · Cedwyn</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:1rem;line-height:1.45}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ccc;padding:.35rem;text-align:left;vertical-align:top}
+#filters{display:flex;flex-wrap:wrap;gap:.6rem}#filters label{display:flex;flex-direction:column;font-size:.85rem}
+#asof{font-weight:600}.muted{color:#555}
+@media(max-width:640px){th:nth-child(4),td:nth-child(4){display:none}}
+</style></head>
 <body>
 <h1>Artifact Browser</h1>
-<p id="meta">Loading derived view…</p>
+<p id="asof">Reading the shared catalogue live…</p>
+<p id="meta" class="muted"></p>
 <section id="dashboard" aria-label="Counts"></section>
 <form id="filters">
   <label>Search <input name="q" type="search"></label>
@@ -19,7 +30,7 @@
   <label>Type <select name="type"><option value="">any</option></select></label>
   <label>Held <select name="held_class"><option value="">any</option></select></label>
   <label>Transcript <select name="transcript_state"><option value="">any</option></select></label>
-  <label>Interpretation <select name="interpretation_state"><option value="">any</option></select></label>
+  <label>Description <select name="description_state"><option value="">any</option></select></label>
   <label>Holder <select name="holder"><option value="">any</option></select></label>
   <label>Decade <select name="decade"><option value="">any</option></select></label>
   <label>Scope tag <input name="tag" type="text"></label>
@@ -28,48 +39,91 @@
 </form>
 <p id="count"></p>
 <table><thead><tr><th>ID</th><th>Kind/Type</th><th>Date</th><th>Holder / reference</th>
-<th>Held</th><th>Transcript</th><th>Interpretation</th><th>Title — neutral description</th></tr></thead>
+<th>Held</th><th>Transcript</th><th>Description</th><th>Title — neutral description</th></tr></thead>
 <tbody id="rows"></tbody></table>
+<p class="muted">Source: <a href="/api/catalogue?limit=1">/api/catalogue</a> (shared catalogue, read live on every visit).
+Each ID opens its catalogue record. “Gap” here means a missing-record entry or a record with no neutral description yet.</p>
 <script>
-const FACETS=["kind","type","held_class","transcript_state","interpretation_state","holder","decade"];
-let VIEW=null;
+const FACETS=["kind","type","held_class","transcript_state","description_state","holder","decade"];
+let ROWS=[],TOTAL=0,ASOF="";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function rowsFor(c){return c==="all"?VIEW.collections.records.concat(VIEW.collections.emails):VIEW.collections[c];}
+function derive(r){
+  const d=(r&&typeof r.data==="object"&&r.data)||{};
+  const y=r.date_sort?parseInt(String(r.date_sort).slice(0,4)):null;
+  const held=d.holding_status||d.held||(r.kind==="missing_record"?"not held":"not recorded");
+  return {id:r.id,kind:r.kind||"",type:d.type||d.medium||"",date_display:r.date_display,date_sort:r.date_sort,
+    holder:r.holder||"",reference:d.reference||r.alias||"",held_class:String(held),
+    transcript_state:r.body?"present":"none recorded",
+    description_state:r.summary?"present":"none yet (gap)",
+    decade:y?String(Math.floor(y/10)*10)+"s":"date not recorded",
+    title:r.title||"",summary:r.summary||"",updated:r.updated||"",
+    scope_tags:Array.isArray(d.scope_tags)?d.scope_tags:(Array.isArray(d.tags)?d.tags:[]),
+    gap:r.kind==="missing_record"||!r.summary,
+    link:"/catalogue/?id="+encodeURIComponent(r.id)};
+}
+function rowsFor(c){
+  if(c==="emails")return ROWS.filter(r=>r.kind==="email");
+  if(c==="gaps")return ROWS.filter(r=>r.gap);
+  if(c==="all")return ROWS;
+  return ROWS.filter(r=>r.kind!=="email");
+}
 function render(){
   const f=new FormData(document.getElementById("filters"));
-  const q=(f.get("q")||"").toLowerCase(), tag=(f.get("tag")||"").toLowerCase();
-  const from=+f.get("from")||null, to=+f.get("to")||null;
-  let rows=rowsFor(f.get("collection")).filter(r=>{
-    for(const k of FACETS){const v=f.get(k); if(v && String(r[k]??"")!==v) return false;}
-    if(tag && !(r.scope_tags||[]).some(t=>t.toLowerCase().includes(tag))) return false;
+  const q=(f.get("q")||"").toLowerCase(),tag=(f.get("tag")||"").toLowerCase();
+  const from=+f.get("from")||null,to=+f.get("to")||null;
+  const rows=rowsFor(f.get("collection")).filter(r=>{
+    for(const k of FACETS){const v=f.get(k);if(v&&String(r[k]??"")!==v)return false;}
+    if(tag&&!r.scope_tags.some(t=>String(t).toLowerCase().includes(tag)))return false;
     const y=r.date_sort?parseInt(String(r.date_sort).slice(0,4)):null;
-    if(from && (!y||y<from)) return false;
-    if(to && (!y||y>to)) return false;
-    if(q && !`${r.id} ${r.title||""} ${r.summary||""} ${r.holder||""}`.toLowerCase().includes(q)) return false;
+    if(from&&(!y||y<from))return false;
+    if(to&&(!y||y>to))return false;
+    if(q&&!`${r.id} ${r.title} ${r.summary} ${r.holder}`.toLowerCase().includes(q))return false;
     return true;});
   document.getElementById("count").textContent=
-    `Showing ${rows.length} of ${VIEW.source_total} public catalogue records (derived ${VIEW.generated}, source ${VIEW.source}).`;
+    `Showing ${Math.min(rows.length,500)} of ${rows.length} matching, from ${TOTAL} public catalogue records as of ${ASOF}.`;
   document.getElementById("rows").innerHTML=rows.slice(0,500).map(r=>`<tr>
     <td><a href="${esc(r.link)}">${esc(r.id)}</a></td>
     <td>${esc(r.kind)}${r.type?" / "+esc(r.type):""}</td>
     <td>${esc(r.date_display||r.date_sort||"date not recorded")}</td>
     <td>${esc(r.holder||"—")}${r.reference?" · "+esc(r.reference):""}</td>
     <td>${esc(r.held_class)}</td><td>${esc(r.transcript_state)}</td>
-    <td>${esc(r.interpretation_state)}</td>
-    <td><strong>${esc(r.title||"")}</strong>${r.summary?" — "+esc(r.summary):" — (no neutral description yet: gap)"}</td></tr>`).join("");
-  const p=new URLSearchParams(); for(const [k,v] of f) if(v) p.set(k,v);
+    <td>${esc(r.description_state)}</td>
+    <td><strong>${esc(r.title)}</strong>${r.summary?" — "+esc(r.summary):" — (no neutral description yet: gap)"}</td></tr>`).join("");
+  const p=new URLSearchParams();for(const[k,v]of f)if(v)p.set(k,v);
   history.replaceState(null,"","?"+p.toString());
 }
-fetch("_db/view.json").then(r=>r.json()).then(v=>{VIEW=v;
+async function load(){
+  const items=[];let kinds=[],offset=0;
+  for(;;){
+    const res=await fetch(`/api/catalogue?limit=500&offset=${offset}`,{headers:{accept:"application/json"}});
+    if(!res.ok)throw new Error("catalogue API returned HTTP "+res.status);
+    const d=await res.json();
+    TOTAL=d.total||0;kinds=d.kinds||kinds;
+    items.push(...(d.items||[]));
+    offset+= (d.items||[]).length;
+    if(!d.items||!d.items.length||offset>=TOTAL)break;
+  }
+  ASOF=new Date().toISOString().replace("T"," ").slice(0,19)+" UTC";
+  ROWS=items.map(derive);
+  const latest=ROWS.map(r=>r.updated).filter(Boolean).sort().pop()||"not recorded";
+  const gaps=ROWS.filter(r=>r.gap).length;
+  document.getElementById("asof").textContent=
+    `As of ${ASOF}: ${TOTAL} public catalogue records, read live from the shared catalogue.`;
   document.getElementById("meta").textContent=
-    `${v.counts.records} records + ${v.counts.emails} emails; ${v.counts.gaps} gap rows. One derived view, no hard-coded records.`;
-  document.getElementById("dashboard").innerHTML=FACETS.map(k=>
-    `<p><strong>${k}:</strong> `+Object.entries(v.facets[k]||{}).sort((a,b)=>b[1]-a[1]).slice(0,20)
-      .map(([n,c])=>`${esc(n)} (${c})`).join(" · ")+"</p>").join("");
-  for(const k of FACETS){const sel=document.querySelector(`select[name="${k}"]`);
-    for(const n of Object.keys(v.facets[k]||{}).sort()) sel.add(new Option(n,n));}
+    `Latest catalogue-entry update in this set: ${latest}. ${gaps} gap rows (missing-record entries or no neutral description yet). No snapshot: reload to re-read.`;
+  document.getElementById("dashboard").innerHTML=
+    "<p><strong>kind:</strong> "+kinds.slice().sort((a,b)=>b.n-a.n)
+      .map(k=>`${esc(k.kind)} (${k.n})`).join(" · ")+"</p>";
+  for(const k of FACETS){
+    const sel=document.querySelector(`select[name="${k}"]`);
+    for(const n of [...new Set(ROWS.map(r=>String(r[k]??"")).filter(Boolean))].sort())sel.add(new Option(n,n));
+  }
   const init=new URLSearchParams(location.search);
-  for(const [k,val] of init){const el=document.querySelector(`[name="${k}"]`); if(el) el.value=val;}
-  document.getElementById("filters").addEventListener("input",render); render();
-}).catch(e=>{document.getElementById("meta").textContent="Derived view unavailable: "+e;});
+  for(const[k,val]of init){const el=document.querySelector(`[name="${k}"]`);if(el)el.value=val;}
+  document.getElementById("filters").addEventListener("input",render);render();
+}
+load().catch(e=>{
+  document.getElementById("asof").textContent="The shared catalogue could not be read just now: "+e.message;
+  document.getElementById("meta").textContent="Nothing stale is shown in its place. Reload to try again, or open /catalogue/.";
+});
 </script></body></html>
