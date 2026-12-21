@@ -193,7 +193,7 @@
   var tbdP = getJSON('tbd.json?v=' + Math.floor(Date.now() / 300000)).catch(function () { return { entries: {} }; });
 
   /* ---- search (v0.5.0): Google-style home, tabs, galleries, real thumbnails ---- */
-  var all = null, shown = 30;
+  var all = null, shown = 60;
   var TABS = [['all', 'All'], ['web', 'Web'], ['images', 'Images'], ['videos', 'Videos'], ['pdf', 'PDF'], ['tbd', 'TBD'], ['news', 'News'], ['emails', 'Emails'], ['books', 'Books'], ['blog', 'Blog']];
   var PIN = { all: 1, web: 1, images: 1, videos: 1, pdf: 1 };   // v0.13.0: always on the row; the tabs after them fold into "More" as width runs out
   var IMGRE = /image|photo|map|plan\b|drawing|aerial|postcard|sketch|png|jpe?g/i, BOOKRE = /book|trade directory|library item/i, WEBRE = /web page|press|website|newspaper/i, PDFRE = /\bpdf\b/i;
@@ -368,7 +368,7 @@
     var d = r.data || {}, ti = TI[r.id] || {}, priv = isPrivate(r);
     var it = { tab: recTab(r, x), id: r.id, rt: r.title, t: r.id + ': ' + r.title, u: '?id=' + r.id, lb: labelOf(r),
       d: r.summary || r.status || '', dt: r.updated || '', ic: r.kind, ty: d.type || KINDS[r.kind] || r.kind, priv: priv,
-      h: [r.id, r.alias, r.title, r.holder, r.summary, r.status, r.date_display, d.type, d.label, d.their_ref, d.reference].concat(d.email ? [d.email.subject, d.email.from, (d.email.institutions || []).map(function (x) { return x.name; }).join(' ')] : []).join(' ').toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
+      h: JSON.stringify(r).toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
     if (r.kind === 'email') { it.dt = (d.email && d.email.datetime) || r.date_sort || ''; it.mail = 1; it.img = logoOf(r.id).src; it.lg = 1; return it; }
     if (!priv && ti.s != null) it.tk = r.id;
     return it;
@@ -377,7 +377,7 @@
   var TBDX = null;
   var SRCK = {};                                             // v0.9.0: every archived-copy entry by key, including those a record describes
   function build(recs, x) {
-    var out = recs.filter(function (r) { return !isOwnSite(r); }).map(function (r) { return fromRecord(r, x); }), byId = {}, REC = x.rec || {};
+    var out = recs.filter(function (r) { return !isOwnSite(r) || isBlog(r); }).map(function (r) { return fromRecord(r, x); }), byId = {}, REC = x.rec || {};
     out.forEach(function (it) { byId[it.id] = it; });
     (x.items || []).forEach(function (it) {
       var u = String(it.u || '');
@@ -392,7 +392,7 @@
         if (it.tab === 'pdf' && !ro.foot) ro.tab = 'pdf';
         return;
       }
-      if (ownSource(u)) return;                              // v0.11.0: our own websites, webapps and blog posts are not evidence
+      if (ownSource(u) && it.tab !== 'blog') return;                              // v0.11.0: our own websites, webapps and blog posts are not evidence
       if (it.tab === 'web' && NEWSU.test(u)) it.tab = 'news';
       if (ti) { if (ti.s != null) it.tk = k; if (ti.d) it.dur = ti.d; }
       if (!it.img && !it.tk && (it.tab === 'books' || it.ic === 'book')) it.img = bookImg(u);
@@ -400,7 +400,7 @@
       it.ty = it.tab === 'pdf' ? 'PDF' : it.tab === 'books' ? 'Book' : it.tab === 'blog' ? 'Blog post' : 'Web page';
       it.s = 'Uncatalogued source · ' + (it.s || host(it.ou));
       it.lb = it.tab === 'news' ? 'News page' : it.ty === 'PDF' ? 'PDF document' : it.ty;   // v0.15.0: short label shown on results
-      it.h = [it.t, it.d, it.s, it.k].join(' ').toLowerCase(); it.ds = it.dt || ''; out.push(it);
+      it.h = JSON.stringify(it).toLowerCase(); it.ds = it.dt || ''; out.push(it);
     });
     out.forEach(function (it) { if (it.tab === 'blog' && it.r) { var bu = (it.r.data || {}).url; it.arc = bu ? (copyOf(bu) || 0) : null; } });
     out.forEach(function (it) { if (it.srcs) it.d = 'Source file: ' + it.srcs.map(function (s) { return s.t; }).join(' · ') + (it.d ? ' — ' + it.d : ''); });
@@ -425,7 +425,7 @@
     var c = card(it).replace(/"/g, '&quot;');
     if (it.tk) return '<span class="th ' + cls + '"><img data-tk="' + esc(it.tk) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async">' + '</span>';
     if (it.img) return '<span class="th ' + cls + '"><img' + (it.lg ? ' class="lgimg"' : '') + ' src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'' + c + '\'">' + '</span>';
-    return '<span class="th ' + cls + '">' + card(it) + '</span>';
+    var sr = it.r || {id: it.id||it.key||'source', kind: it.ic||'', title: it.rt||it.t||'', data:{type:it.ty||''}}; return '<span class="th thsk ' + cls + '" title="AI artist’s impression — illustration, not the original">' + ((sr.kind==='place'||/^PL-/.test(sr.id)) ? parcelSketch(sr) : genericSketch(sr)) + '</span>';
   }
   function host(u) { try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   // v0.18.0 (18 Nov 2026, cedwyn-catalogue#41): Welsh names match with or without diacritics.
@@ -442,7 +442,7 @@
       if (!toks.every(function (t) { return hay.indexOf(t) >= 0; })) return null;
       var tt = foldSearchText(String(it.t || '') + ' ' + (it.srcs || []).map(function (s) { return s.t; }).join(' ')), sc = 0;
       toks.forEach(function (t) { sc += tt.indexOf(t) >= 0 ? 3 : 1; });
-      if (it.id && foldSearchText(it.id) === qq) sc += 50; if (qq && tt.indexOf(qq) >= 0) sc += 5; if (it.id) sc += 1; if (it.tk || it.img) sc += 0.5; if (it.mail) sc -= 2;   // emails rank below other records in All
+      if (it.id && foldSearchText(it.id) === qq) sc += 50; if (qq && tt.indexOf(qq) >= 0) sc += 5; if (it.id) sc += 1; if (it.tk || it.img) sc += 0.5; if (/^\d{4}$/.test(qq)) { var ds=String((it.r&&it.r.date_sort)||it.ds||''); if(ds.indexOf(qq)===0)sc+=20; if(String((it.r&&it.r.date_display)||'').indexOf(qq)>=0)sc+=12; if(tt.indexOf(qq)>=0)sc+=10; } if (it.mail && !/^\d{4}$/.test(qq)) sc -= 2;
       it.sc = sc; return it;
     }).filter(Boolean);
   }
@@ -498,7 +498,7 @@
     relabel();
   }
   function renderList() {
-    var q = (P.get('q') || '').trim(), tab = P.get('tab') || 'all', sort = P.get('sort') || 'date-desc';
+    var q = (P.get('q') || '').trim(), tab = P.get('tab') || 'all', sort = P.get('sort') || (q ? 'rel' : 'date-desc');
     if (!q && !P.get('tab')) return homePage();
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'all';
     window.__cs = location.search || './'; foot(true);
@@ -536,7 +536,7 @@
     h += '<form class="sbox" role="search" id="sf"><span class="mag" aria-hidden="true">⌕</span><input type="search" id="q" placeholder="Search the records" value="' + esc(q) + '" aria-label="Search" autocomplete="off" enterkeyhint="search"><button type="submit" class="sbtn" aria-label="Search">Search</button></form></div>';
     h += '<nav class="tabs" id="tabs" aria-label="Result type">' + TABS.map(function (t) {
       var on = t[0] === tab, href = '?' + qs({ tab: t[0] === 'all' ? '' : t[0] });
-      return '<a href="' + esc(href) + '"' + (PIN[t[0]] ? '' : ' data-tm="1"') + (on ? ' aria-current="page" class="on"' : '') + '>' + t[1] + '</a>';
+      return '<a href="' + esc(href) + '"' + (PIN[t[0]] ? '' : ' data-tm="1"') + (on ? ' aria-current="page" class="on"' : '') + '>' + t[1] + ' <small>' + (counts[t[0]]||0) + '</small></a>';
     }).join('') + '<div class="tmore" hidden><button type="button" id="tabmore" aria-haspopup="true" aria-expanded="false" aria-controls="tabmenu">More</button>' +
       '<div class="tmenu" id="tabmenu" role="menu" aria-label="More result types" hidden></div></div></nav>';
     h += '<div class="meta"><span>About ' + rows.length + ' result' + (rows.length === 1 ? '' : 's') + (q ? ' for <b>' + esc(q) + '</b>' : '') + '</span><select id="sort" aria-label="Sort"><option value="date-desc">Sort: source date (newest)</option><option value="date">Sort: source date (oldest)</option><option value="title">Sort: title (A–Z)</option><option value="title-desc">Sort: title (Z–A)</option><option value="rel">Sort: relevance</option><option value="id">Sort: record number</option><option value="new">Sort: recently added</option></select></div></div>';
@@ -569,9 +569,9 @@
     } else {
       h += '<div class="res">' + page.map(function (it) {
         var l1 = leadLine(resDate(it), it.lb);
-        return '<article class="r"><div class="tx">' + (l1 ? '<div class="src">' + l1 + '</div>' : '') +
+        return '<article class="r">' + (it.u ? '<a class="tl" href="' + esc(it.u) + '"' + ext(it) + ' tabindex="-1" aria-hidden="true">' + pic(it, 'lim') + '</a>' : pic(it, 'lim')) + '<div class="tx">' + (l1 ? '<div class="src">' + l1 + '</div>' : '') +
           (it.u ? '<a class="tt" href="' + esc(it.u) + '"' + ext(it) + '>' + esc(it.t) + '</a>' : '<span class="tt">' + esc(it.t) + '</span>') +
-          (it.d ? '<p class="sn">' + esc(it.d) + '</p>' : '') + (it.arc ? '<a class="arcl" href="?src=' + esc(it.arc.key) + '">Read our archived copy</a>' : it.arc === 0 ? '<span class="arcl muted">Our archived copy: pending</span>' : '') + '</div>' + (it.u ? '<a class="tl" href="' + esc(it.u) + '"' + ext(it) + ' tabindex="-1" aria-hidden="true">' + pic(it, 'lim') + '</a>' : pic(it, 'lim')) + '</article>';
+          (it.d ? '<p class="sn">' + esc(it.d) + '</p>' : '') + (it.arc ? '<a class="arcl" href="?src=' + esc(it.arc.key) + '">Read our archived copy</a>' : it.arc === 0 ? '<span class="arcl muted">Our archived copy: pending</span>' : '') + dependBadge(it) + '</div></article>';
       }).join('') + '</div>';
     }
     if (rows.length > shown) h += '<button class="more" id="more">More results (' + (rows.length - shown) + ')</button>';
@@ -743,7 +743,11 @@
     var t = ((r.data || {}).type || '') + ' ' + (r.title || '') + ' ' + (r.kind || ''), rnd = sketchSeed(r.id), lines = '', i;
     for (i = 0; i < 9; i++) lines += '<path d="M' + (196 + rnd() * 8) + ' ' + (150 + i * 30) + ' h' + (190 + rnd() * 60) + '" stroke="#9a9a8c" stroke-width="2" stroke-linecap="round"/>';
     var scene;
-    if (/map|plan|tithe|parcel|land|field|green|wood/i.test(t)) scene = '<path d="M70 420 C180 300 240 380 330 250 S520 130 580 90" fill="none" stroke="#6b6b60" stroke-width="2.4" stroke-dasharray="8 6"/><path d="M90 120 L300 90 L330 260 L120 300 Z M330 260 L560 210 L580 420 L350 450 Z" fill="rgba(122,59,18,.10)" stroke="#55554c" stroke-width="2.2"/><circle cx="205" cy="195" r="34" fill="none" stroke="#6b6b60" stroke-dasharray="3 3"/><path d="M470 320 q50-20 90 0" stroke="#8a8a7c" fill="none"/>';
+    if (/billy|william buckler|branwen|mary williams|mary buckler|person|portrait|family photograph/i.test(t)) scene = '<path d="M60 440 q180-50 300-18 q140 30 220-10" fill="none" stroke="#8a8a7c" stroke-width="2"/><g stroke="#3f3f38" stroke-width="2.4" fill="none"><path d="M360 410 v-130 l80-52 80 52 v130 Z" fill="rgba(255,255,255,.3)"/><circle cx="230" cy="220" r="34"/><path d="M230 254 v96 M230 286 l-52 42 M230 286 l54 34 M230 350 l-42 76 M230 350 l46 76"/></g><text x="230" y="468" text-anchor="middle" font="italic 17px Georgia,serif" fill="#55554c">figure after family photographs held</text>';
+    else if (/email|letter|correspondence/i.test(t)) scene = '<rect x="120" y="140" width="400" height="260" fill="rgba(255,255,255,.45)" stroke="#55554c" stroke-width="2.4"/><path d="M120 150 l200 150 200-150" fill="none" stroke="#55554c" stroke-width="2.2"/>' + lines;
+    else if (/court|judgment|tribunal|inquiry/i.test(t)) scene = '<path d="M110 420 h420 M140 420 v-180 M230 420 v-180 M320 420 v-180 M410 420 v-180 M500 420 v-180 M100 240 h440 L320 120 Z" fill="rgba(255,255,255,.3)" stroke="#55554c" stroke-width="2.4"/>';
+    else if (/demolit|evict|razed|ruin/i.test(t)) scene = '<path d="M60 440 h520" stroke="#8a8a7c" stroke-width="2"/><g stroke="#3f3f38" stroke-width="2.4" fill="none"><path d="M180 440 v-110 l90-58 70 44 v124 M270 272 l40-70 120 30" stroke-dasharray="7 5"/><path d="M430 440 l60-90 50 90 M120 440 l40-36 44 36"/></g>';
+    else if (/map|plan|tithe|parcel|land|field|green|wood/i.test(t)) scene = '<path d="M70 420 C180 300 240 380 330 250 S520 130 580 90" fill="none" stroke="#6b6b60" stroke-width="2.4" stroke-dasharray="8 6"/><path d="M90 120 L300 90 L330 260 L120 300 Z M330 260 L560 210 L580 420 L350 450 Z" fill="rgba(122,59,18,.10)" stroke="#55554c" stroke-width="2.2"/><circle cx="205" cy="195" r="34" fill="none" stroke="#6b6b60" stroke-dasharray="3 3"/><path d="M470 320 q50-20 90 0" stroke="#8a8a7c" fill="none"/>';
     else if (/newspaper|press|echo|times|mail|gazette|herald|post/i.test(t)) scene = '<rect x="150" y="56" width="340" height="408" fill="rgba(255,255,255,.4)" stroke="#55554c" stroke-width="2.4"/><path d="M176 104 h288 M176 128 h288" stroke="#44443c" stroke-width="5"/><path d="M320 150 v290" stroke="#9a9a8c" stroke-dasharray="4 4"/>' + lines.replace(/M19[0-9]/g, 'M176');
     else if (/film|footage|video|broadcast|television/i.test(t)) scene = '<rect x="110" y="110" width="420" height="300" rx="18" fill="rgba(0,0,0,.06)" stroke="#55554c" stroke-width="2.6"/><path d="M292 196 l96 64-96 64 Z" fill="none" stroke="#7a3b12" stroke-width="3"/><path d="M210 110 l90-58 M430 110 l-90-58" stroke="#6b6b60" stroke-width="2.4"/>';
     else if (/photo|image|house|building|farm|manor|church|excavat|archaeolog|cemetery|burial/i.test(t)) scene = '<path d="M60 440 q180-50 300-18 q140 30 220-10" fill="none" stroke="#8a8a7c" stroke-width="2"/><g stroke="#3f3f38" stroke-width="2.4" fill="none"><path d="M205 410 v-150 l115-72 115 72 v150 Z" fill="rgba(255,255,255,.35)"/><path d="M188 268 l132-86 132 86 M262 410 v-84 h44 v84 M348 410 v-84 h44 v84 M306 190 v-42 h26 v30"/></g><circle cx="112" cy="330" r="42" fill="none" stroke="#6b6b60" stroke-dasharray="3 3"/><path d="M112 372 v48 M516 300 a38 38 0 1 1 .1 0 M516 338 v72" stroke="#6b6b60" fill="none"/>';
@@ -1018,10 +1022,26 @@
         var href = c.page + '#' + c.anchor;
         return '<li><a class="cbl" href="' + esc(href) + '">' + esc(c.page_title || c.page) + ' <span class="cba">#' + esc(c.anchor) + '</span></a>' + (c.text ? '<blockquote class="cbt">' + esc(c.text) + ' <span class="tbdp">TBD</span></blockquote>' : '') + '</li>';
       }).join('') + '</ol>' : '<p class="nya">No page cites this entry yet.</p>';
-      if (r) h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) + row('Date', r.date_display) + row('Status', r.status) + row('Holder', r.holder || d.repository, r.id) + '</tbody></table>';
+      if (r) h += dependBlock(r); h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) + row('Date', r.date_display) + row('Status', r.status) + row('Holder', r.holder || d.repository, r.id) + '</tbody></table>';
       app.innerHTML = h; hydrateLinked(rel); window.scrollTo(0, 0);
     }).catch(function (err) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Entry ' + esc(id) + ' could not be read (' + esc(err.message) + ').</div>'; });
   }
+
+  function dependability(r){ if(!r) return null; var d=r.data||{},score=20,why=[];
+    if(r.holder||d.repository){score+=15;why.push('named holder/repository');}
+    if(d.reference||d.their_ref){score+=15;why.push('archive/reference number');}
+    if(r.date_display||r.date_sort){score+=10;why.push('dated');}
+    if(r.summary){score+=15;why.push('catalogue summary/description');}
+    if(r.body){score+=15;why.push('verbatim transcript held');}
+    if((d.sources||[]).length||d.url){score+=10;why.push('source file/link held');}
+    if(r.kind==='missing_record'){score=Math.min(score,35);why.push('record not yet found — lead only');}
+    if(r.kind==='catalogue_candidate'){score=Math.min(score,45);why.push('candidate, not yet accepted');}
+    if(/unverified|not established|inferred/i.test(JSON.stringify(r))) {score-=10;why.push('contains unverified/inferred element');}
+    score=Math.max(5,Math.min(100,score));
+    var label=score>=80?'High':score>=60?'Moderate-high':score>=40?'Moderate':'Low / lead only';
+    return {score:score,label:label,why:why}; }
+  function dependBadge(it){ var x=it&&it.r?dependability(it.r):null; return x?'<div class="dep">Dependability '+x.score+'/100 · '+esc(x.label)+'</div>':''; }
+  function dependBlock(r){ var x=dependability(r); if(!x)return ''; return '<h2>Dependability</h2><p><strong>'+x.score+'/100 — '+esc(x.label)+'.</strong> Scored from what the catalogue itself holds: '+esc(x.why.join('; ')||'title only')+'. This scores the artefact record’s evidential dependability, not the truth of every statement in it.</p>'; }
   function renderRecord(id) {
     if (/^TBD-/.test(id)) return renderTBD(id);
     document.body.classList.add('recpage'); foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
@@ -1045,11 +1065,11 @@
       h += '<h2>Description</h2>';
       var desc = [r.summary, d.description && d.description !== r.summary ? d.description : '', d.provenance].filter(Boolean);
       if (desc.length) h += desc.map(function (p) { return '<p>' + txt(p, r.id) + '</p>'; }).join('');
-      else h += '<p class="nya">Description not yet added.</p>';
+      else h += '<p>' + txt('Catalogue description (generated 21 Dec 2026 from the record metadata; no fuller description was held): ' + (r.title||r.id) + (r.date_display ? ', dated ' + r.date_display : '') + (r.holder ? ', held by / recorded at ' + r.holder : '') + ((d.reference||d.their_ref) ? ', reference ' + (d.reference||d.their_ref) : '') + '. Kind: ' + (KINDS[r.kind]||r.kind) + (d.type ? '; type: ' + d.type : '') + '. This describes the catalogue entry only and does not add facts about the underlying original.', r.id) + '</p>';
       if (r.body) h += '<h2>Transcript</h2>' + trx('<blockquote class="verbatim">' + rdx(txt(r.body, r.id), r.id) + '</blockquote>' +
         (/\u2588/.test(r.body) ? '<p class="muted">Black blocks mark redacted passages. <a href="/catalogue/request-original/?id=' + encodeURIComponent(r.id) + '">Request the uncensored original (£9.99)</a>.</p>' : ''));
       else if (extra && extra.extract) h += '<h2>Transcript</h2>' + trx('<p class="muted">' + esc(extra.extract_label || 'Extract (public-safe, verbatim)') + '</p><blockquote class="verbatim">' + txt(extra.extract, r.id) + '</blockquote>');
-      else if (isText(r)) h += '<h2>Transcript</h2><p class="nya">Transcript not yet added.</p>';
+      else h += '<h2>Transcript</h2><p class="nya">No verbatim transcript is held in the catalogue for this record yet. Nothing is invented here: the description above is the public-safe text held, and the original must be read at the holder/reference given before quoting it.</p>';
       h += '<h2>Interpretation</h2>' + interpBlock(r, extra);
       h += sourceAssessmentHTML(r);
       h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id + (r.alias ? ' (' + r.alias + ')' : ''), r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) +
@@ -1058,7 +1078,7 @@
         row('Why we believe it exists', d.why_we_believe_it_exists, r.id) + row('How to obtain', d.obtain, r.id) + row('Source', typeof d.source === 'string' ? d.source : '', r.id) + (r.kind === 'forensic_assessment' ? row('Semantic version', 'v' + d.version + ' (SemVer 2.0.0)') : '') +
 
         row('Record entry', 'revision ' + (r.rev || 1) + (r.updated ? ', updated ' + r.updated.slice(0, 10) : '')) + '</tbody></table>';
-      if (Object.keys(rel).length) h += '<h2>Linked records</h2>' + linkedList(Object.keys(rel).sort());
+      if (Object.keys(rel).length) h += '<h2>Related records</h2>' + linkedList(Object.keys(rel).sort());
       if (window.CedwynTags) h += CedwynTags.chips(r);
       h += '<p class="muted">Raw record: <a href="' + esc(CONFIG.rest + '/' + r.id) + '">JSON</a>' + (r.page && r.page.charAt(0) === '/' ? ' · ' + (r.kind === 'forensic_assessment' ? 'Assessment page: ' : 'Earlier page: ') + '<a href="https://bucklerfamily.estate' + esc(r.page) + '">' + esc(r.page) + '</a>' : '') + '</p>';
       app.innerHTML = rdx(h, r.id); hydrate(app); hydrateLinked(Object.keys(rel)); window.scrollTo(0, 0);
@@ -1104,7 +1124,7 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="?"]'); if (!a || e.metaKey || e.ctrlKey) return;
-    e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); if (!/[?&](id|src)=/.test(a.getAttribute('href'))) shown = 30; route(); window.scrollTo(0, 0);
+    e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); if (!/[?&](id|src)=/.test(a.getAttribute('href'))) shown = 60; route(); window.scrollTo(0, 0);
   });
   window.addEventListener('popstate', route);
   route();

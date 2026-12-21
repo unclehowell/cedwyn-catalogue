@@ -22,7 +22,13 @@
     ['foi', /\bFOI\b|freedom of information/i, 'FOI'],
     ['preservation', /\bpreservation\b|\bpreserve\b/i, 'Preservation'],
     ['williams-family', /\bwilliams\b/i, 'Williams Family'],
-    ['buckler-family', /\bbuckler\b/i, 'Buckler Family']
+    ['buckler-family', /\bbuckler\b/i, 'Buckler Family'],
+    ['attemptstomakeoccupancyappearpermissive', /\b(licen[cs]e|permissive|permission|occupancy|occupation|tenant|tenancy)\b/i, 'Attempts to make occupancy appear permissive'],
+    ['eviction-1988', /1988[\s\S]{0,80}(evict|demolit|dispossess)|(evict|demolit)[\s\S]{0,80}1988/i, '1988 eviction & demolition'],
+    ['quarrying-1877-agreement', /1877|quarry|quarrying|limeworks/i, '1877 agreement & quarrying'],
+    ['common-rights', /common rights|grazing|leckwith common|village green/i, 'Common rights'],
+    ['compulsory-purchase', /compulsory purchase|eminent domain|crichel down|laid before parliament/i, 'Compulsory purchase'],
+    ['preservation-holds', /preservation|litigation hold|destroyed|destruction/i, 'Preservation & destruction']
   ];
   /* Curated: owner-named associations the words alone would miss. EV-0018 (six skeletons of
      big men, c.1858, found digging foundations at Llandough Church Farm) sits in the barn
@@ -36,7 +42,7 @@
     var t = text(r), out = [];
     ENTITIES.forEach(function (e) { if (e[1].test(t)) out.push(e[0]); });
     ((EXTRA[r && r.id]) || []).forEach(function (x) { if (out.indexOf(x) < 0) out.unshift(x); });
-    return out.slice(0, 12);
+    if(!out.length && r && r.kind) out.push(r.kind.replace(/_/g,'-')); return out.slice(0, 12);
   }
   function label(tag) {
     for (var i = 0; i < ENTITIES.length; i++) if (ENTITIES[i][0] === tag) return ENTITIES[i][2];
