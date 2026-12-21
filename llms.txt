@@ -2,8 +2,12 @@
 
 > The central catalogue of the records gathered on Great House Farm (Tŷ Mawr), Llandough-juxta-Penarth, Vale of Glamorgan, Wales, its land and its neighbouring manors (Llandough, Leckwith, Cogan), and on the family who farmed it. Every webapp on bucklerfamily.estate reads its records from this one catalogue.
 
-Browser: https://bucklerfamily.estate/catalogue/
-Machine index: https://bucklerfamily.estate/catalogue/agent-index.json
+Browser (human): https://bucklerfamily.estate/catalogue/
+Agent route first (GitHub Pages, no Cloudflare): https://unclehowell.github.io/cedwyn-catalogue/
+Agent search mirror: https://unclehowell.github.io/cedwyn-catalogue/mirror/
+All records static JSON: https://unclehowell.github.io/cedwyn-catalogue/mirror/mirror.json
+Machine index: https://unclehowell.github.io/cedwyn-catalogue/mirror/agent-index.json
+Agents must use the github.io mirror first and query apex/Cloudflare only as fallback, to minimise Cloudflare queries and avoid rate-limit downtime.
 
 ## How to read a record
 

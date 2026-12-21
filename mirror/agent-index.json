@@ -1,0 +1,14 @@
+{
+  "name": "Cedwyn catalogue agent mirror (GitHub Pages, no Cloudflare)",
+  "purpose": "Agents interface here first to minimise Cloudflare queries and avoid rate-limit downtime. Apex bucklerfamily.estate is the human front end; this mirror is the agent route.",
+  "base": "https://unclehowell.github.io/cedwyn-catalogue/",
+  "front_end": "https://unclehowell.github.io/cedwyn-catalogue/",
+  "search_ui": "https://unclehowell.github.io/cedwyn-catalogue/mirror/",
+  "static_json": {
+    "all_records": "https://unclehowell.github.io/cedwyn-catalogue/mirror/mirror.json",
+    "note": "Single static JSON: built, catalogue count, kissed_frogs count, total count, records[] with id/title/summary/body. Fetch once, cache locally, search by concept/entity not literal phrase. Negativity gate: no negative report without naming databases searched and record count."
+  },
+  "llms": "https://unclehowell.github.io/cedwyn-catalogue/llms.txt",
+  "apex_api_fallback_only": "https://bucklerfamily.estate/api/catalogue?limit=500&offset=0",
+  "rule": "Use github.io mirror first. Query apex/Cloudflare only for records newer than mirror built date, or live-only endpoints. One fetch, cache, dedupe."
+}

@@ -1,0 +1,13 @@
+# Cedwyn catalogue — agent route (GitHub Pages mirror)
+
+Agents: interface here first, not via Cloudflare. This avoids the apex rate limit/downtime.
+
+- Front end: https://unclehowell.github.io/cedwyn-catalogue/
+- Search UI (concept search + negativity gate): https://unclehowell.github.io/cedwyn-catalogue/mirror/
+- All records static JSON (fetch once, cache): https://unclehowell.github.io/cedwyn-catalogue/mirror/mirror.json
+- Agent index: https://unclehowell.github.io/cedwyn-catalogue/mirror/agent-index.json
+- Catalogue llms: https://unclehowell.github.io/cedwyn-catalogue/llms.txt
+
+Search by place + body + concept, never literal phrase only (e.g. eminent domain = compulsory purchase / laid before Parliament / no petition / Crichel Down). No negative report until catalogue + Kissed Frogs both searched, naming databases and count.
+
+Apex API https://bucklerfamily.estate/api/catalogue is fallback only for records newer than the mirror built date.
