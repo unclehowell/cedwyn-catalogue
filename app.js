@@ -45,6 +45,8 @@
   if (P.get('source') === 'graphql' && P.get('endpoint')) { CONFIG.source = 'graphql'; CONFIG.graphql = P.get('endpoint'); }
   var KINDS = { tbd: 'TBD (to be determined)', email: 'Email', evidence: 'Evidence', artifact: 'Artifact', missing_record: 'Missing record', person: 'Person', catalogue_candidate: 'Candidate', media: 'Media item', forensic_assessment: 'Forensic assessment', place: 'Parcel' };
   var app = document.getElementById('app');
+  function reveal(){ document.documentElement.classList.add('ready'); }
+  function revealAfterHydrate(){ var done=false; function go(){ if(!done){done=true;reveal();} } setTimeout(go,1800); hydrate(app).then(go,go); }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var IDRE = /\b(FA|EV|MR|MED|AR|PE|CC|EM|TBD|PL)-\d{3,4}\b/g;
@@ -171,7 +173,7 @@
     return '<article class="mr"><a class="mlg" href="?id=' + esc(it.id) + '" tabindex="-1" aria-hidden="true">' + logoImg(it.id) + '</a><div class="md">' + esc(it.r.date_display || '') + '<span class="mdir">' + (sent ? '→ sent' : '← received') + '</span></div><div>' +
       '<div class="mw">' + esc((sent ? 'To ' : 'From ') + who) + (e.from && !sent ? ' · ' + rdxPlain(esc(e.from)) : '') + '</div>' +
       '<a class="ms" href="?id=' + esc(it.id) + '">' + rdxPlain(esc(e.subject || '(no subject)')) + '</a>' +
-      '<span class="mid">' + esc(it.id) + (e.attachments ? ' · ' + e.attachments + ' attachment' + (e.attachments === 1 ? '' : 's') : '') + (e.transcript_public ? '' : e.headers_only ? ' · headers only' : ' · not yet transcribed') + '</span></div></article>';
+      dependBadge(it) + '<span class="mid">' + esc(it.id) + (e.attachments ? ' · ' + e.attachments + ' attachment' + (e.attachments === 1 ? '' : 's') : '') + (e.transcript_public ? '' : e.headers_only ? ' · headers only' : ' · not yet transcribed') + '</span></div></article>';
   }
   function emailBlock(r) {
     var e = (r.data || {}).email || {}, sent = e.direction === 'sent', who = (e.institutions || []).map(function (x) { return x.name; }).join(', ');
@@ -210,10 +212,11 @@
   });
   function shard(n) { if (!shardP[n]) shardP[n] = getJSON('thumbs/t' + n + '.json' + VQ).catch(function () { return {}; }); return shardP[n]; }
   function hydrate(root) {
-    [].forEach.call((root || document).querySelectorAll('img[data-tk]'), function (im) {
-      var k = im.getAttribute('data-tk'), e = TI[k]; if (!e || e.s == null) return;
-      shard(e.s).then(function (s) { if (s[k]) { im.src = s[k]; im.removeAttribute('data-tk'); } });
-    });
+    return Promise.all([].map.call((root || document).querySelectorAll('img[data-tk]'), function (im) {
+      var k = im.getAttribute('data-tk'), e = TI[k];
+      if (!e || e.s == null) { im.remove(); return null; }
+      return shard(e.s).then(function (s) { if (s[k]) { im.src = s[k]; im.removeAttribute('data-tk'); im.classList.add('thloaded'); var sk=im.parentNode&&im.parentNode.querySelector('.ailab'); if(sk)sk.remove(); } else im.remove(); });
+    }));
   }
   /* v0.9.0 (9 Nov 2026, cedwyn-catalogue#30): record page schema. Every link to where an original lives goes to OUR archived copy
      (its catalogue entry, ?src=); only an archived-copy entry links out, to the live website and then to the public Internet Archive copy. */
@@ -421,11 +424,14 @@
     if (it.tab === 'tbd') return '<span class="pc tbdc"><span class="tbdp">TBD</span><span class="pct">To be determined</span>' + (it.id ? '<span class="pcid">' + esc(it.id) + '</span>' : '') + '</span>';   // v0.17.0
     return '<span class="pc"><span class="pct">' + esc(String(it.priv ? 'Held privately' : it.ty || '').slice(0, 40)) + '</span>' + (it.id ? '<span class="pcid">' + esc(it.id) + '</span>' : '') + '</span>';
   }
+  function sketchThumb(it, cls) {
+    var sr = it.r || {id: it.id||it.key||'source', kind: it.ic||'', title: it.rt||it.t||'', data:{type:it.ty||''}};
+    return '<span class="th thsk ' + cls + '" title="AI artist’s impression — illustration, not the original">' + ((sr.kind==='place'||/^PL-/.test(sr.id)) ? parcelSketch(sr) : genericSketch(sr)) + '<span class="ailab">AI artist’s impression</span></span>';
+  }
   function pic(it, cls) {
-    var c = card(it).replace(/"/g, '&quot;');
-    if (it.tk) return '<span class="th ' + cls + '"><img data-tk="' + esc(it.tk) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async">' + '</span>';
-    if (it.img) return '<span class="th ' + cls + '"><img' + (it.lg ? ' class="lgimg"' : '') + ' src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'' + c + '\'">' + '</span>';
-    var sr = it.r || {id: it.id||it.key||'source', kind: it.ic||'', title: it.rt||it.t||'', data:{type:it.ty||''}}; return '<span class="th thsk ' + cls + '" title="AI artist’s impression — illustration, not the original">' + ((sr.kind==='place'||/^PL-/.test(sr.id)) ? parcelSketch(sr) : genericSketch(sr)) + '</span>';
+    if (it.tk) return sketchThumb(it, cls).replace(/<\/span>$/, '<img class="thover" data-tk="' + esc(it.tk) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"></span>');
+    if (it.img) return sketchThumb(it, cls).replace(/<\/span>$/, '<img class="thover' + (it.lg ? ' lgimg' : '') + '" src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'thloaded\');var l=this.parentNode.querySelector(\'.ailab\');if(l)l.remove()" onerror="this.remove()"></span>');
+    return sketchThumb(it, cls);
   }
   function host(u) { try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   // v0.18.0 (18 Nov 2026, cedwyn-catalogue#41): Welsh names match with or without diacritics.
@@ -495,7 +501,7 @@
       '</div>';
     var qi = document.getElementById('q');
     document.getElementById('sf').addEventListener('submit', function (e) { e.preventDefault(); P = new URLSearchParams(); if (qi.value.trim()) P.set('q', qi.value.trim()); history.pushState(null, '', '?' + P.toString()); shown = 30; renderList(); });
-    relabel();
+    relabel(); reveal();
   }
   function renderList() {
     var q = (P.get('q') || '').trim(), tab = P.get('tab') || 'all', sort = P.get('sort') || (q ? 'rel' : 'date-desc');
@@ -507,7 +513,7 @@
     var counts = { all: hits.length }; hits.forEach(function (it) { if (it.tab !== 'all') counts[it.tab] = (counts[it.tab] || 0) + 1; });
     var rows = tab === 'all' ? hits : hits.filter(function (it) { return it.tab === tab; });
     rows = rows.slice().sort(function (a, b) {
-      function dateKey(x) { var v = String(x.ds || ''); return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
+      function dateKey(x) { var v = String(x.ds || (x.r&&x.r.date_sort) || '').slice(0,10); return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
       function byDate(desc) {
         var ad = dateKey(a), bd = dateKey(b);
         if (!ad && bd) return 1;
@@ -528,6 +534,7 @@
       }
       if (sort === 'id') { if (a.id && b.id) return a.id.localeCompare(b.id, 'en', { numeric: true }); return a.id ? -1 : b.id ? 1 : 0; }
       if (sort === 'rel' && q && b.sc !== a.sc) return b.sc - a.sc;
+      if (sort === 'rel' && q) { var rd = byDate(true); if (rd) return rd; }
       if ((b.tk || b.img && !b.lg ? 1 : 0) !== (a.tk || a.img && !a.lg ? 1 : 0)) return (b.tk || b.img && !b.lg ? 1 : 0) - (a.tk || a.img && !a.lg ? 1 : 0);
       if (a.id && b.id) return a.id.localeCompare(b.id, 'en', { numeric: true });
       return a.id ? -1 : b.id ? 1 : 0;
@@ -539,7 +546,8 @@
       return '<a href="' + esc(href) + '"' + (PIN[t[0]] ? '' : ' data-tm="1"') + (on ? ' aria-current="page" class="on"' : '') + '>' + t[1] + ' <small>' + (counts[t[0]]||0) + '</small></a>';
     }).join('') + '<div class="tmore" hidden><button type="button" id="tabmore" aria-haspopup="true" aria-expanded="false" aria-controls="tabmenu">More</button>' +
       '<div class="tmenu" id="tabmenu" role="menu" aria-label="More result types" hidden></div></div></nav>';
-    h += '<div class="meta"><span>About ' + rows.length + ' result' + (rows.length === 1 ? '' : 's') + (q ? ' for <b>' + esc(q) + '</b>' : '') + '</span><select id="sort" aria-label="Sort"><option value="date-desc">Sort: source date (newest)</option><option value="date">Sort: source date (oldest)</option><option value="title">Sort: title (A–Z)</option><option value="title-desc">Sort: title (Z–A)</option><option value="rel">Sort: relevance</option><option value="id">Sort: record number</option><option value="new">Sort: recently added</option></select></div></div>';
+    var recHits=hits.filter(function(it){return !!it.r;}).length, otherHits=hits.length-recHits;
+    h += '<div class="meta"><span>About ' + rows.length + ' result' + (rows.length === 1 ? '' : 's') + (q ? ' for <b>' + esc(q) + '</b>' : '') + (q && tab==='all' && otherHits ? ' <small>(' + recHits + ' catalogue records + ' + otherHits + ' uncatalogued sources/TBD = ' + hits.length + ')</small>' : '') + '</span><select id="sort" aria-label="Sort"><option value="date-desc">Sort: source date (newest)</option><option value="date">Sort: source date (oldest)</option><option value="title">Sort: title (A–Z)</option><option value="title-desc">Sort: title (Z–A)</option><option value="rel">Sort: relevance</option><option value="id">Sort: record number</option><option value="new">Sort: recently added</option></select></div></div>';
     if (!rows.length) h += '<p class="none">No results' + (q ? ' for <b>' + esc(q) + '</b>' : '') + (tab !== 'all' ? ' in ' + TABS.filter(function (t) { return t[0] === tab; })[0][1] + '. Try <a href="?' + esc(qs({ tab: '' })) + '">All</a>.' : '.') + '</p>';
     var page = rows.slice(0, shown);
     function lead(it) { var l = leadLine(resDate(it), it.lb); return l ? '<span class="gd">' + l + '</span>' : ''; }
@@ -549,7 +557,7 @@
     } else if (tab === 'videos') {
       var vcard = function (it) {                            // catalogued footage only; v0.16.0: no file held here, so the typed card (no drawn placeholder)
         return '<article class="vi"><a class="vth" href="?id=' + esc(it.id) + '" aria-label="' + esc(it.rt) + '"><span class="th vim vff">' + card(it) + '</span></a>' +
-          '<div class="vtx">' + lead(it) + '<a class="vt" href="?id=' + esc(it.id) + '">' + esc(it.rt) + '</a>' + recLink(it) + '</div></article>';
+          '<div class="vtx">' + lead(it) + '<a class="vt" href="?id=' + esc(it.id) + '">' + esc(it.rt) + '</a>' + recLink(it) + dependBadge(it) + '</div></article>';
       };
       h += '<div class="vgal">' + page.map(vcard).join('') + '</div>';
       if (q) {
@@ -575,7 +583,7 @@
       }).join('') + '</div>';
     }
     if (rows.length > shown) h += '<button class="more" id="more">More results (' + (rows.length - shown) + ')</button>';
-    app.innerHTML = h; hydrate(app); tabsFit();
+    app.innerHTML = h; revealAfterHydrate(); tabsFit();
     document.getElementById('sort').value = sort;
     var qi = document.getElementById('q');
     document.getElementById('sf').addEventListener('submit', function (e) { e.preventDefault(); setParam('q', qi.value.trim()); });
@@ -808,7 +816,7 @@
     if (!ti) return '';
     var c = copyOf(ou), href = fileHref(r) || (c ? (ours(ou) && !WB.byCopy[nurl(ou)] ? c.copy : '?src=' + c.key) : '');
     var lab = ti.previewLabel || (ti.c === 'cropped-picture' ? 'Picture from the file' : ti.k === 'pdf' || /\.pdf/i.test(ou || '') ? 'First page' : ti.k === 'page' ? 'Picture from the record\'s page' : 'Preview'), openLabel = ti.openLabel || 'Open file';
-    var img = '<img data-tk="' + esc(k) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Preview of ' + esc(r.title) + '">';
+    var img = '<img class="thover2" data-tk="' + esc(k) + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Preview of ' + esc(r.title) + '">';
     return '<figure class="prev">' + (href ? '<a href="' + esc(href) + '" data-full="' + esc(href) + '" data-kind="' + esc(ti.k || '') + '" aria-label="Open file full screen">' + img + '</a>' : img) + '<figcaption>' + esc(lab) + ' · ' + (href ? '<a class="fopen" href="' + esc(href) + '">' + esc(openLabel) + '</a>' : 'file pending') + '</figcaption></figure>';
   }
   function recordPdf(r) {
@@ -1023,7 +1031,7 @@
         return '<li><a class="cbl" href="' + esc(href) + '">' + esc(c.page_title || c.page) + ' <span class="cba">#' + esc(c.anchor) + '</span></a>' + (c.text ? '<blockquote class="cbt">' + esc(c.text) + ' <span class="tbdp">TBD</span></blockquote>' : '') + '</li>';
       }).join('') + '</ol>' : '<p class="nya">No page cites this entry yet.</p>';
       if (r) h += dependBlock(r); h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) + row('Date', r.date_display) + row('Status', r.status) + row('Holder', r.holder || d.repository, r.id) + '</tbody></table>';
-      app.innerHTML = h; hydrateLinked(rel); window.scrollTo(0, 0);
+      app.innerHTML = h; reveal(); hydrateLinked(rel); window.scrollTo(0, 0);
     }).catch(function (err) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Entry ' + esc(id) + ' could not be read (' + esc(err.message) + ').</div>'; });
   }
 
@@ -1040,8 +1048,20 @@
     score=Math.max(5,Math.min(100,score));
     var label=score>=80?'High':score>=60?'Moderate-high':score>=40?'Moderate':'Low / lead only';
     return {score:score,label:label,why:why}; }
-  function dependBadge(it){ var x=it&&it.r?dependability(it.r):null; return x?'<div class="dep">Dependability '+x.score+'/100 · '+esc(x.label)+'</div>':''; }
+  function dependBadge(it){ if(!it)return ''; var r=it.r||{id:it.id||it.key,title:it.rt||it.t,summary:it.d,date_sort:it.ds,kind:it.ic||'',data:{type:it.ty||'',url:it.ou||''}}; var x=dependability(r); return x?'<div class="dep">Dependability '+x.score+'/100 · '+esc(x.label)+(it.r?'':' · uncatalogued source')+'</div>':''; }
   function dependBlock(r){ var x=dependability(r); if(!x)return ''; return '<h2>Dependability</h2><p><strong>'+x.score+'/100 — '+esc(x.label)+'.</strong> Scored from what the catalogue itself holds: '+esc(x.why.join('; ')||'title only')+'. This scores the artefact record’s evidential dependability, not the truth of every statement in it.</p>'; }
+  function fillRelated(r){
+    var tags=(window.CedwynTags?CedwynTags.derive(r):[]), year=(String(r.date_sort||r.date_display||'').match(/\d{4}/)||[])[0];
+    getJSON('https://unclehowell.github.io/cedwyn-catalogue/mirror/mirror.json').then(function(m){
+      var scored=(m.records||[]).filter(function(x){return x.id&&x.id!==r.id;}).map(function(x){
+        var xt=(window.CedwynTags?CedwynTags.derive(x):[]), shared=tags.filter(function(t){return xt.indexOf(t)>=0;}).length;
+        var sc=shared*3; if(year&&JSON.stringify(x).indexOf(year)>=0)sc+=1;
+        return {id:x.id,title:x.title||'',sc:sc,shared:shared};
+      }).filter(function(x){return x.shared>0;}).sort(function(a,b){return b.sc-a.sc||a.id.localeCompare(b.id,'en',{numeric:true});}).slice(0,8);
+      var el=document.getElementById('related-records'); if(!el)return;
+      el.innerHTML=scored.length?'<ul class="linked">'+scored.map(function(x){return '<li><a href="?id='+esc(x.id)+'"><b>'+esc(x.id)+'</b> — '+esc(x.title)+'</a></li>';}).join('')+'</ul><p class="muted">Related by shared hashtags: '+esc(tags.join(', '))+'.</p>':'<p class="muted">No related record found by shared hashtags ('+esc(tags.join(', '))+').</p>';
+    }).catch(function(){ var el=document.getElementById('related-records'); if(el)el.innerHTML='<p class="muted">Related records could not be loaded from the mirror.</p>'; });
+  }
   function renderRecord(id) {
     if (/^TBD-/.test(id)) return renderTBD(id);
     document.body.classList.add('recpage'); foot(true); app.innerHTML = '<p class="muted">Loading ' + esc(id) + '…</p>';
@@ -1071,17 +1091,17 @@
       else if (extra && extra.extract) h += '<h2>Transcript</h2>' + trx('<p class="muted">' + esc(extra.extract_label || 'Extract (public-safe, verbatim)') + '</p><blockquote class="verbatim">' + txt(extra.extract, r.id) + '</blockquote>');
       else h += '<h2>Transcript</h2><p class="nya">No verbatim transcript is held in the catalogue for this record yet. Nothing is invented here: the description above is the public-safe text held, and the original must be read at the holder/reference given before quoting it.</p>';
       h += '<h2>Interpretation</h2>' + interpBlock(r, extra);
-      h += sourceAssessmentHTML(r);
+      h += sourceAssessmentHTML(r); h += dependBlock(r);
       h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id + (r.alias ? ' (' + r.alias + ')' : ''), r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) +
         row('Date', r.date_display) + row('Status', r.status) + row('Type', d.type) + row('Evidence label', d.label) + row('Holder', r.holder || d.repository, r.id) +
         row('Reference', d.their_ref || d.reference) + row('Artifact', d.artifact) + row('Evidence grade', d.evidence_grade ? d.evidence_grade + (d.grade_note ? ' — ' + d.grade_note : '') : '') +
         row('Why we believe it exists', d.why_we_believe_it_exists, r.id) + row('How to obtain', d.obtain, r.id) + row('Source', typeof d.source === 'string' ? d.source : '', r.id) + (r.kind === 'forensic_assessment' ? row('Semantic version', 'v' + d.version + ' (SemVer 2.0.0)') : '') +
 
         row('Record entry', 'revision ' + (r.rev || 1) + (r.updated ? ', updated ' + r.updated.slice(0, 10) : '')) + '</tbody></table>';
-      if (Object.keys(rel).length) h += '<h2>Related records</h2>' + linkedList(Object.keys(rel).sort());
+      h += '<h2>Related records</h2><div id="related-records">' + (Object.keys(rel).length ? linkedList(Object.keys(rel).sort()) : '<p class="muted">Finding related records by shared hashtags…</p>') + '</div>';
       if (window.CedwynTags) h += CedwynTags.chips(r);
       h += '<p class="muted">Raw record: <a href="' + esc(CONFIG.rest + '/' + r.id) + '">JSON</a>' + (r.page && r.page.charAt(0) === '/' ? ' · ' + (r.kind === 'forensic_assessment' ? 'Assessment page: ' : 'Earlier page: ') + '<a href="https://bucklerfamily.estate' + esc(r.page) + '">' + esc(r.page) + '</a>' : '') + '</p>';
-      app.innerHTML = rdx(h, r.id); hydrate(app); hydrateLinked(Object.keys(rel)); window.scrollTo(0, 0);
+      app.innerHTML = rdx(h, r.id); revealAfterHydrate(); hydrateLinked(Object.keys(rel)); if(!Object.keys(rel).length) fillRelated(r); window.scrollTo(0, 0);
     }).catch(function (e) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Record ' + esc(id) + ' could not be read (' + esc(e.message) + '). It may not be in the records yet.</div>'; });
   }
   function renderSource(key) {                              // OUR archived copy of a page or file: the one place that links out (live site, then Internet Archive)
@@ -1110,8 +1130,8 @@
         (orig && held ? '<tr><th>Public archived copy</th><td><a href="' + esc(wbMachine(orig)) + '" rel="noopener external">Internet Archive Wayback Machine</a></td></tr>' : '') + '</tbody></table>';
       h += '<h2>Description</h2><p class="nya">Description not yet added.</p><p class="muted">' + esc(it.s || '') + '</p>';
       if (it.tab !== 'images') h += '<h2>Transcript</h2><p class="nya">' + (held ? 'The text is in <a href="' + esc(it.ou) + '">our archived copy</a>; a transcript is not yet added here.' : 'Transcript not yet added.') + '</p>';
-      h += '<h2>Interpretation</h2>' + sourceInterpBlock(it, sourceExtra, held, orig);
-      app.innerHTML = h; hydrate(app); window.scrollTo(0, 0);
+      h += '<h2>Interpretation</h2>' + sourceInterpBlock(it, sourceExtra, held, orig); h += dependBlock({id:key,title:it.t,summary:it.s,date_sort:it.dt,kind:'source',data:{type:it.ty||'',url:it.ou||''}});
+      app.innerHTML = h; revealAfterHydrate(); window.scrollTo(0, 0);
     });
   }
 
@@ -1120,7 +1140,7 @@
     if (id) return renderRecord(id);
     var sk = (P.get('src') || '').trim();
     if (all) return sk ? renderSource(sk) : renderList();
-    Promise.all([SRC.list(), extraP, thumbsP, wbP, logosP, tbdP]).then(function (x) { TBDX = x[5]; all = build(x[0], x[1]); if (sk) renderSource(sk); else renderList(); }).catch(function (e) { app.innerHTML = '<div class="err">The records could not be read (' + esc(e.message) + '). Try again in a moment.</div>'; });
+    Promise.all([SRC.list(), extraP, thumbsP, wbP, logosP, tbdP]).then(function (x) { TBDX = x[5]; all = build(x[0], x[1]); if (sk) renderSource(sk); else renderList(); }).catch(function (e) { reveal(); app.innerHTML = '<div class="err">The records could not be read (' + esc(e.message) + '). Try again in a moment.</div>'; });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="?"]'); if (!a || e.metaKey || e.ctrlKey) return;
