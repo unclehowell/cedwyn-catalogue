@@ -1,0 +1,2 @@
+# Shared catalogue mirror search (issue bucklerfamily-estate#455)
+Persistent mirror of catalogue (2286) + Kissed Frogs (51), refreshed every pass from API + KF repo via build_mirror.py. Concept/entity search (place+body+concept synonyms), negativity gate (report names databases/count searched), failed lookups logged by search.py. Test: Leckwith Parliament -> EV-0038/EV-0287/EV-0717/KF-17; commoner payment -> EV-0679.

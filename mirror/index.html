@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue mirror search · Cedwyn</title><style>body{font-family:system-ui;margin:0;background:#101418;color:#e8eef2}header,footer{padding:14px 20px;background:#171e26}main{max-width:900px;margin:auto;padding:20px}input{width:75%;padding:12px;font-size:18px}button{padding:12px 18px}.r{background:#1b242e;margin:10px 0;padding:12px;border-radius:8px}a{color:#8fd0ff}.gate{color:#ffd27d}</style></head>
+<body><header><b>bucklerfamily.estate</b> · Catalogue mirror search</header><main>
+<h1>Search catalogue + Kissed Frogs</h1><p id="meta">Loading mirror…</p>
+<input id="q" value="Leckwith Parliament" aria-label="Search"><button onclick="go()">Search</button>
+<p class="gate" id="gate"></p><div id="out"></div></main>
+<footer>Shared agent mirror · concept search · negativity gate: no negative report without naming databases searched and count.</footer>
+<script>
+const C={'eminent domain':['compulsory purchase','laid before parliament','no petition','crichel down'],'parliament':['parliament','hansard','commons journal','laid before'],'commoner':['commoner','common rights','grazing','slice of land'],'payment':['payment','paid','compensation','rent']};
+let M;fetch('mirror.json').then(r=>r.json()).then(d=>{M=d;meta.textContent=`Mirror built ${d.built} · catalogue ${d.catalogue} · Kissed Frogs ${d.kissed_frogs} · total ${d.count}`;go()});
+function go(){let q=document.getElementById('q').value.toLowerCase(),terms=[q,...q.split(/\W+/)];for(let k in C)if(q.includes(k))terms.push(...C[k]);
+let hits=M.records.map(r=>{let t=(r.id+' '+r.title+' '+(r.summary||'')+' '+(r.body||'')).toLowerCase();let s=terms.reduce((a,x)=>a+(t.includes(x)?1:0),0);return[s,r]}).filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]).slice(0,30);
+gate.textContent=`Searched catalogue=${M.catalogue} kissed-frogs=${M.kissed_frogs} total=${M.count} terms=${[...new Set(terms)].join(', ')}`+(hits.length?'':' — NEGATIVITY GATE: no hits, lookup must be logged before any negative report.');
+out.innerHTML=hits.map(([s,r])=>`<div class="r"><b>${r.id}</b> [${r.db}] ${r.title||''}<br><small>${(r.summary||'').slice(0,240)}</small></div>`).join('')}
+</script></body></html>
