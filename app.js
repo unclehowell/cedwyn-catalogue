@@ -369,11 +369,16 @@
   }
   function fromRecord(r, x) {
     var d = r.data || {}, ti = TI[r.id] || {}, priv = isPrivate(r);
-    var it = { tab: recTab(r, x), id: r.id, rt: r.title, t: r.id + ': ' + r.title, u: '?id=' + r.id, lb: labelOf(r),
+    var it = { tab: recTab(r, x), tabs: null, id: r.id, rt: r.title, t: r.id + ': ' + r.title, u: '?id=' + r.id, lb: labelOf(r),
       d: r.summary || r.status || '', dt: r.updated || '', ic: r.kind, ty: d.type || KINDS[r.kind] || r.kind, priv: priv,
       h: JSON.stringify(r).toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
     if (r.kind === 'email') { it.dt = (d.email && d.email.datetime) || r.date_sort || ''; it.mail = 1; it.img = logoOf(r.id).src; it.lg = 1; return it; }
     if (!priv && ti.s != null) it.tk = r.id;
+    /* v0.24.2 (23 Dec 2026): a newspaper record with a picture belongs in Images as well as News.
+       recTab() sent every press item to News before the image check, so ?q=1988&tab=images showed
+       none of the 1988 dispossession newspaper images. Tabs are memberships, not exclusive. */
+    it.tabs = [it.tab];
+    if (it.tab !== 'images' && (ti.k === 'img' || /newspaper|press cutting|clipping/i.test(String(d.type || '')) || (r.kind === 'media' && /newspaper/i.test(String(d.type || ''))))) it.tabs.push('images');
     return it;
   }
   function bookImg(u) { var m = /archive\.org\/details\/([^\/\s?#]+)/.exec(u || ''); return m ? 'https://archive.org/services/img/' + m[1] : null; }
@@ -510,8 +515,8 @@
     window.__cs = location.search || './'; foot(true);
     ttl(q ? q + ' · ' : '');
     var hits = search(q);
-    var counts = { all: hits.length }; hits.forEach(function (it) { if (it.tab !== 'all') counts[it.tab] = (counts[it.tab] || 0) + 1; });
-    var rows = tab === 'all' ? hits : hits.filter(function (it) { return it.tab === tab; });
+    var counts = { all: hits.length }; hits.forEach(function (it) { (it.tabs || [it.tab]).forEach(function (tb) { if (tb !== 'all') counts[tb] = (counts[tb] || 0) + 1; }); });
+    var rows = tab === 'all' ? hits : hits.filter(function (it) { return (it.tabs || [it.tab]).indexOf(tab) >= 0; });
     rows = rows.slice().sort(function (a, b) {
       function dateKey(x) { var v = String(x.ds || (x.r&&x.r.date_sort) || '').slice(0,10); return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(v) && !/^0000/.test(v) ? v : ''; }
       function byDate(desc) {
