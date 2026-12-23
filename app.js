@@ -374,7 +374,7 @@
       h: JSON.stringify(r).toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
     if (r.kind === 'email') { it.dt = (d.email && d.email.datetime) || r.date_sort || ''; it.mail = 1; it.img = logoOf(r.id).src; it.lg = 1; return it; }
     if (!priv && ti.s != null) it.tk = r.id;
-    /* v0.24.2 (23 Dec 2026): a newspaper record with a picture belongs in Images as well as News.
+    /* v0.24.3 (23 Dec 2026): a newspaper record with a picture belongs in Images as well as News.
        recTab() sent every press item to News before the image check, so ?q=1988&tab=images showed
        none of the 1988 dispossession newspaper images. Tabs are memberships, not exclusive. */
     it.tabs = [it.tab];
@@ -1050,6 +1050,7 @@
     if(r.kind==='missing_record'){score=Math.min(score,35);why.push('record not yet found — lead only');}
     if(r.kind==='catalogue_candidate'){score=Math.min(score,45);why.push('candidate, not yet accepted');}
     if(/unverified|not established|inferred/i.test(JSON.stringify(r))) {score-=10;why.push('contains unverified/inferred element');}
+    if(/photographer, date and original holder not recorded|artist and date not recorded|match .* is not checked/i.test(JSON.stringify(r))) {score=Math.min(score,35);why.push('provenance unrecorded/unchecked — reference image only, capped');}
     score=Math.max(5,Math.min(100,score));
     var label=score>=80?'High':score>=60?'Moderate-high':score>=40?'Moderate':'Low / lead only';
     return {score:score,label:label,why:why}; }
