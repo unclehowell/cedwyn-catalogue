@@ -374,7 +374,7 @@
       h: JSON.stringify(r).toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
     if (r.kind === 'email') { it.dt = (d.email && d.email.datetime) || r.date_sort || ''; it.mail = 1; it.img = logoOf(r.id).src; it.lg = 1; return it; }
     if (!priv && ti.s != null) it.tk = r.id;
-    /* v0.24.3 (23 Dec 2026): a newspaper record with a picture belongs in Images as well as News.
+    /* v0.24.4 (23 Dec 2026): a newspaper record with a picture belongs in Images as well as News.
        recTab() sent every press item to News before the image check, so ?q=1988&tab=images showed
        none of the 1988 dispossession newspaper images. Tabs are memberships, not exclusive. */
     it.tabs = [it.tab];
