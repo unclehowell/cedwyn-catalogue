@@ -497,12 +497,16 @@
   })(0);
   function LOGOH() { return '<span class="lg" data-no-translate translate="no"><span class="lw" data-t="w1">' + T('w1') + '</span> <span class="lw" data-t="w2">' + T('w2') + '</span></span>'; }
   function foot(on) { var f = document.getElementById('cfoot'); if (f) f.hidden = !on; }   // v0.5.1: the record-reading note sits on results and record pages, not on the home page
+  function spillIntakeLink() {
+    return '<p class="muted" style="text-align:center;margin:12px auto 0">Have a source to add? <a href="https://bucklerfamily.estate/spill/#source-intake">Submit it for editorial review.</a></p>';
+  }
   function homePage() {
     window.__cs = './'; ttl(''); foot(false);
     app.innerHTML = '<div class="gh"><a class="glogo" href="./" aria-label="' + T('home') + '">' + LOGOH() + '</a>' +
       '<form class="gform" role="search" id="sf" action="./"><div class="gbox"><span class="mag" aria-hidden="true">⌕</span><input type="search" name="q" id="q" placeholder="Search records, archived pages, images, films and PDFs" aria-label="Search the records" autocomplete="off" enterkeyhint="search"></div>' +
       trendRow() +
       '<div class="gbtns"><button type="submit" class="gbtn">Search</button></div></form>' +
+      spillIntakeLink() +
       '</div>';
     var qi = document.getElementById('q');
     document.getElementById('sf').addEventListener('submit', function (e) { e.preventDefault(); P = new URLSearchParams(); if (qi.value.trim()) P.set('q', qi.value.trim()); history.pushState(null, '', '?' + P.toString()); shown = 30; renderList(); });
@@ -588,6 +592,7 @@
       }).join('') + '</div>';
     }
     if (rows.length > shown) h += '<button class="more" id="more">More results (' + (rows.length - shown) + ')</button>';
+    h += spillIntakeLink();
     app.innerHTML = h; revealAfterHydrate(); tabsFit();
     document.getElementById('sort').value = sort;
     var qi = document.getElementById('q');
@@ -1107,6 +1112,7 @@
       h += '<h2>Related records</h2><div id="related-records">' + (Object.keys(rel).length ? linkedList(Object.keys(rel).sort()) : '<p class="muted">Finding related records by shared hashtags…</p>') + '</div>';
       if (window.CedwynTags) h += CedwynTags.chips(r);
       h += '<p class="muted">Raw record: <a href="' + esc(CONFIG.rest + '/' + r.id) + '">JSON</a>' + (r.page && r.page.charAt(0) === '/' ? ' · ' + (r.kind === 'forensic_assessment' ? 'Assessment page: ' : 'Earlier page: ') + '<a href="https://bucklerfamily.estate' + esc(r.page) + '">' + esc(r.page) + '</a>' : '') + '</p>';
+      h += spillIntakeLink();
       app.innerHTML = rdx(h, r.id); revealAfterHydrate(); hydrateLinked(Object.keys(rel)); if(!Object.keys(rel).length) fillRelated(r); window.scrollTo(0, 0);
     }).catch(function (e) { app.innerHTML = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p><div class="err">Record ' + esc(id) + ' could not be read (' + esc(e.message) + '). It may not be in the records yet.</div>'; });
   }
