@@ -5,8 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 
-test('search results default to source date newest-first in every tab', () => {
-  assert.match(app, /sort = P\.get\('sort'\) \|\| 'date-desc'/);
+test('unfiltered catalogue defaults to source date while a query keeps relevance as primary sort', () => {
+  assert.match(app, /sort = P\.get\('sort'\) \|\| \(q \? 'rel' : 'date-desc'\)/);
+  assert.match(app, /if \(sort === 'rel' && q && b\.sc !== a\.sc\) return b\.sc - a\.sc/);
   assert.match(app, /if \(sort === 'date-desc'\) return byDate\(true\)/);
 });
 
