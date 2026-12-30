@@ -8,3 +8,9 @@ Display-only overlay for the catalogue browser, added on the owner's brief lodge
 - Records staged for the central catalogue (D1) at `cedwyn/catalogue-ingest/2026-12-27/pally-media-records-0233-0234-0236.json`. Once D1 serves the same ids the overlay adds nothing twice.
 
 — Pally, 27 December 2026
+
+## Add-only record added 30 December 2026
+
+- `CE-2026-0534` — FreeREG transcript, St James, Leckwith (Glamorgan): marriage 27 April 1824 John WILLIAMS (of Bonvilston) and Amelia JENKINS; baptisms Edward 24 April 1825, William 9 July 1826, John 28 April 1828 (father John Williams, farmer, mother Amelia, abode Leckwith); Jannet Williams 4 December 1864; Thomas Williams buried 30 April 1860 (72, abode Llandough). Carried in the same overlay file `records-extra-2026-12.json` with its related-record links, pending the central catalogue (D1). No code change. Staged in `cedwyn/catalogue-ingest/2026-12-30/` (records.json, ce-2026-0534-freereg-leckwith-williams-1824-1864.md); Spill SP-00642.
+
+— Pally, 30 December 2026
