@@ -16,7 +16,7 @@ jobs:
           python3 - <<'PY'
           import base64, lzma, json, pathlib
           parts = sorted(pathlib.Path('media/overlay-tmp').glob('chunk-*.txt'))
-          assert len(parts) == 8, len(parts)
+          assert len(parts) == 15, len(parts)
           c = ''.join(p.read_text().strip() for p in parts)
           data = lzma.decompress(base64.b64decode(c))
           d = json.loads(data)
