@@ -2,10 +2,6 @@ name: Overlay ingest (temporary)
 
 on:
   workflow_dispatch:
-    inputs:
-      url:
-        description: Overlay JSON URL
-        required: true
 
 permissions:
   contents: write
@@ -15,14 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download overlay
-        run: curl -fsSL "${{ inputs.url }}" -o media/records-extra-2026-12.json
-      - name: Validate
-        run: python3 -c "import json; d=json.load(open('media/records-extra-2026-12.json')); print(len(d.get('records',[])), 'records'); assert len(d['records'])==39"
+      - name: Rebuild overlay from chunks
+        run: |
+          python3 - <<'PY'
+          import base64, lzma, json, pathlib
+          parts = sorted(pathlib.Path('media/overlay-tmp').glob('chunk-*.txt'))
+          assert len(parts) == 7, len(parts)
+          c = ''.join(p.read_text().strip() for p in parts)
+          data = lzma.decompress(base64.b64decode(c))
+          d = json.loads(data)
+          print(len(d['records']), 'records')
+          assert len(d['records']) == 39, len(d['records'])
+          pathlib.Path('media/records-extra-2026-12.json').write_bytes(data)
+          PY
       - name: Commit
         run: |
           git config user.name "Pally (AI assistant)"
           git config user.email "pally@bucklerfamily.estate"
           git add media/records-extra-2026-12.json
-          git diff --cached --quiet || git commit -m "Overlay: add 35 staged records CE-2026-0496-0527 and 0530-0532 from the 28-29 Dec sets (add-only), pending D1; staged by Pally (AI assistant), 30 December 2026"
+          git commit -m "Overlay: add 35 staged records CE-2026-0496-0527 and 0530-0532 from the 28-29 Dec sets (add-only), pending D1; staged by Pally (AI assistant), 30 December 2026"
+          git pull --rebase origin main || true
           git push
