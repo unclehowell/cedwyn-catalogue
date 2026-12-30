@@ -94,6 +94,12 @@
     EXTRAS = d.records || [];
     EXTRAS.forEach(function (r) { EXTRA[r.id] = r; });
   }
+  /* cedwyn-catalogue#110: run init once and set the flag only when it succeeds, so a failure
+     can retry on the next fetch instead of breaking every catalogue load on a warm cache. */
+  function ensureInit(d) {
+    if (window.__catInit) return;
+    try { init(d); window.__catInit = 1; } catch (e) { window.__catInit = 0; }
+  }
   function J(o, status) { return new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8' } }); }
   function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fixStr(s, id) {
@@ -153,7 +159,8 @@
       return J(d, resp.status);
     }).catch(function () { return resp; });
   }
-  window.fetch = function (input, init) {
+  /* Second parameter is `opts`, not `init`: `init` shadowed the init(d) function above (#110). */
+  window.fetch = function (input, opts) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var p = OF.apply(this, arguments);
     var path = url.split('?')[0];
@@ -161,7 +168,7 @@
       return p.then(function (resp) {
         return DP.then(function (d) {
           if (!d) return resp;
-          if (!window.__catInit) { window.__catInit = 1; init(d); }
+          ensureInit(d);
           if (/\/api\/catalogue\/[A-Za-z0-9-]+\/?$/.test(path)) return patchSingle(resp, url);
           return patchList(resp, url);
         });
@@ -309,7 +316,7 @@
   function start() {
     DP.then(function (d) {
       if (!d) return;
-      if (!window.__catInit) { window.__catInit = 1; init(d); }
+      ensureInit(d);
       var target = document.getElementById('app') || document.body;
       if (window.MutationObserver) { try { new MutationObserver(schedule).observe(target, { childList: true, subtree: true, characterData: true }); } catch (e) {} }
       setInterval(decorate, 1200);
