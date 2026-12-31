@@ -12,7 +12,7 @@
 // 2.1.1: og:image size for a logo is its real 192 x 192.
 // 2.4.0 (12 Dec 2026): server-rendered email record pages read the canonical public core index and email part files directly; the Worker does not depend on a lagging API index for EV email deep links.\n// 2.2.0 (11 Nov 2026): no pencil-sketch picture any more. A record whose file is pending gets no og:image at all (title and
 // description only, twitter:card summary); og/<ID>.jpg answers 404 for it. sketch/og-pending.jpg is no longer read. — Sion's Tab agent
-const VERSION = '2.5.0'; // 2.4.1 (19 Dec 2026, #82): Linked records show the other end of a link, so a citation links back to its parcel (PL-000N)
+const VERSION = '2.5.1'; // 2.4.1 (19 Dec 2026, #82): Linked records show the other end of a link, so a citation links back to its parcel (PL-000N)
 const SRC = 'https://raw.githubusercontent.com/unclehowell/cedwyn-catalogue/main/';
 const APEX = 'https://bucklerfamily.estate';
 const BASE = '/catalogue/';
@@ -29,6 +29,15 @@ function hdrs(type, maxAge) {
     'access-control-allow-origin': '*', 'referrer-policy': 'no-referrer', 'x-bfe-catalogue': VERSION };
 }
 function clean(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, ''); }
+function displayTitle(r) {
+  const raw = String(r && (r.title || r.id) || '').replace(/\s+/g, ' ').trim();
+  if (raw.length <= 92) return raw;
+  const prefix = /^(.{24,92}?)(?:\s*[:\u2014\u2013]\s+)/.exec(raw);
+  if (prefix && prefix[1].trim().length >= 24) return prefix[1].trim() + '…';
+  let cut = raw.slice(0, 88).replace(/\s+\S*$/, '').replace(/[,:;\u2014\u2013-]+$/, '').trim();
+  if (cut.length < 32) cut = raw.slice(0, 88).trim();
+  return cut + '…';
+}
 function page(status, title, msg) {
   return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + clean(title) + ' · Catalogue</title>' +
     '<p style="font:16px/1.5 system-ui,sans-serif;margin:24px">' + msg + ' <a href="' + BASE + '">Open the catalogue</a>.</p>',
@@ -81,7 +90,7 @@ async function recordMeta(id) {
   const M = ((await repoJSON('thumbs/og-meta.json')) || {}).items || {}, e = M[id] || null;
   const R = await recIndex(), x = R[id] || null;
   const priv = !!(e && e[2]);
-  let title = e ? e[0] : 'Record ' + id;
+  let title = displayTitle({ title: e ? e[0] : 'Record ' + id });
   let desc = (e && e[1]) || 'A record in the Great House, Cedwyn Estate catalogue.';
   const real = !!(x && x.s != null && !priv);
   if (isEmailId(id)) {
@@ -146,6 +155,7 @@ function fallbackRecordRows(r) {
   const rows = [
     ['ID', r.id + (r.alias ? ' (' + r.alias + ')' : '')],
     ['Kind', fallbackKindLabel(r.kind)],
+    ['Full catalogue title', r.title || ''],
     ['Date', r.date_display || ''],
     ['Status', r.status || ''],
     ['Holder', r.holder || '']
@@ -170,7 +180,7 @@ function fallbackRecordHTML(r, links) {
   const emailRecord = String(r.kind || '').toLowerCase() === 'email';
   const title = String(r.title || id);
   let out = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="/catalogue/">≪</a></p>' +
-    '<h1 style="font-size:1.02rem;margin:.1em 0 .4em">' + q(id) + ': ' + q(title) + '</h1>' +
+    '<h1 style="font-size:1.02rem;margin:.1em 0 .4em">' + q(id) + ': ' + q(displayTitle(r)) + '</h1>' +
     '<p class="muted">This record page is server-rendered. JavaScript adds the full interactive preview and browsing features but is not required to read this page.</p>' +
     '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + fallbackRecordRows(r) + '</tbody></table>';
   if (privateRecord) {
