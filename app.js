@@ -367,9 +367,21 @@
     if (WEBRE.test(t)) return 'web';
     return 'all';
   }
+  // Keep source titles intact in record details; headings and result cards use a short display label.
+  function displayTitle(r) {
+    var raw = String(r && (r.title || r.id) || '').replace(/\s+/g, ' ').trim();
+    if (raw.length <= 92) return raw;
+    var prefix = /^(.{24,92}?)(?:\s*[:\u2014\u2013]\s+)/.exec(raw);
+    if (prefix && prefix[1].trim().length >= 24) return prefix[1].trim() + '…';
+    var cut = raw.slice(0, 88).replace(/\s+\S*$/, '').replace(/[,:;\u2014\u2013-]+$/, '').trim();
+    if (cut.length < 32) cut = raw.slice(0, 88).trim();
+    return cut + '…';
+  }
+
   function fromRecord(r, x) {
     var d = r.data || {}, ti = TI[r.id] || {}, priv = isPrivate(r);
-    var it = { tab: recTab(r, x), tabs: null, id: r.id, rt: r.title, t: r.id + ': ' + r.title, u: '?id=' + r.id, lb: labelOf(r),
+    var shortTitle = displayTitle(r);
+    var it = { tab: recTab(r, x), tabs: null, id: r.id, rt: shortTitle, t: r.id + ': ' + shortTitle, u: '?id=' + r.id, lb: labelOf(r),
       d: r.summary || r.status || '', dt: r.updated || '', ic: r.kind, ty: d.type || KINDS[r.kind] || r.kind, priv: priv,
       h: JSON.stringify(r).toLowerCase(), ds: r.date_sort || '', r: r, foot: isFootage(r) };
     if (r.kind === 'email') { it.dt = (d.email && d.email.datetime) || r.date_sort || ''; it.mail = 1; it.img = logoOf(r.id).src; it.lg = 1; return it; }
@@ -812,7 +824,7 @@
     (ids || []).slice(0, 60).forEach(function (x) {
       SRC.get(x).then(function (d) {
         var el = document.querySelector('[data-reltitle="' + x + '"]'); if (!el || !d.item) return;
-        el.textContent = ' — ' + d.item.title + (d.item.date_display ? ' (' + d.item.date_display + ')' : '');
+        el.textContent = ' — ' + displayTitle(d.item) + (d.item.date_display ? ' (' + d.item.date_display + ')' : '');
       }).catch(function () {});
     });
   }
@@ -1082,10 +1094,10 @@
       var d = r.data || {}; ttl(r.id + ' · ');
       var rel = {}; (links || []).forEach(function (l) { var t = l.target || l.to || (l.src === r.id ? l.dst : l.src) || l.id || l.dst; if (t && t !== r.id) rel[t] = 1; });
       (JSON.stringify(r).match(IDRE) || []).forEach(function (m) { if (m !== r.id) rel[m] = 1; });
-      var h = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p>' + uidLine(r.id) + '<h1>' + esc(r.id) + ': ' + esc(r.title) + '</h1>';
+      var h = '<p class="backrow"><a class="backic" aria-label="Back to search" title="Back" href="' + esc(window.__cs || './') + '">≪</a></p>' + uidLine(r.id) + '<h1>' + esc(r.id) + ': ' + esc(displayTitle(r)) + '</h1>';
       var pv = previewFig(r, srcs);
       SKETCHED[r.id] = r;
-      h += shareRow('id', r.id, r.id + ': ' + r.title, 1);
+      h += shareRow('id', r.id, r.id + ': ' + displayTitle(r), 1);
       if (r.kind === 'email') h += emailBlock(r);                // v0.10.0: an email shows its header, not a picture
       else {
       if (isPrivate(r)) h += artifactCard(r);
@@ -1103,7 +1115,7 @@
       else h += '<h2>Transcript</h2><p class="nya">No verbatim transcript is held in the catalogue for this record yet. Nothing is invented here: the description above is the public-safe text held, and the original must be read at the holder/reference given before quoting it.</p>';
       h += '<h2>Interpretation</h2>' + interpBlock(r, extra);
       h += sourceAssessmentHTML(r); h += dependBlock(r);
-      h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id + (r.alias ? ' (' + r.alias + ')' : ''), r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Title', r.title, r.id) +
+      h += '<h2>Record details</h2><table class="ghf-ev-table"><tbody>' + row('ID', r.id + (r.alias ? ' (' + r.alias + ')' : ''), r.id) + row('Kind', KINDS[r.kind] || r.kind) + row('Full catalogue title', r.title, r.id) +
         row('Date', r.date_display) + row('Status', r.status) + row('Type', d.type) + row('Evidence label', d.label) + row('Holder', r.holder || d.repository, r.id) +
         row('Reference', d.their_ref || d.reference) + row('Artifact', d.artifact) + row('Evidence grade', d.evidence_grade ? d.evidence_grade + (d.grade_note ? ' — ' + d.grade_note : '') : '') +
         row('Why we believe it exists', d.why_we_believe_it_exists, r.id) + row('How to obtain', d.obtain, r.id) + row('Source', typeof d.source === 'string' ? d.source : '', r.id) + (r.kind === 'forensic_assessment' ? row('Semantic version', 'v' + d.version + ' (SemVer 2.0.0)') : '') +
