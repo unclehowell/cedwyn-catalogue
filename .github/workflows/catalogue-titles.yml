@@ -1,0 +1,30 @@
+name: Catalogue title rendering regression checks
+
+on:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'worker/bfe-catalogue.js'
+      - 'tests/catalogue-titles.test.js'
+      - '.github/workflows/catalogue-titles.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.js'
+      - 'worker/bfe-catalogue.js'
+      - 'tests/catalogue-titles.test.js'
+      - '.github/workflows/catalogue-titles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/catalogue-titles.test.js
