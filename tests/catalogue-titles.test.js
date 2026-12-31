@@ -12,11 +12,19 @@ const worker = fs.readFileSync(path.join(root, 'worker/bfe-catalogue.js'), 'utf8
 function loadTitleHelper(source) {
   const start = source.indexOf('function displayTitle(r)');
   assert.notEqual(start, -1, 'displayTitle helper exists');
-  const end = source.indexOf('\n  }', start);
-  const workerEnd = source.indexOf('\n}', start);
-  const stop = end === -1 ? workerEnd : (workerEnd === -1 ? end : Math.min(end, workerEnd));
-  assert.notEqual(stop, -1, 'displayTitle helper closes');
-  return vm.runInNewContext('(' + source.slice(start, stop + (source.slice(0, stop).trimEnd().endsWith('}') ? 0 : 0)) + ')');
+  const opening = source.indexOf('{', start);
+  assert.notEqual(opening, -1, 'displayTitle helper opens');
+  let depth = 0;
+  let closing = -1;
+  for (let i = opening; i < source.length; i += 1) {
+    if (source[i] === '{') depth += 1;
+    if (source[i] === '}') {
+      depth -= 1;
+      if (depth === 0) { closing = i; break; }
+    }
+  }
+  assert.notEqual(closing, -1, 'displayTitle helper closes');
+  return vm.runInNewContext('(' + source.slice(start, closing + 1) + ')');
 }
 
 test('short titles remain unchanged', () => {
@@ -43,14 +51,14 @@ test('long titles without a separator are shortened at a word boundary', () => {
 });
 
 test('interactive catalogue cards, links and record heading use the short title', () => {
-  assert.match(app, /rt: shortTitle, t: r\.id \+ ': ' \+ shortTitle/);
-  assert.match(app, /displayTitle\(d\.item\)/);
-  assert.match(app, /esc\(displayTitle\(r\)\)/);
-  assert.match(app, /row\('Full catalogue title', r\.title, r\.id\)/);
+  assert.match(app, /rt: shortTitle, t: r\\.id \\+ ': ' \\+ shortTitle/);
+  assert.match(app, /displayTitle\\(d\\.item\\)/);
+  assert.match(app, /esc\\(displayTitle\\(r\\)\\)/);
+  assert.match(app, /row\\('Full catalogue title', r\\.title, r\\.id\\)/);
 });
 
 test('server-rendered no-script record page has a short heading and retains full title in details', () => {
-  assert.match(worker, /q\(id\) \+ ': ' \+ q\(displayTitle\(r\)\)/);
-  assert.match(worker, /\['Full catalogue title', r\.title \|\| ''\]/);
-  assert.match(worker, /let title = displayTitle\(\{ title: e \? e\[0\] : 'Record ' \+ id \}\)/);
+  assert.match(worker, /q\\(id\\) \\+ ': ' \\+ q\\(displayTitle\\(r\\)\\)/);
+  assert.match(worker, /\\['Full catalogue title', r\\.title \\|\\| ''\\]/);
+  assert.match(worker, /let title = displayTitle\\(\\{ title: e \\? e\\[0\\] : 'Record ' \\+ id \\}\\)/);
 });
