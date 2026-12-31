@@ -46,19 +46,19 @@ test('long titles without a separator are shortened at a word boundary', () => {
     const display = loadTitleHelper(source)({ title });
     assert.ok(display.length <= 93, 'display title is at most 93 characters');
     assert.ok(display.endsWith('…'), 'shortened title indicates omission');
-    assert.ok(!/\\s…$/.test(display), 'ellipsis does not follow a broken word');
+    assert.ok(!/\s…$/.test(display), 'ellipsis does not follow a broken word');
   }
 });
 
 test('interactive catalogue cards, links and record heading use the short title', () => {
-  assert.match(app, /rt: shortTitle, t: r\\.id \\+ ': ' \\+ shortTitle/);
-  assert.match(app, /displayTitle\\(d\\.item\\)/);
-  assert.match(app, /esc\\(displayTitle\\(r\\)\\)/);
-  assert.match(app, /row\\('Full catalogue title', r\\.title, r\\.id\\)/);
+  assert.match(app, /rt: shortTitle, t: r\.id \+ ': ' \+ shortTitle/);
+  assert.match(app, /displayTitle\(d\.item\)/);
+  assert.match(app, /esc\(displayTitle\(r\)\)/);
+  assert.match(app, /row\('Full catalogue title', r\.title, r\.id\)/);
 });
 
 test('server-rendered no-script record page has a short heading and retains full title in details', () => {
-  assert.match(worker, /q\\(id\\) \\+ ': ' \\+ q\\(displayTitle\\(r\\)\\)/);
-  assert.match(worker, /\\['Full catalogue title', r\\.title \\|\\| ''\\]/);
-  assert.match(worker, /let title = displayTitle\\(\\{ title: e \\? e\\[0\\] : 'Record ' \\+ id \\}\\)/);
+  assert.match(worker, /q\(id\) \+ ': ' \+ q\(displayTitle\(r\)\)/);
+  assert.match(worker, /\['Full catalogue title', r\.title \|\| ''\]/);
+  assert.match(worker, /let title = displayTitle\(\{ title: e \? e\[0\] : 'Record ' \+ id \}\)/);
 });
